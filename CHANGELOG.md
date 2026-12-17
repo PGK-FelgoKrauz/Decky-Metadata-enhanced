@@ -12,7 +12,39 @@ You can now keep track of how long you've played, mark games as finished, and
 see your progress across your library. We've also fixed a few things that broke
 with the latest Steam update.
 
+ HEAD
 ### What's new
+
+- **YouTube and local game trailers.** Games can now show a trailer that
+  neither Steam nor IGN provides: a per-game YouTube trailer picked in the
+  editor (link or video ID on the editor's Details page), a file from your own
+  trailer folder (`appid.webm` / `appid.mp4` or the game's name), or an
+  automatic `yt-dlp` search that downloads and caches the video on the device
+  for offline replay. A manual pick and a local file play before Steam's own
+  trailer; the automatic search stays a last resort after Steam and IGN. New
+  **Settings → Game trailers → YouTube & local trailers** controls cover the
+  source switch, automatic search, the folder picker, and `yt-dlp`/`ffmpeg`
+  tool status. Media is handed to Steam's UI through a token-guarded,
+  loopback-only HTTP server and the trailer runtime's existing fallback
+  channel. Saving a changed manual reference invalidates that game's cached
+  trailer, and a manual reference always supersedes a cached automatic-search
+  result. Requires `yt-dlp` on the device's PATH (plus `ffmpeg` for merging).
+
+- **PlayTime backup, export, restore, and Folder sync.** Added **Settings →
+  PlayTime → Backup & export** with lossless `.zip` backup/restore (bundling a
+  `VACUUM INTO` `playtime.db` snapshot, finished flags, and preserved covers),
+  plain `.db` restore support with **Merge** (default) or **Replace** modes and
+  automatic pre-restore safety backups, and portable `.json` and `.csv` exports
+  saving to **Downloads** by default with an optional folder picker. Replaced
+  fragile Syncthing `config.xml`/REST auto-configuration with straightforward
+  **Folder sync** (default or custom folder, `.stignore` maintenance, honest
+  peer snapshot counts, **Turn off** action, and backwards compatibility with
+  existing Syncthing configs; works with Syncthing, Dropbox, Nextcloud, or
+  rclone) and removed false 24-hour "Out of date" warnings on idle synced
+  devices. Fixed Decky's native SteamOS file picker calls across PlayTime and
+  Artwork (`includeFolders = true`) so subdirectories are always visible and
+  navigable.
+ docs(trailers): document YouTube and local trailer sources
 
 - Track playtime for Steam and non-Steam games, with daily, weekly, and monthly reports.
 - Mark games as finished and customize how their badges look on your covers.

@@ -23,6 +23,15 @@ does not play, it can look for an IGN trailer. Without a Steam match, it looks
 for an IGN trailer with the shortcut's name or a saved IGN match. If it
 cannot find a suitable match and video, the shortcut's artwork stays visible.
 
+## YouTube and local trailers
+
+Turn on **YouTube and local trailers** to add sources beyond Steam and IGN. A YouTube trailer you picked for that game, or your own trailer file, plays before Steam's own trailer. When Steam and IGN have no trailer, **Automatic YouTube search** lets yt-dlp find one, download it, and cache it on the device for the next time.
+
+- In **Edit Metadata...** on the game, the **Details** page has a **YouTube trailer link or video ID** field. Empty clears the choice. **Clear cached trailer** removes the downloaded video so the next view resolves it again.
+- **Local trailer folder** points at your own files, matched by `appid.webm`, `appid.mp4`, or the game's name.
+- **Backend tools** shows whether `yt-dlp` and `ffmpeg` were found on the PATH. `yt-dlp` is required for YouTube sources; `ffmpeg` merges separate audio and video streams.
+- Downloaded YouTube trailers live in the plugin's runtime folder and are served to Steam's UI through a loopback-only, token-guarded HTTP server on this device.
+
 ### Home previews
 
 The preview follows the last mouse or controller input used on the Home carousel. It plays over the background hero artwork, not inside the card. Moving to another game stops the previous trailer and restarts the Home delay. Leaving the carousel, opening a menu, or leaving Home stops the preview.
