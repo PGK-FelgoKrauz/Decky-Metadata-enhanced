@@ -1,6 +1,13 @@
-import { evalInBigPicture, findIgnTrailer, getTrailerSettings, setTrailerSettings } from "../backend";
+import {
+  evalInBigPicture,
+  findGameTrailer,
+  findIgnTrailer,
+  getTrailerMediaTools,
+  getTrailerSettings,
+  setTrailerSettings,
+} from "../backend";
 import { onLanguageChange, t, translateBackendError } from "../i18n";
-import type { IgnTrailerResult, TrailerQuality, TrailerSettings, TrailerStatus } from "../types";
+import type { IgnTrailerResult, TrailerMediaTools, TrailerQuality, TrailerSettings, TrailerStatus } from "../types";
 import { pluginConflicts, type FeatureConflict, type PluginConflictSource } from "../pluginConflicts";
 import {
   currentRoutePath,
@@ -25,6 +32,9 @@ export const DEFAULT_TRAILER_SETTINGS: TrailerSettings = {
   quality: "auto",
   detailFadeInDelaySeconds: 3,
   homeFadeInDelaySeconds: 3,
+  youtubeEnabled: false,
+  youtubeSearchEnabled: true,
+  localTrailerFolder: "",
 };
 
 const POLL_INTERVAL_MS = 2000;
@@ -93,6 +103,8 @@ export type TrailerControllerSnapshot = TrailerStatus & {
   matchRevision: number;
   conflict: FeatureConflict;
   effectiveEnabled: boolean;
+  /** yt-dlp / ffmpeg discovery for the YouTube trailer settings; null while unknown. */
+  mediaTools: TrailerMediaTools | null;
 };
 
 // `settings` is rebuilt each time; every other field is a primitive or a kept reference.
@@ -137,6 +149,9 @@ const normalizeSettings = (value: unknown): TrailerSettings => {
   const hideLogoDuringTrailer = "hideLogoDuringTrailer" in value ? value.hideLogoDuringTrailer : undefined;
   const detailDelay = "detailFadeInDelaySeconds" in value ? value.detailFadeInDelaySeconds : undefined;
   const homeDelay = "homeFadeInDelaySeconds" in value ? value.homeFadeInDelaySeconds : undefined;
+  const youtubeEnabled = "youtubeEnabled" in value ? value.youtubeEnabled : undefined;
+  const youtubeSearchEnabled = "youtubeSearchEnabled" in value ? value.youtubeSearchEnabled : undefined;
+  const localFolder = "localTrailerFolder" in value ? value.localTrailerFolder : undefined;
   const quality = "quality" in value ? value.quality : undefined;
   return {
     enabled: typeof enabled === "boolean" ? enabled : false,
@@ -150,6 +165,10 @@ const normalizeSettings = (value: unknown): TrailerSettings => {
       Number.isInteger(homeDelay) && homeDelay >= 0 && homeDelay <= 10 ? homeDelay : 3,
     quality: quality === "auto" || quality === 720 || quality === 1080 || quality === 1440 || quality === 2160
       ? quality : "auto",
+    youtubeEnabled: typeof youtubeEnabled === "boolean" ? youtubeEnabled : false,
+    youtubeSearchEnabled: typeof youtubeSearchEnabled === "boolean" ? youtubeSearchEnabled : true,
+    localTrailerFolder: typeof localFolder === "string" && localFolder.length <= 4096
+      ? localFolder.trim() : "",
   };
 };
 
@@ -195,6 +214,7 @@ export class TrailerController {
   private identity: TrailerIdentity = null;
   private ignLookup: IgnLookup = null;
   private ignFallback: IgnTrailerResult | null | undefined;
+  private mediaTools: TrailerMediaTools | null = null;
   private ignRequestEpoch = 0;
   private ignRequested = false;
   private pageAppId: number | null = null;
@@ -303,8 +323,19 @@ export class TrailerController {
       else this.emit();
     });
     this.unsubscribeLanguage = onLanguageChange(() => void this.installOrUpdate());
+    void this.loadMediaTools();
     void this.loadSettings();
     this.emit();
+  }
+
+  /** yt-dlp / ffmpeg discovery for the YouTube trailer settings panel. */
+  private async loadMediaTools() {
+    try {
+      const tools = await getTrailerMediaTools();
+      if (!this.mounted || this.mediaTools === tools) return;
+      this.mediaTools = tools;
+      this.emit();
+    } catch { /* Tools stay unknown; resolving media then simply finds nothing. */ }
   }
 
   /** Stop local playback ownership before any best-effort remote cleanup. */
@@ -367,6 +398,21 @@ export class TrailerController {
 
   setHideLogoDuringTrailer(hideLogoDuringTrailer: boolean) {
     return this.updateSettings({ hideLogoDuringTrailer });
+  }
+
+  /** Master switch for YouTube (yt-dlp) and local trailer sources. */
+  setYoutubeEnabled(enabled: boolean) {
+    return this.updateSettings({ youtubeEnabled: enabled });
+  }
+
+  /** Whether yt-dlp may search automatically when Steam and IGN have nothing. */
+  setYoutubeSearchEnabled(enabled: boolean) {
+    return this.updateSettings({ youtubeSearchEnabled: enabled });
+  }
+
+  /** Folder with the user's own trailer files; empty disables local trailers. */
+  setLocalTrailerFolder(folder: string) {
+    return this.updateSettings({ localTrailerFolder: folder.trim() });
   }
 
   setQuality(quality: TrailerQuality) {
@@ -490,6 +536,7 @@ export class TrailerController {
       matchRevision: this.matchRevision,
       conflict: this.conflict,
       effectiveEnabled: this.isEffectivelyEnabled(),
+      mediaTools: this.mediaTools,
     };
   }
 
@@ -534,7 +581,10 @@ export class TrailerController {
         next.homeEnabled === previous.homeEnabled && next.audioEnabled === previous.audioEnabled &&
         next.hideLogoDuringTrailer === previous.hideLogoDuringTrailer && next.quality === previous.quality &&
         next.detailFadeInDelaySeconds === previous.detailFadeInDelaySeconds &&
-        next.homeFadeInDelaySeconds === previous.homeFadeInDelaySeconds) {
+        next.homeFadeInDelaySeconds === previous.homeFadeInDelaySeconds &&
+        next.youtubeEnabled === previous.youtubeEnabled &&
+        next.youtubeSearchEnabled === previous.youtubeSearchEnabled &&
+        next.localTrailerFolder === previous.localTrailerFolder) {
       return true;
     }
     this.settings = next;
@@ -745,7 +795,41 @@ export class TrailerController {
     this.publishOwner();
     const direct = this.updateReachableRuntimes();
     this.emit();
+    if (this.settings.youtubeEnabled) void this.loadPreemptMedia();
     if (!direct && this.isEffectivelyEnabled() && this.identity) void this.installOrUpdate();
+  }
+
+  /** The game's user-chosen YouTube trailer reference, when metadata holds one. */
+  private manualTrailerRef(appId: number): string | null {
+    const value = metadataCache[String(appId)]?.youtube_trailer;
+    return typeof value === "string" && value.trim() ? value : null;
+  }
+
+  /**
+   * Resolves the sources that preempt Steam's own trailer: the game's manual
+   * YouTube reference and the local trailer folder. The runtime plays them
+   * through the same fallback channel, flagged `preempt`.
+   */
+  private async loadPreemptMedia() {
+    if (!this.isEffectivelyEnabled() || !this.settings.youtubeEnabled || !this.identity) return;
+    const epoch = this.ignRequestEpoch;
+    const ownerId = this.ownerId;
+    const identity = this.identity;
+    const lookup = this.ignLookup;
+    const appId = identity.pageAppId;
+    let result: IgnTrailerResult | null = null;
+    try {
+      if (lookup) result = await findGameTrailer(appId, lookup.title, this.manualTrailerRef(appId), "preempt");
+    } catch { /* Steam's own trailer stays in play. */ }
+    if (!this.ownsMount(ownerId) || epoch !== this.ignRequestEpoch ||
+        !sameIdentity(identity, this.identity) || !sameIgnLookup(lookup, this.ignLookup)) return;
+    if (!result) return;
+    this.ignFallback = result;
+    this.settingsRevision += 1;
+    this.publishOwner();
+    const direct = this.updateReachableRuntimes();
+    this.emit();
+    if (!direct) void this.installOrUpdate();
   }
 
   private updateReachableRuntimes() {
@@ -885,8 +969,16 @@ export class TrailerController {
     try {
       if (lookup) result = await findIgnTrailer(lookup.title, lookup.gameUrl);
     } catch { /* A failed IGN lookup leaves the original artwork in place. */ }
+    if (!result && this.settings.youtubeEnabled && this.settings.youtubeSearchEnabled && lookup) {
+      // The last resort: let yt-dlp search YouTube for this game's trailer.
+      try {
+        result = await findGameTrailer(identity.pageAppId, lookup.title, this.manualTrailerRef(identity.pageAppId), "search");
+      } catch { /* No automatic YouTube trailer either. */ }
+    }
     if (!this.ownsMount(ownerId) || epoch !== this.ignRequestEpoch ||
         !sameIdentity(identity, this.identity) || !sameIgnLookup(lookup, this.ignLookup)) return;
+    // A manual or local source that arrived meanwhile outranks this result.
+    if (this.ignFallback?.preempt) return;
     this.ignFallback = result;
     this.settingsRevision += 1;
     this.publishOwner();

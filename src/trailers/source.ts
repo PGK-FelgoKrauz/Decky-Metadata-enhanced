@@ -1,5 +1,35 @@
 import type { MetadataData } from "../types";
 
+const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/** The 11-character video id in a raw id or a watch, shorts, embed, live, or youtu.be link. */
+export const parseYoutubeTrailerId = (value: string): string | null => {
+  const text = value.trim();
+  if (!text) return null;
+  if (YOUTUBE_VIDEO_ID.test(text)) return text;
+  try {
+    const url = new URL(text);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (url.username || url.password) return null;
+    const host = url.hostname.toLowerCase().replace(/\.$/, "")
+      .replace(/^(?:www|m|music)\./, "");
+    if (host === "youtu.be") {
+      const id = url.pathname.split("/").filter(Boolean)[0] ?? "";
+      return YOUTUBE_VIDEO_ID.test(id) ? id : null;
+    }
+    if (host !== "youtube.com") return null;
+    const segments = url.pathname.split("/").filter(Boolean);
+    for (const prefix of ["shorts", "embed", "live", "v"]) {
+      const at = segments.indexOf(prefix);
+      if (at !== -1 && segments.length > at + 1) {
+        return YOUTUBE_VIDEO_ID.test(segments[at + 1]) ? segments[at + 1] : null;
+      }
+    }
+    const id = url.searchParams.get("v") ?? "";
+    return YOUTUBE_VIDEO_ID.test(id) ? id : null;
+  } catch { return null; }
+};
+
 export const SHORTCUT_APP_ID_BOUNDARY = 0x80000000;
 
 export type TrailerSource = {

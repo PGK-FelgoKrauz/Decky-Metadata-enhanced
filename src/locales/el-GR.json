@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} pixel",
       "displayUnavailable": "Μη διαθέσιμο",
       "displayTarget": "{{display}} · στόχος {{height}}p",
-      "footnote": "Τα γραφικά Steam παραμένουν ορατά μέχρι να είναι έτοιμο ένα τρέιλερ. Τα τρέιλερ μεταδίδονται από το Steam ή το IGN και δεν αποθηκεύονται για αναπαραγωγή εκτός σύνδεσης."
+      "footnote": "Τα γραφικά Steam παραμένουν ορατά μέχρι να είναι έτοιμο ένα τρέιλερ. Τα trailers του Steam και του IGN μεταδίδονται· ένα YouTube trailer κατεβαίνει μία φορά και παραμένει στη συσκευή.",
+      "youtubeHeading": "YouTube και τοπικά trailers",
+      "youtubeLabel": "YouTube και τοπικά trailers",
+      "youtubeDescription": "Αναπαράγει ένα YouTube trailer που επιλέξατε ή βρέθηκε αυτόματα, ή τα δικά σας αρχεία βίντεο, μέσω yt-dlp σε αυτή τη συσκευή.",
+      "youtubeSearchLabel": "Αυτόματη αναζήτηση στο YouTube",
+      "youtubeSearchDescription": "Όταν το Steam και το IGN δεν έχουν trailer, το yt-dlp αναζητά στο YouTube, το κατεβάζει και το αποθηκεύει για την επόμενη φορά.",
+      "localFolderLabel": "Φάκελος τοπικών trailers",
+      "localFolderDescription": "Προαιρετικός φάκελος με δικά σας αρχεία trailers, που βρίσκονται μέσω appid.webm, appid.mp4 ή του ονόματος του παιχνιδιού. Λειτουργούν απόλυτες διαδρομές και με ~.",
+      "localFolderEmpty": "Δεν επιλέχθηκε φάκελος.",
+      "localFolderBrowse": "Αναζήτηση…",
+      "localFolderClear": "Καθαρισμός",
+      "toolsLabel": "Εργαλεία backend",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "παρόν",
+      "toolsMissing": "απομένει",
+      "toolsChecking": "Έλεγχος…"
     },
     "protondb": {
       "title": "Σήματα ProtonDB",
@@ -1241,7 +1256,8 @@
       "categories": "Κατηγορίες",
       "steamData": "Δεδομένα Steam που δεν εμφανίζονται στη φόρμα",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Σύνδεσμος ή ID βίντεο YouTube"
     },
     "compat": {
       "statusLabel": "Κατάσταση",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Το όνομα της συντόμευσης δεν επαναφέρθηκε",
       "nameHistoryForgottenTitle": "Το αποθηκευμένο ιστορικό ονομάτων διαγράφηκε",
       "nameHistoryForgottenBody": "Το Steam δεν άλλαξε το όνομα της συντόμευσης.",
-      "nameHistoryNotClearedTitle": "Το αποθηκευμένο ιστορικό ονομάτων δεν εκκαθαρίστηκε"
+      "nameHistoryNotClearedTitle": "Το αποθηκευμένο ιστορικό ονομάτων δεν εκκαθαρίστηκε",
+      "youtubeInvalidTitle": "Μη έγκυρο trailer YouTube",
+      "youtubeInvalidBody": "Εισαγάγετε ένα ID βίντεο YouTube ή σύνδεσμο watch, shorts ή youtu.be.",
+      "trailerClearedTitle": "Η προσωρινή μνήμη του trailer διαγράφηκε",
+      "trailerClearedBody": "Η επόμενη προβολή θα βρει ξανά το trailer.",
+      "trailerClearFailed": "Δεν κατέστη δυνατή η διαγραφή της προσωρινής μνήμης του trailer"
     },
     "steamTextLanguage": "Γλώσσα κειμένου Steam: {{language}}",
     "fetchSteamText": "Φόρτωση κειμένου από το Steam στα {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Φόρτωση εικόνας πλήρους ανάλυσης…",
       "cropApplying": "Περικοπή και εφαρμογή εικόνας…",
       "cropLoadFailed": "Δεν ήταν δυνατή η φόρτωση της εικόνας για περικοπή."
-    }
+    },
+    "trailerHeading": "Trailer YouTube",
+    "youtubeTrailerHelp": "Αναπαράγεται στη σελίδα του παιχνιδιού πριν από κάθε αυτόματο trailer. Κενό διαγράφει την επιλογή.",
+    "clearTrailerCache": "Διαγραφή trailer από την προσωρινή μνήμη"
   },
   "matchPicker": {
     "help": "Αναζητήστε στο Steam και μετά επιλέξτε ένα αποτέλεσμα για να ελέγξετε τις λεπτομέρειες. Η «Εφαρμογή» τις φορτώνει σε αυτή τη φόρμα και η «Αποθήκευση» τις διατηρεί. Δεν μετονομάζει τη συντόμευση ούτε αντικαθιστά τα προσαρμοσμένα γραφικά σας.",

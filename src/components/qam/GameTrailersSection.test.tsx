@@ -2,6 +2,7 @@ import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@decky/ui", () => ({
+  DialogButton: "DialogButton",
   DialogControlsSection: "DialogControlsSection",
   DialogControlsSectionHeader: "DialogControlsSectionHeader",
   DropdownItem: "DropdownItem",
@@ -9,6 +10,7 @@ vi.mock("@decky/ui", () => ({
   SliderField: "SliderField",
   ToggleField: "ToggleField",
 }));
+vi.mock("../../deckyFilePicker", () => ({ pickLocalFolder: vi.fn(async () => null) }));
 vi.mock("../../styles", () => ({ inlineStatusStyle: () => ({}) }));
 vi.mock("../../pluginConflicts", () => ({ featureConflictNotice: () => null }));
 vi.mock("../../i18n", async (importOriginal) => {
@@ -44,6 +46,9 @@ const snapshot = (
     quality: "auto",
     detailFadeInDelaySeconds: 3,
     homeFadeInDelaySeconds: 4,
+    youtubeEnabled: true,
+    youtubeSearchEnabled: true,
+    localTrailerFolder: "",
     ...overrides,
   },
   status,
@@ -56,6 +61,7 @@ const snapshot = (
   matchRevision: 0,
   conflict: { pluginName: null, detectionAvailable: true },
   effectiveEnabled: enabled,
+  mediaTools: { ytDlp: true, ffmpeg: false },
 });
 
 const render = (state: TrailerControllerSnapshot) => GameTrailersBody({
@@ -68,6 +74,9 @@ const render = (state: TrailerControllerSnapshot) => GameTrailersBody({
   onDetailFadeInDelayChange: vi.fn(),
   onHomeFadeInDelayChange: vi.fn(),
   onQualityChange: vi.fn(),
+  onYoutubeEnabledChange: vi.fn(),
+  onYoutubeSearchEnabledChange: vi.fn(),
+  onLocalFolderChange: vi.fn(),
 });
 
 const dependentControls = (tree: ReactNode) => {
@@ -85,7 +94,7 @@ describe("GameTrailersBody dependent controls", () => {
     const toggles = tree.filter((node) => node.type === "ToggleField");
     expect(toggles[0].props.disabled).toBe(false);
     expect(dependentControls(render(snapshot(false))).map((node) => node.props.disabled))
-      .toEqual([true, true, true, true, true, true, true]);
+      .toEqual([true, true, true, true, true, true, true, true, true]);
   });
 
   it("enables dependent controls only when settings are loaded and idle", () => {
@@ -94,9 +103,9 @@ describe("GameTrailersBody dependent controls", () => {
     expect(dependentControls(render(snapshot(true, false, false))).every((node) => node.props.disabled)).toBe(true);
   });
 
-  it("places Video quality and Big Picture display below Enable trailers, followed by Detail view and Home view", () => {
+  it("places Video quality and Big Picture display below Enable trailers, followed by YouTube, Detail view, and Home view", () => {
     const sections = nodes(render(snapshot(true))).filter((node) => node.type === "DialogControlsSection");
-    expect(sections).toHaveLength(3);
+    expect(sections).toHaveLength(4);
     const headerOf = (section: ReactElement<ControlProps>) =>
       nodes(section).find((node) => node.type === SettingsSectionHeader)?.props.children ?? null;
     const labelsOf = (section: ReactElement<ControlProps>) =>
@@ -104,15 +113,21 @@ describe("GameTrailersBody dependent controls", () => {
         .filter((node) => ["ToggleField", "DropdownItem", "SliderField", "Field"].includes(String(node.type)))
         .map((node) => node.props.label);
 
-    expect(sections.map(headerOf)).toEqual([null, "Detail view", "Home view"]);
+    expect(sections.map(headerOf)).toEqual([null, "YouTube & local trailers", "Detail view", "Home view"]);
     expect(labelsOf(sections[0])).toEqual(["Enable trailers", "Video quality", "Big Picture display"]);
     expect(labelsOf(sections[1])).toEqual([
+      "YouTube and local trailers",
+      "Automatic YouTube search",
+      "Local trailer folder",
+      "Backend tools",
+    ]);
+    expect(labelsOf(sections[2])).toEqual([
       "Detail view trailers",
       "Detail fade-in delay",
       "Detail trailer audio",
       "Hide game logo during Detail trailers",
     ]);
-    expect(labelsOf(sections[2])).toEqual(["Home view trailers", "Home fade-in delay"]);
+    expect(labelsOf(sections[3])).toEqual(["Home view trailers", "Home fade-in delay"]);
   });
 
   it("disables Detail and Home connected controls when their respective view toggle is off", () => {

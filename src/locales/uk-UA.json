@@ -253,7 +253,22 @@
       "displayPixels": "{{width}} × {{height}} пікселів",
       "displayUnavailable": "Недоступно",
       "displayTarget": "{{display}} · ціль {{height}}p",
-      "footnote": "Арт Steam залишається видимим, поки не буде готовий трейлер для відтворення. Трейлери транслюються зі Steam або IGN і не зберігаються для офлайн-перегляду."
+      "footnote": "Арт Steam залишається видимим, поки не буде готовий трейлер для відтворення. Трейлери Steam і IGN транслюються; трейлер з YouTube завантажується один раз і залишається на цьому пристрої.",
+      "youtubeHeading": "Трейлери YouTube і локальні",
+      "youtubeLabel": "Трейлери YouTube і локальні",
+      "youtubeDescription": "Відтворює вручну обраний або автоматично знайдений трейлер YouTube, або власні відеофайли через yt-dlp на цьому пристрої.",
+      "youtubeSearchLabel": "Автоматичний пошук на YouTube",
+      "youtubeSearchDescription": "Коли в Steam і IGN немає трейлера, yt-dlp знайде його на YouTube, завантажить і збереже на наступний раз.",
+      "localFolderLabel": "Папка локальних трейлерів",
+      "localFolderDescription": "Необов'язкова папка з власними файлами трейлерів, що шукаються за appid.webm, appid.mp4 або назвою гри. Працюють абсолютні шляхи і з ~.",
+      "localFolderEmpty": "Папку не вибрано.",
+      "localFolderBrowse": "Огляд…",
+      "localFolderClear": "Очистити",
+      "toolsLabel": "Інструменти бекенду",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "встановлено",
+      "toolsMissing": "відсутній",
+      "toolsChecking": "Перевірка…"
     },
     "protondb": {
       "title": "Значки ProtonDB",
@@ -1259,7 +1274,8 @@
       "categories": "Категорії",
       "steamData": "Дані Steam, не показані у формі",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Посилання або ID відео YouTube"
     },
     "compat": {
       "statusLabel": "Статус",
@@ -1350,7 +1366,12 @@
       "shortcutNameNotRestoredTitle": "Назву ярлика не відновлено",
       "nameHistoryForgottenTitle": "Збережену історію назв забуто",
       "nameHistoryForgottenBody": "Steam не змінив назву ярлика.",
-      "nameHistoryNotClearedTitle": "Збережену історію назв не очищено"
+      "nameHistoryNotClearedTitle": "Збережену історію назв не очищено",
+      "youtubeInvalidTitle": "Неправильний трейлер YouTube",
+      "youtubeInvalidBody": "Введіть ID відео YouTube або посилання watch, shorts чи youtu.be.",
+      "trailerClearedTitle": "Кеш трейлера очищено",
+      "trailerClearedBody": "Наступний перегляд знову знайде трейлер.",
+      "trailerClearFailed": "Не вдалося очистити кеш трейлера"
     },
     "steamTextLanguage": "Мова тексту Steam: {{language}}",
     "fetchSteamText": "Завантажити текст Steam мовою {{language}}",
@@ -1522,7 +1543,10 @@
       "cropLoading": "Завантаження зображення повної роздільності…",
       "cropApplying": "Обрізання та застосування зображення…",
       "cropLoadFailed": "Не вдалося завантажити зображення для обрізання."
-    }
+    },
+    "trailerHeading": "Трейлер YouTube",
+    "youtubeTrailerHelp": "Відтворюється на сторінці гри до будь-якого автоматичного трейлера. Порожнє очищає вибір.",
+    "clearTrailerCache": "Очистити кешований трейлер"
   },
   "matchPicker": {
     "help": "Знайдіть гру в Steam, потім виберіть результат, щоб переглянути відомості. «Застосувати» завантажує їх у цю форму, а «Зберегти» зберігає. Воно не перейменовує ярлик і не замінює ваш арт.",

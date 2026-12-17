@@ -58,6 +58,7 @@ describe("changedDraftFields", () => {
       ["compatibility", { metadata: { ...saved, deck_compat_override: 3 } }],
       ["steamAppId", { steamAppIdText: "456" }],
       ["hltb", { hltbIdDraft: "56" }],
+      ["youtubeTrailer", { metadata: { ...saved, youtube_trailer: "manual00000" } }],
     ];
     for (const [key, overrides] of cases) {
       expect(changedDraftFields(saved, formFrom(saved, overrides)), key).toEqual([key]);

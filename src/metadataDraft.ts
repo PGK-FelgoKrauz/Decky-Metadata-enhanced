@@ -3,6 +3,7 @@ import { parseSteamAppId, personsToText } from "./metadataForm";
 
 export type DraftFieldKey =
   | "finished"
+  | "youtubeTrailer"
   | "title"
   | "description"
   | "developers"
@@ -27,6 +28,7 @@ export interface DraftFormState {
 
 export const DRAFT_FIELD_ORDER: readonly DraftFieldKey[] = [
   "finished",
+  "youtubeTrailer",
   "title",
   "description",
   "developers",
@@ -54,6 +56,7 @@ const HIDDEN_KEYS: Record<string, true> = {
   deck_compat_override: true,
   steam_appid: true,
   hltb_game_id: true,
+  youtube_trailer: true,
   updated_at: true,
 };
 
@@ -118,6 +121,7 @@ export function changedDraftFields(
 
   const changed: Record<DraftFieldKey, boolean> = {
     finished: Boolean(form.metadata.finished) !== Boolean(saved.finished),
+    youtubeTrailer: (form.metadata.youtube_trailer ?? "") !== (saved.youtube_trailer ?? ""),
     title: (form.metadata.title ?? "") !== (saved.title ?? ""),
     description:
       displayedDescription(form.metadata) !== displayedDescription(saved),
@@ -154,6 +158,7 @@ export function changedFormFields(before: DraftFormState, after: DraftFormState)
   const b = after.metadata;
   const changed: Record<DraftFieldKey, boolean> = {
     finished: Boolean(a.finished) !== Boolean(b.finished),
+    youtubeTrailer: (a.youtube_trailer ?? "") !== (b.youtube_trailer ?? ""),
     title: (a.title ?? "") !== (b.title ?? ""),
     description: displayedDescription(a) !== displayedDescription(b),
     developers: before.developerText !== after.developerText,

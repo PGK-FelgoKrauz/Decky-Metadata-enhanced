@@ -252,7 +252,22 @@
       "displayPixels": "{{width}} × {{height}} pixels",
       "displayUnavailable": "Indisponible",
       "displayTarget": "{{display}} · cible {{height}}p",
-      "footnote": "La jaquette Steam reste visible jusqu'à ce qu'une bande-annonce lisible soit prête. Les bandes-annonces sont diffusées depuis Steam ou IGN et ne sont pas enregistrées pour une lecture hors ligne."
+      "footnote": "La jaquette Steam reste visible jusqu'à ce qu'une bande-annonce lisible soit prête. Les trailers Steam et IGN sont diffusés ; une bande-annonce YouTube est téléchargée une fois et reste sur cet appareil.",
+      "youtubeHeading": "Bandes-annonces YouTube et locales",
+      "youtubeLabel": "Bandes-annonces YouTube et locales",
+      "youtubeDescription": "Lit une bande-annonce YouTube choisie manuellement ou trouvée automatiquement, ou vos propres fichiers vidéo, via yt-dlp sur cet appareil.",
+      "youtubeSearchLabel": "Recherche YouTube automatique",
+      "youtubeSearchDescription": "Quand Steam et IGN n'ont pas de bande-annonce, yt-dlp cherche sur YouTube, la télécharge et la met en cache pour la prochaine fois.",
+      "localFolderLabel": "Dossier de bandes-annonces locales",
+      "localFolderDescription": "Dossier facultatif avec vos propres fichiers, trouvés via appid.webm, appid.mp4 ou le nom du jeu. Les chemins absolus et avec ~ fonctionnent.",
+      "localFolderEmpty": "Aucun dossier choisi.",
+      "localFolderBrowse": "Parcourir…",
+      "localFolderClear": "Effacer",
+      "toolsLabel": "Outils du backend",
+      "toolsStatus": "yt-dlp : {{ytDlp}} · ffmpeg : {{ffmpeg}}",
+      "toolsFound": "présent",
+      "toolsMissing": "absent",
+      "toolsChecking": "Vérification…"
     },
     "protondb": {
       "title": "Badges ProtonDB",
@@ -1250,7 +1265,8 @@
       "categories": "Catégories",
       "steamData": "Données Steam non affichées dans le formulaire",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Lien ou ID de vidéo YouTube"
     },
     "compat": {
       "statusLabel": "État",
@@ -1341,7 +1357,12 @@
       "shortcutNameNotRestoredTitle": "Le nom du raccourci n'a pas été restauré",
       "nameHistoryForgottenTitle": "Historique des noms oublié",
       "nameHistoryForgottenBody": "Steam n'a pas modifié le nom du raccourci.",
-      "nameHistoryNotClearedTitle": "L'historique des noms n'a pas été effacé"
+      "nameHistoryNotClearedTitle": "L'historique des noms n'a pas été effacé",
+      "youtubeInvalidTitle": "Bande-annonce YouTube invalide",
+      "youtubeInvalidBody": "Saisissez un ID de vidéo YouTube ou un lien watch, shorts ou youtu.be.",
+      "trailerClearedTitle": "Cache de bande-annonce effacé",
+      "trailerClearedBody": "La prochaine vue résoudra à nouveau la bande-annonce.",
+      "trailerClearFailed": "Impossible d'effacer le cache de la bande-annonce"
     },
     "steamTextLanguage": "Langue du texte Steam : {{language}}",
     "fetchSteamText": "Charger le texte de Steam en {{language}}",
@@ -1513,7 +1534,10 @@
       "cropLoading": "Chargement de l'image en pleine résolution…",
       "cropApplying": "Recadrage et application de l'image…",
       "cropLoadFailed": "Impossible de charger l'image pour le recadrage."
-    }
+    },
+    "trailerHeading": "Bande-annonce YouTube",
+    "youtubeTrailerHelp": "Lu sur la page du jeu avant toute bande-annonce automatique. Vide efface le choix.",
+    "clearTrailerCache": "Effacer la bande-annonce en cache"
   },
   "matchPicker": {
     "help": "Recherchez sur Steam, puis sélectionnez un résultat pour vérifier ses détails. Appliquer les charge dans ce formulaire et Enregistrer les conserve. Cela ne renomme pas votre raccourci et ne remplace pas votre jaquette personnalisée.",

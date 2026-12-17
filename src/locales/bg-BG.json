@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} пиксела",
       "displayUnavailable": "Недостъпно",
       "displayTarget": "{{display}} · цел {{height}}p",
-      "footnote": "Изображенията от Steam остават видими, докато не стане готов трейлър за възпроизвеждане. Трейлърите се предават поточно от Steam или IGN и не се запазват за офлайн възпроизвеждане."
+      "footnote": "Изображенията от Steam остават видими, докато не стане готов трейлър за възпроизвеждане. Трейлърите от Steam и IGN се излъчват; YouTube трейлърът се изтегля веднъж и остава на устройството.",
+      "youtubeHeading": "YouTube и локални трейлъри",
+      "youtubeLabel": "YouTube и локални трейлъри",
+      "youtubeDescription": "Възпроизвежда ръчно избран или автоматично намерен YouTube трейлър, или собствени видеофайлове, чрез yt-dlp на това устройство.",
+      "youtubeSearchLabel": "Автоматично търсене в YouTube",
+      "youtubeSearchDescription": "Когато Steam и IGN нямат трейлър, yt-dlp ще намери в YouTube, ще го изтегли и запази за следващия път.",
+      "localFolderLabel": "Папка за локални трейлъри",
+      "localFolderDescription": "Незадължителна папка със собствени файлове, откривани по appid.webm, appid.mp4 или името на играта. Работят абсолютни пътища и с ~.",
+      "localFolderEmpty": "Не е избрана папка.",
+      "localFolderBrowse": "Преглед…",
+      "localFolderClear": "Изчисти",
+      "toolsLabel": "Инструменти на бекенда",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "инсталиран",
+      "toolsMissing": "липсва",
+      "toolsChecking": "Проверка…"
     },
     "protondb": {
       "title": "Значки на ProtonDB",
@@ -1241,7 +1256,8 @@
       "categories": "Категории",
       "steamData": "Данни от Steam, които не се показват във формуляра",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Линк или ID на YouTube видео"
     },
     "compat": {
       "statusLabel": "Състояние",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Името на прекия път не е възстановено",
       "nameHistoryForgottenTitle": "Запазената история на имената е забравена",
       "nameHistoryForgottenBody": "Steam не промени името на прекия път.",
-      "nameHistoryNotClearedTitle": "Запазената история на имената не беше изчистена"
+      "nameHistoryNotClearedTitle": "Запазената история на имената не беше изчистена",
+      "youtubeInvalidTitle": "Невалиден YouTube трейлър",
+      "youtubeInvalidBody": "Въведете ID на YouTube видео или линк watch, shorts или youtu.be.",
+      "trailerClearedTitle": "Кешът на трейлъра е изчистен",
+      "trailerClearedBody": "При следващо показване трейлърът ще бъде намерен отново.",
+      "trailerClearFailed": "Кешът на трейлъра не можа да бъде изчистен"
     },
     "steamTextLanguage": "Език на текста в Steam: {{language}}",
     "fetchSteamText": "Зареждане на текст от Steam на {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Зареждане на изображението в пълна резолюция…",
       "cropApplying": "Изрязване и прилагане на изображението…",
       "cropLoadFailed": "Изображението не можа да се зареди за изрязване."
-    }
+    },
+    "trailerHeading": "YouTube трейлър",
+    "youtubeTrailerHelp": "Възпроизвежда се в страницата на играта преди автоматичен трейлър. Празно изчиства избора.",
+    "clearTrailerCache": "Изчисти кеширания трейлър"
   },
   "matchPicker": {
     "help": "Потърсете в Steam, след което изберете резултат, за да прегледате подробностите му. „Прилагане“ ги зарежда в този формуляр, а „Запазване“ ги запазва. Това не преименува прекия път и не заменя персонализираното ви изображение.",

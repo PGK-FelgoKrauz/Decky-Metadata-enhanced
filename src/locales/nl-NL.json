@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} pixels",
       "displayUnavailable": "Niet beschikbaar",
       "displayTarget": "{{display}} · doel {{height}}p",
-      "footnote": "Steam-illustraties blijven zichtbaar totdat een afspeelbare trailer klaar is. Trailers worden gestreamd van Steam of IGN en worden niet opgeslagen voor offline afspelen."
+      "footnote": "Steam-illustraties blijven zichtbaar totdat een afspeelbare trailer klaar is. Steam- en IGN-trailers worden gestreamd; een YouTube-trailer wordt eenmaal gedownload en blijft op dit apparaat.",
+      "youtubeHeading": "YouTube- en lokale trailers",
+      "youtubeLabel": "YouTube- en lokale trailers",
+      "youtubeDescription": "Speelt een handmatig gekozen of automatisch gevonden YouTube-trailer af, of je eigen videobestanden, via yt-dlp op dit apparaat.",
+      "youtubeSearchLabel": "Automatisch YouTube zoeken",
+      "youtubeSearchDescription": "Als Steam en IGN geen trailer hebben, zoekt yt-dlp op YouTube, downloadt en bewaart die voor de volgende keer.",
+      "localFolderLabel": "Map met lokale trailers",
+      "localFolderDescription": "Optionele map met je eigen trailerbestanden, gevonden via appid.webm, appid.mp4 of de naam van het spel. Absolute paden en ~ werken.",
+      "localFolderEmpty": "Geen map gekozen.",
+      "localFolderBrowse": "Bladeren…",
+      "localFolderClear": "Wissen",
+      "toolsLabel": "Backendhulpmiddelen",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "aanwezig",
+      "toolsMissing": "ontbreekt",
+      "toolsChecking": "Controleren…"
     },
     "protondb": {
       "title": "ProtonDB-badges",
@@ -1241,7 +1256,8 @@
       "categories": "Categorieën",
       "steamData": "Steam-gegevens niet in het formulier",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube-trailerlink of video-id"
     },
     "compat": {
       "statusLabel": "Status",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Naam van snelkoppeling is niet hersteld",
       "nameHistoryForgottenTitle": "Opgeslagen naamgeschiedenis vergeten",
       "nameHistoryForgottenBody": "Steam heeft de naam van de snelkoppeling niet gewijzigd.",
-      "nameHistoryNotClearedTitle": "Opgeslagen naamgeschiedenis is niet gewist"
+      "nameHistoryNotClearedTitle": "Opgeslagen naamgeschiedenis is niet gewist",
+      "youtubeInvalidTitle": "Ongeldige YouTube-trailer",
+      "youtubeInvalidBody": "Voer een YouTube-video-id of een watch-, shorts- of youtu.be-link in.",
+      "trailerClearedTitle": "Trailercache gewist",
+      "trailerClearedBody": "De volgende weergave zoekt de trailer opnieuw op.",
+      "trailerClearFailed": "Kon de trailercache niet wissen"
     },
     "steamTextLanguage": "Taal van Steam-tekst: {{language}}",
     "fetchSteamText": "Steam-tekst laden in {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Artwork in volledige resolutie laden…",
       "cropApplying": "Artwork bijsnijden en toepassen…",
       "cropLoadFailed": "Kan artwork niet laden om bij te snijden."
-    }
+    },
+    "trailerHeading": "YouTube-trailer",
+    "youtubeTrailerHelp": "Speelt op de spelpagina vóór elke automatische trailer. Leeg wist de keuze.",
+    "clearTrailerCache": "Trailer in cache wissen"
   },
   "matchPicker": {
     "help": "Doorzoek Steam en selecteer dan een resultaat om de details te bekijken. Toepassen laadt ze in dit formulier en Opslaan bewaart ze. Je snelkoppeling wordt niet hernoemd en je eigen illustratie wordt niet vervangen.",

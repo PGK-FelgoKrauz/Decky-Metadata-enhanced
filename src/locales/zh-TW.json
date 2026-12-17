@@ -250,7 +250,22 @@
       "displayPixels": "{{width}} × {{height}} 像素",
       "displayUnavailable": "無法使用",
       "displayTarget": "{{display}} · 目標 {{height}}p",
-      "footnote": "在可播放的預告片就緒前，Steam 美術圖會保持顯示。預告片由 Steam 或 IGN 串流播放，不會儲存供離線播放。"
+      "footnote": "在Steam 與 IGN 的預告片線上播放；YouTube 預告片下載一次後保留在本機。",
+      "youtubeHeading": "YouTube 與本機預告片",
+      "youtubeLabel": "YouTube 與本機預告片",
+      "youtubeDescription": "透過本機上的 yt-dlp 播放手動選擇或自動搜尋的 YouTube 預告片，或你自己的影片檔案。",
+      "youtubeSearchLabel": "自動搜尋 YouTube",
+      "youtubeSearchDescription": "當 Steam 和 IGN 都沒有預告片時，讓 yt-dlp 在 YouTube 搜尋、下載並快取，供下次使用。",
+      "localFolderLabel": "本機預告片資料夾",
+      "localFolderDescription": "可選資料夾，存放你自己的預告片檔案，以 appid.webm、appid.mp4 或遊戲名稱比對。支援絕對路徑與 ~ 路徑。",
+      "localFolderEmpty": "尚未選擇資料夾。",
+      "localFolderBrowse": "瀏覽…",
+      "localFolderClear": "清除",
+      "toolsLabel": "後端工具",
+      "toolsStatus": "yt-dlp：{{ytDlp}} · ffmpeg：{{ffmpeg}}",
+      "toolsFound": "已安裝",
+      "toolsMissing": "未安裝",
+      "toolsChecking": "檢查中…"
     },
     "protondb": {
       "title": "ProtonDB 徽章",
@@ -1232,7 +1247,8 @@
       "categories": "分類",
       "steamData": "表單中未顯示的 Steam 資料",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube 預告片連結或影片 ID"
     },
     "compat": {
       "statusLabel": "狀態",
@@ -1323,7 +1339,12 @@
       "shortcutNameNotRestoredTitle": "捷徑名稱未還原",
       "nameHistoryForgottenTitle": "已忘記儲存的名稱歷史記錄",
       "nameHistoryForgottenBody": "Steam 未變更捷徑名稱。",
-      "nameHistoryNotClearedTitle": "未清除已儲存的名稱歷史記錄"
+      "nameHistoryNotClearedTitle": "未清除已儲存的名稱歷史記錄",
+      "youtubeInvalidTitle": "無效的 YouTube 預告片",
+      "youtubeInvalidBody": "請輸入 YouTube 影片 ID 或 watch、shorts、youtu.be 連結。",
+      "trailerClearedTitle": "預告片快取已清除",
+      "trailerClearedBody": "下次檢視時將重新解析預告片。",
+      "trailerClearFailed": "無法清除預告片快取"
     },
     "steamTextLanguage": "Steam 文字語言：{{language}}",
     "fetchSteamText": "載入 Steam 文字（{{language}}）",
@@ -1495,7 +1516,10 @@
       "cropLoading": "正在載入完整解析度圖片…",
       "cropApplying": "正在裁剪並套用圖片…",
       "cropLoadFailed": "無法載入要裁剪的圖片。"
-    }
+    },
+    "trailerHeading": "YouTube 預告片",
+    "youtubeTrailerHelp": "在遊戲頁面優先於任何自動預告片播放。留空即清除選擇。",
+    "clearTrailerCache": "清除已快取的預告片"
   },
   "matchPicker": {
     "help": "搜尋 Steam，然後選取結果以查看詳細資料。套用會將其載入此表單，儲存會將其儲存。它不會重新命名你的捷徑，也不會取代你的自訂美術圖。",

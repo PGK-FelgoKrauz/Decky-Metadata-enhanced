@@ -7,6 +7,8 @@ const backend = vi.hoisted(() => ({
   getTrailerSettings: vi.fn(async (): Promise<Partial<TrailerSettings>> => ({ enabled: false, audioEnabled: false, quality: "auto" })),
   setTrailerSettings: vi.fn(async (settings: unknown) => settings),
   findIgnTrailer: vi.fn(async () => null as unknown),
+  getTrailerMediaTools: vi.fn(async () => ({ ytDlp: false, ffmpeg: false })),
+  findGameTrailer: vi.fn(async () => null as unknown),
 }));
 
 const steam = vi.hoisted(() => ({
@@ -114,6 +116,8 @@ describe("TrailerController behavior", () => {
     backend.getTrailerSettings.mockReset().mockResolvedValue({ enabled: false, audioEnabled: false, quality: "auto" });
     backend.setTrailerSettings.mockReset().mockImplementation(async (settings: unknown) => settings);
     backend.findIgnTrailer.mockReset().mockResolvedValue(null);
+    backend.getTrailerMediaTools.mockReset().mockResolvedValue({ ytDlp: false, ffmpeg: false });
+    backend.findGameTrailer.mockReset().mockResolvedValue(null);
     vi.stubGlobal("window", {
       setInterval: vi.fn(() => 10), clearInterval: vi.fn(),
       setTimeout, clearTimeout, addEventListener: vi.fn(), removeEventListener: vi.fn(),
@@ -284,6 +288,64 @@ describe("TrailerController behavior", () => {
     await controller.poll();
     await flush();
     expect(backend.findIgnTrailer).toHaveBeenCalledWith("Custom Name", "https://www.ign.com/games/deadpool");
+    controller.stop();
+  });
+
+  it("resolves a manual YouTube reference as a preempt trailer source", async () => {
+    steam.metadataCache["570"] = { youtube_trailer: "manual00000", title: "Portal 2" };
+    const controller = mountController({ enabled: true, youtubeEnabled: true });
+    await openGamePage(controller);
+    expect(backend.findGameTrailer).toHaveBeenCalledWith(570, "Portal 2", "manual00000", "preempt");
+    expect(controller.ignFallback).toBeUndefined();
+    controller.stop();
+  });
+
+  it("attaches preempt media to the runtime fallback channel once the backend finds it", async () => {
+    const media = {
+      name: "Portal 2 (YouTube)",
+      preempt: true,
+      candidates: [{ format: "webm", url: "http://127.0.0.1:4242/token/cache/570.webm", height: 480 }],
+    };
+    steam.metadataCache["570"] = { youtube_trailer: "manual00000", title: "Portal 2" };
+    backend.findGameTrailer.mockResolvedValue(media);
+    const controller = mountController({ enabled: true, youtubeEnabled: true });
+    const runtime = (window as any).__deckyMetadataTrailerRuntime;
+    await openGamePage(controller);
+    expect(controller.ignFallback).toEqual(media);
+    expect((window as any).__deckyMetadataTrailerOwner.ignFallback).toEqual(media);
+    expect(runtime.update).toHaveBeenCalledWith(
+      expect.anything(), expect.any(Number), expect.anything(), media,
+    );
+    controller.stop();
+  });
+
+  it("skips YouTube lookups entirely while the YouTube source is disabled", async () => {
+    steam.metadataCache["570"] = { youtube_trailer: "manual00000", title: "Portal 2" };
+    const controller = mountController();
+    await openGamePage(controller);
+    expect(backend.findGameTrailer).not.toHaveBeenCalled();
+    controller.stop();
+  });
+
+  it("searches YouTube automatically only after IGN finds no trailer", async () => {
+    const shortcutId = 0x80000010;
+    steam.route = `/routes/library/app/${shortcutId}`;
+    steam.overview.set(shortcutId, { appid: shortcutId, app_type: 1073741824, display_name: "Bloodborne" });
+    const controller = mountController({ enabled: true, youtubeEnabled: true });
+    (window as any).__deckyMetadataTrailerRuntime.snapshot.mockReturnValue({
+      status: "Finding IGN trailer", needsIgnFallback: true,
+    });
+    backend.findIgnTrailer.mockResolvedValue(null);
+    const media = {
+      name: "Bloodborne (YouTube)",
+      candidates: [{ format: "mp4", url: "http://127.0.0.1:4242/token/cache/x.mp4", height: 480 }],
+    };
+    backend.findGameTrailer.mockResolvedValue(media);
+
+    await controller.poll();
+    await flush();
+    expect(backend.findGameTrailer).toHaveBeenCalledWith(shortcutId, "Bloodborne", null, "search");
+    expect((window as any).__deckyMetadataTrailerOwner.ignFallback).toEqual(media);
     controller.stop();
   });
 

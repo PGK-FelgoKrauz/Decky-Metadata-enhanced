@@ -252,7 +252,22 @@
       "displayPixels": "{{width}} × {{height}} píxeis",
       "displayUnavailable": "Indisponível",
       "displayTarget": "{{display}} · alvo {{height}}p",
-      "footnote": "A arte da Steam permanece visível até um trailer reproduzível estar pronto. Os trailers são transmitidos da Steam ou da IGN e não são guardados para reprodução offline."
+      "footnote": "A arte da Steam permanece visível até um trailer reproduzível estar pronto. Os trailers do Steam e do IGN são transmitidos; um trailer do YouTube é transferido uma vez e fica neste dispositivo.",
+      "youtubeHeading": "Trailers do YouTube e locais",
+      "youtubeLabel": "Trailers do YouTube e locais",
+      "youtubeDescription": "Reproduz um trailer do YouTube escolhido manualmente ou encontrado automaticamente, ou os seus próprios ficheiros de vídeo, através do yt-dlp neste dispositivo.",
+      "youtubeSearchLabel": "Pesquisa automática no YouTube",
+      "youtubeSearchDescription": "Quando o Steam e o IGN não têm trailer, o yt-dlp pesquisa no YouTube, transfere e guarda para a próxima vez.",
+      "localFolderLabel": "Pasta de trailers locais",
+      "localFolderDescription": "Pasta opcional com os seus próprios ficheiros de trailer, encontrados por appid.webm, appid.mp4 ou o nome do jogo. Caminhos absolutos e com ~ funcionam.",
+      "localFolderEmpty": "Nenhuma pasta escolhida.",
+      "localFolderBrowse": "Procurar…",
+      "localFolderClear": "Limpar",
+      "toolsLabel": "Ferramentas do backend",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "presente",
+      "toolsMissing": "ausente",
+      "toolsChecking": "A verificar…"
     },
     "protondb": {
       "title": "Selos do ProtonDB",
@@ -1250,7 +1265,8 @@
       "categories": "Categorias",
       "steamData": "Dados da Steam não apresentados no formulário",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Ligação ou ID de vídeo do YouTube"
     },
     "compat": {
       "statusLabel": "Estado",
@@ -1341,7 +1357,12 @@
       "shortcutNameNotRestoredTitle": "O nome do atalho não foi restaurado",
       "nameHistoryForgottenTitle": "Histórico de nomes guardado esquecido",
       "nameHistoryForgottenBody": "A Steam não alterou o nome do atalho.",
-      "nameHistoryNotClearedTitle": "O histórico de nomes guardado não foi limpo"
+      "nameHistoryNotClearedTitle": "O histórico de nomes guardado não foi limpo",
+      "youtubeInvalidTitle": "Trailer do YouTube inválido",
+      "youtubeInvalidBody": "Introduza um ID de vídeo do YouTube ou uma ligação watch, shorts ou youtu.be.",
+      "trailerClearedTitle": "Cache do trailer limpa",
+      "trailerClearedBody": "A próxima visualização resolverá o trailer de novo.",
+      "trailerClearFailed": "Não foi possível limpar a cache do trailer"
     },
     "steamTextLanguage": "Idioma do texto da Steam: {{language}}",
     "fetchSteamText": "Carregar texto da Steam em {{language}}",
@@ -1513,7 +1534,10 @@
       "cropLoading": "A carregar imagem em resolução total…",
       "cropApplying": "A recortar e aplicar imagem…",
       "cropLoadFailed": "Não foi possível carregar a imagem para recortar."
-    }
+    },
+    "trailerHeading": "Trailer do YouTube",
+    "youtubeTrailerHelp": "Reproduz na página do jogo antes de qualquer trailer automático. Vazio limpa a escolha.",
+    "clearTrailerCache": "Limpar trailer em cache"
   },
   "matchPicker": {
     "help": "Pesquise na Steam e selecione um resultado para rever os detalhes. Aplicar carrega-os neste formulário e Guardar mantém-nos. Não renomeia o seu atalho nem substitui a sua arte personalizada.",

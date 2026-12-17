@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} piksel",
       "displayUnavailable": "Kullanılamıyor",
       "displayTarget": "{{display}} · hedef {{height}}p",
-      "footnote": "Oynatılabilir bir fragman hazır olana kadar Steam görselleri görünür kalır. Fragmanlar Steam veya IGN'den akışla oynatılır ve çevrimdışı oynatma için kaydedilmez."
+      "footnote": "Oynatılabilir bir fragman hazır olana kadar Steam görselleri görünür kalır. Steam ve IGN fragmanları akıtılır; bir YouTube fragmanı bir kez indirilir ve bu cihazda kalır.",
+      "youtubeHeading": "YouTube ve yerel fragmanlar",
+      "youtubeLabel": "YouTube ve yerel fragmanlar",
+      "youtubeDescription": "Bu cihazdaki yt-dlp aracılığıyla elle seçilen veya otomatik bulunan bir YouTube fragmanını ya da kendi video dosyalarınızı oynatır.",
+      "youtubeSearchLabel": "Otomatik YouTube araması",
+      "youtubeSearchDescription": "Steam ve IGN'de fragman yoksa yt-dlp YouTube'da arar, indirir ve sonraki sefer için saklar.",
+      "localFolderLabel": "Yerel fragman klasörü",
+      "localFolderDescription": "Kendi fragman dosyalarınız için isteğe bağlı klasör; appid.webm, appid.mp4 veya oyun adına göre eşleşir. Mutlak ve ~ yolları çalışır.",
+      "localFolderEmpty": "Klasör seçilmedi.",
+      "localFolderBrowse": "Gözat…",
+      "localFolderClear": "Temizle",
+      "toolsLabel": "Arka uç araçları",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "kurulu",
+      "toolsMissing": "eksik",
+      "toolsChecking": "Denetleniyor…"
     },
     "protondb": {
       "title": "ProtonDB rozetleri",
@@ -1241,7 +1256,8 @@
       "categories": "Kategoriler",
       "steamData": "Formda gösterilmeyen Steam verileri",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube fragman bağlantısı veya video kimliği"
     },
     "compat": {
       "statusLabel": "Durum",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Kısayol adı geri yüklenmedi",
       "nameHistoryForgottenTitle": "Kaydedilmiş ad geçmişi unutuldu",
       "nameHistoryForgottenBody": "Steam kısayol adını değiştirmedi.",
-      "nameHistoryNotClearedTitle": "Kaydedilmiş ad geçmişi temizlenmedi"
+      "nameHistoryNotClearedTitle": "Kaydedilmiş ad geçmişi temizlenmedi",
+      "youtubeInvalidTitle": "Geçersiz YouTube fragmanı",
+      "youtubeInvalidBody": "Bir YouTube video kimliği ya da watch, shorts veya youtu.be bağlantısı girin.",
+      "trailerClearedTitle": "Fragman önbelleği temizlendi",
+      "trailerClearedBody": "Sonraki görüntülemede fragman yeniden bulunacak.",
+      "trailerClearFailed": "Fragman önbelleği temizlenemedi"
     },
     "steamTextLanguage": "Steam metin dili: {{language}}",
     "fetchSteamText": "Steam metnini {{language}} dilinde yükle",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Tam çözünürlüklü görsel yükleniyor…",
       "cropApplying": "Görsel kırpılıyor ve uygulanıyor…",
       "cropLoadFailed": "Kırpma için görsel yüklenemedi."
-    }
+    },
+    "trailerHeading": "YouTube fragmanı",
+    "youtubeTrailerHelp": "Oyun sayfasında otomatik fragmanlardan önce oynatılır. Boş bırakmak seçimi kaldırır.",
+    "clearTrailerCache": "Önbellekteki fragmanı temizle"
   },
   "matchPicker": {
     "help": "Steam'de arayın, ardından ayrıntılarını gözden geçirmek için bir sonuç seçin. Uygula bunları bu forma yükler ve Kaydet saklar. Kısayolunuzu yeniden adlandırmaz veya özel görselinizi değiştirmez.",

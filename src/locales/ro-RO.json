@@ -252,7 +252,22 @@
       "displayPixels": "{{width}} × {{height}} pixeli",
       "displayUnavailable": "Indisponibil",
       "displayTarget": "{{display}} · țintă {{height}}p",
-      "footnote": "Imaginea Steam rămâne vizibilă până când un trailer redabil este gata. Trailerele sunt transmise de pe Steam sau IGN și nu sunt salvate pentru redare offline."
+      "footnote": "Imaginea Steam rămâne vizibilă până când un trailer redabil este gata. Trailerele Steam și IGN sunt transmise; un trailer YouTube se descarcă o dată și rămâne pe acest dispozitiv.",
+      "youtubeHeading": "Trailere YouTube și locale",
+      "youtubeLabel": "Trailere YouTube și locale",
+      "youtubeDescription": "Redă un trailer YouTube ales manual sau găsit automat, sau propriile fișiere video, prin yt-dlp pe acest dispozitiv.",
+      "youtubeSearchLabel": "Căutare automată pe YouTube",
+      "youtubeSearchDescription": "Când Steam și IGN nu au trailer, yt-dlp caută pe YouTube, îl descarcă și îl păstrează pentru data viitoare.",
+      "localFolderLabel": "Dosarul cu trailere locale",
+      "localFolderDescription": "Dosar opțional cu propriile fișiere de trailer, găsite după appid.webm, appid.mp4 sau numele jocului. Funcționează căile absolute și cu ~.",
+      "localFolderEmpty": "Niciun dosar ales.",
+      "localFolderBrowse": "Răsfoiește…",
+      "localFolderClear": "Golește",
+      "toolsLabel": "Unelte backend",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "prezent",
+      "toolsMissing": "absent",
+      "toolsChecking": "Se verifică…"
     },
     "protondb": {
       "title": "Insigne ProtonDB",
@@ -1250,7 +1265,8 @@
       "categories": "Categorii",
       "steamData": "Date Steam care nu sunt afișate în formular",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Link sau ID de video YouTube"
     },
     "compat": {
       "statusLabel": "Stare",
@@ -1341,7 +1357,12 @@
       "shortcutNameNotRestoredTitle": "Numele scurtăturii nu a fost restaurat",
       "nameHistoryForgottenTitle": "Istoricul numelor salvat a fost uitat",
       "nameHistoryForgottenBody": "Steam nu a schimbat numele scurtăturii.",
-      "nameHistoryNotClearedTitle": "Istoricul numelor salvat nu a fost șters"
+      "nameHistoryNotClearedTitle": "Istoricul numelor salvat nu a fost șters",
+      "youtubeInvalidTitle": "Trailer YouTube invalid",
+      "youtubeInvalidBody": "Introduceți un ID de video YouTube sau un link watch, shorts sau youtu.be.",
+      "trailerClearedTitle": "Cache-ul trailerului a fost golit",
+      "trailerClearedBody": "Următoarea vizualizare va rezolva din nou trailerul.",
+      "trailerClearFailed": "Nu s-a putut goli cache-ul trailerului"
     },
     "steamTextLanguage": "Limba textului Steam: {{language}}",
     "fetchSteamText": "Încarcă textul Steam în {{language}}",
@@ -1513,7 +1534,10 @@
       "cropLoading": "Se încarcă imaginea la rezoluție completă…",
       "cropApplying": "Se decupează și se aplică imaginea…",
       "cropLoadFailed": "Nu s-a putut încărca imaginea pentru decupare."
-    }
+    },
+    "trailerHeading": "Trailer YouTube",
+    "youtubeTrailerHelp": "Rulează pe pagina jocului înaintea oricărui trailer automat. Gol elimină alegerea.",
+    "clearTrailerCache": "Golește trailerul din cache"
   },
   "matchPicker": {
     "help": "Caută pe Steam, apoi selectează un rezultat pentru a-i verifica detaliile. Aplică le încarcă în acest formular, iar Salvează le păstrează. Nu redenumește scurtătura și nu înlocuiește imaginea personalizată.",

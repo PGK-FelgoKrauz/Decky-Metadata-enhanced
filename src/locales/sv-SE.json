@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} pixlar",
       "displayUnavailable": "Inte tillgänglig",
       "displayTarget": "{{display}} · mål {{height}}p",
-      "footnote": "Steam-grafik visas tills en spelbar trailer är klar. Trailers strömmas från Steam eller IGN och sparas inte för uppspelning offline."
+      "footnote": "Steam-grafik visas tills en spelbar trailer är klar. Steam- och IGN-trailers strömmas; en YouTube-trailer laddas ner en gång och blir kvar på enheten.",
+      "youtubeHeading": "YouTube- och lokala trailers",
+      "youtubeLabel": "YouTube- och lokala trailers",
+      "youtubeDescription": "Spelar en manuellt vald eller automatiskt hittad YouTube-trailer, eller egna videofiler, via yt-dlp på den här enheten.",
+      "youtubeSearchLabel": "Automatisk YouTube-sökning",
+      "youtubeSearchDescription": "När Steam och IGN inte har en trailer letar yt-dlp på YouTube, laddar ner och sparar den till nästa gång.",
+      "localFolderLabel": "Mapp för lokala trailers",
+      "localFolderDescription": "Valfri mapp med egna trailerfiler, matchade via appid.webm, appid.mp4 eller spelets namn. Absoluta sökvägar och ~ fungerar.",
+      "localFolderEmpty": "Ingen mapp vald.",
+      "localFolderBrowse": "Bläddra…",
+      "localFolderClear": "Rensa",
+      "toolsLabel": "Backendverktyg",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "finns",
+      "toolsMissing": "saknas",
+      "toolsChecking": "Kontrollerar…"
     },
     "protondb": {
       "title": "ProtonDB-märken",
@@ -1241,7 +1256,8 @@
       "categories": "Kategorier",
       "steamData": "Steam-data som inte visas i formuläret",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube-trailerlänk eller video-id"
     },
     "compat": {
       "statusLabel": "Status",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Genvägens namn återställdes inte",
       "nameHistoryForgottenTitle": "Sparad namnhistorik har glömts bort",
       "nameHistoryForgottenBody": "Steam ändrade inte genvägens namn.",
-      "nameHistoryNotClearedTitle": "Sparad namnhistorik rensades inte"
+      "nameHistoryNotClearedTitle": "Sparad namnhistorik rensades inte",
+      "youtubeInvalidTitle": "Ogiltig YouTube-trailer",
+      "youtubeInvalidBody": "Ange ett YouTube-video-id eller en watch-, shorts- eller youtu.be-länk.",
+      "trailerClearedTitle": "Trailercachen rensades",
+      "trailerClearedBody": "Nästa visning letar upp trailern igen.",
+      "trailerClearFailed": "Kunde inte rensa trailercachen"
     },
     "steamTextLanguage": "Språk för Steam-text: {{language}}",
     "fetchSteamText": "Läs in Steam-text på {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Läser in bild i full upplösning…",
       "cropApplying": "Beskär och tillämpar bild…",
       "cropLoadFailed": "Kunde inte läsa in bilden för beskärning."
-    }
+    },
+    "trailerHeading": "YouTube-trailer",
+    "youtubeTrailerHelp": "Spelas på spelsidan före alla automatiska trailers. Tomt rensar valet.",
+    "clearTrailerCache": "Rensa cachad trailer"
   },
   "matchPicker": {
     "help": "Sök på Steam och välj sedan ett resultat för att granska detaljerna. Använd läser in dem i det här formuläret och Spara sparar dem. Det döper inte om din genväg och ersätter inte din egen grafik.",

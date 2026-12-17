@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} Pixel",
       "displayUnavailable": "Nicht verfügbar",
       "displayTarget": "{{display}} · Ziel {{height}}p",
-      "footnote": "Steam-Artwork bleibt sichtbar, bis ein abspielbarer Trailer bereit ist. Trailer werden von Steam oder IGN gestreamt und nicht für die Offline-Wiedergabe gespeichert."
+      "footnote": "Steam-Artwork bleibt sichtbar, bis ein abspielbarer Trailer bereit ist. Steam- und IGN-Trailer werden gestreamt; ein YouTube-Trailer wird einmal geladen und bleibt auf diesem Gerät.",
+      "youtubeHeading": "YouTube- und lokale Trailer",
+      "youtubeLabel": "YouTube- und lokale Trailer",
+      "youtubeDescription": "Spielt einen manuell gewählten oder automatisch gesuchten YouTube-Trailer oder eigene Videodateien über yt-dlp auf diesem Gerät ab.",
+      "youtubeSearchLabel": "Automatische YouTube-Suche",
+      "youtubeSearchDescription": "Wenn Steam und IGN keinen Trailer haben, sucht yt-dlp auf YouTube, lädt ihn herunter und speichert ihn für das nächste Mal.",
+      "localFolderLabel": "Ordner für lokale Trailer",
+      "localFolderDescription": "Optionaler Ordner mit eigenen Trailerdateien, gefunden über appid.webm, appid.mp4 oder den Namen des Spiels. Absolute Pfade und ~ funktionieren.",
+      "localFolderEmpty": "Kein Ordner gewählt.",
+      "localFolderBrowse": "Durchsuchen…",
+      "localFolderClear": "Leeren",
+      "toolsLabel": "Backend-Werkzeuge",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "vorhanden",
+      "toolsMissing": "fehlt",
+      "toolsChecking": "Prüfen…"
     },
     "protondb": {
       "title": "ProtonDB-Abzeichen",
@@ -1241,7 +1256,8 @@
       "categories": "Kategorien",
       "steamData": "Nicht im Formular angezeigte Steam-Daten",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube-Trailer-Link oder Video-ID"
     },
     "compat": {
       "statusLabel": "Status",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Verknüpfungsname wurde nicht wiederhergestellt",
       "nameHistoryForgottenTitle": "Gespeicherter Namensverlauf vergessen",
       "nameHistoryForgottenBody": "Steam hat den Verknüpfungsnamen nicht geändert.",
-      "nameHistoryNotClearedTitle": "Gespeicherter Namensverlauf wurde nicht gelöscht"
+      "nameHistoryNotClearedTitle": "Gespeicherter Namensverlauf wurde nicht gelöscht",
+      "youtubeInvalidTitle": "Ungültiger YouTube-Trailer",
+      "youtubeInvalidBody": "Gib eine YouTube-Video-ID oder einen watch-, shorts- oder youtu.be-Link ein.",
+      "trailerClearedTitle": "Trailer-Cache geleert",
+      "trailerClearedBody": "Die nächste Ansicht löst den Trailer erneut auf.",
+      "trailerClearFailed": "Trailer-Cache konnte nicht geleert werden"
     },
     "steamTextLanguage": "Sprache des Steam-Texts: {{language}}",
     "fetchSteamText": "Steam-Text auf {{language}} laden",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Artwork in voller Auflösung wird geladen…",
       "cropApplying": "Artwork wird zugeschnitten und angewendet…",
       "cropLoadFailed": "Artwork konnte zum Zuschneiden nicht geladen werden."
-    }
+    },
+    "trailerHeading": "YouTube-Trailer",
+    "youtubeTrailerHelp": "Spielt auf der Spielseite vor jedem automatischen Trailer. Leer löscht die Auswahl.",
+    "clearTrailerCache": "Trailer aus Cache entfernen"
   },
   "matchPicker": {
     "help": "Durchsuche Steam und wähle dann ein Ergebnis, um die Details zu prüfen. Anwenden lädt sie in dieses Formular, Speichern übernimmt sie. Es benennt deine Verknüpfung nicht um und ersetzt dein eigenes Artwork nicht.",

@@ -84,11 +84,14 @@ export function deckyMetadataTrailerRuntimeFactory(nextSettings, ownerId, settin
         try { parsed = base ? new URL(value, base) : new URL(value); }
         catch { return null; }
         const host = parsed.hostname.toLowerCase().replace(/\.$/, "");
-        if (parsed.protocol !== "https:" || parsed.username || parsed.password || !host ||
+        // The plugin backend's own trailer media server, loopback-only with a token path.
+        const loopback = parsed.protocol === "http:" && host === "127.0.0.1" && parsed.port &&
+            !parsed.username && !parsed.password;
+        if (!loopback && (parsed.protocol !== "https:" || parsed.username || parsed.password || !host ||
             host === "steamloopback.host" || host.endsWith(".steamloopback.host") ||
             host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
             host.endsWith(".internal") || host.endsWith(".lan") || host.endsWith(".home") ||
-            host.endsWith(".onion") || /^\[.*\]$/.test(host) || /^\d+(?:\.\d+){0,3}$/.test(host)) return null;
+            host.endsWith(".onion") || /^\[.*\]$/.test(host) || /^\d+(?:\.\d+){0,3}$/.test(host))) return null;
         return parsed.href;
     };
     const readBoundedBody = async (response, maximumBytes, asText) => {
@@ -193,9 +196,11 @@ export function deckyMetadataTrailerRuntimeFactory(nextSettings, ownerId, settin
         if (value === undefined) return undefined;
         if (!value || typeof value.name !== "string" || !value.name.trim() || !Array.isArray(value.candidates)) return null;
         const candidates = value.candidates.slice(0, 8).filter((item) =>
-            item?.format === "mp4" && typeof item.url === "string" && safeMediaUrl(item.url) &&
+            (item?.format === "mp4" || item?.format === "webm") && typeof item.url === "string" && safeMediaUrl(item.url) &&
             Number.isInteger(item.height) && item.height >= 360 && item.height <= 4320);
-        return candidates.length ? { name: value.name.trim().slice(0, 200), candidates } : null;
+        return candidates.length
+            ? { name: value.name.trim().slice(0, 200), candidates, preempt: value.preempt === true }
+            : null;
     };
     let activeIdentity = normalizeIdentity(identity);
     let activeIgnFallback = normalizeIgnFallback(nextIgnFallback);
@@ -1576,7 +1581,12 @@ export function deckyMetadataTrailerRuntimeFactory(nextSettings, ownerId, settin
             this.status = rt("searchTrailerForApp", { appId });
             const sourceAppId = this.identity.sourceAppId;
             let trailer, sourceKind = "steam";
-            if (sourceAppId === null || this.steamUnavailable) {
+            // A manual or local source preempts Steam's own trailer candidates.
+            if (this.ignFallback?.preempt === true && this.ignFallback.candidates.length) {
+                sourceKind = "ign";
+                trailer = { ok: true, name: this.ignFallback.name, candidates: this.ignFallback.candidates };
+            }
+            else if (sourceAppId === null || this.steamUnavailable) {
                 sourceKind = "ign";
             }
             else {

@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} pixels",
       "displayUnavailable": "Unavailable",
       "displayTarget": "{{display}} · target {{height}}p",
-      "footnote": "Steam artwork stays visible until a playable trailer is ready. Trailers stream from Steam or IGN and are not saved for offline playback."
+      "footnote": "Steam artwork stays visible until a playable trailer is ready. Steam and IGN trailers stream; a YouTube trailer downloads once and stays on this device.",
+      "youtubeHeading": "YouTube & local trailers",
+      "youtubeLabel": "YouTube and local trailers",
+      "youtubeDescription": "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+      "youtubeSearchLabel": "Automatic YouTube search",
+      "youtubeSearchDescription": "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+      "localFolderLabel": "Local trailer folder",
+      "localFolderDescription": "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+      "localFolderEmpty": "No folder chosen.",
+      "localFolderBrowse": "Browse…",
+      "localFolderClear": "Clear",
+      "toolsLabel": "Backend tools",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "found",
+      "toolsMissing": "not found",
+      "toolsChecking": "Checking…"
     },
     "protondb": {
       "title": "ProtonDB badges",
@@ -1241,7 +1256,8 @@
       "categories": "Categories",
       "steamData": "Steam data not shown in the form",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube trailer link or video ID"
     },
     "compat": {
       "statusLabel": "Status",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Shortcut name was not restored",
       "nameHistoryForgottenTitle": "Saved name history forgotten",
       "nameHistoryForgottenBody": "Steam did not change the shortcut name.",
-      "nameHistoryNotClearedTitle": "Saved name history was not cleared"
+      "nameHistoryNotClearedTitle": "Saved name history was not cleared",
+      "youtubeInvalidTitle": "Invalid YouTube trailer",
+      "youtubeInvalidBody": "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+      "trailerClearedTitle": "Trailer cache cleared",
+      "trailerClearedBody": "The next view will resolve the trailer again.",
+      "trailerClearFailed": "Could not clear the trailer cache"
     },
     "steamTextLanguage": "Steam text language: {{language}}",
     "fetchSteamText": "Load Steam text in {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Loading full-resolution artwork…",
       "cropApplying": "Cropping and applying artwork…",
       "cropLoadFailed": "Could not load artwork for cropping."
-    }
+    },
+    "trailerHeading": "YouTube trailer",
+    "youtubeTrailerHelp": "Plays on the game page before any automatic trailer. Empty clears the choice.",
+    "clearTrailerCache": "Clear cached trailer"
   },
   "matchPicker": {
     "help": "Search Steam, then select a result to review its details. Apply loads them into this form and Save stores them. Save does not rename your shortcut. If Automatically apply Steam artwork is on, Save also applies Steam artwork.",

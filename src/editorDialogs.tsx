@@ -11,6 +11,7 @@ type TFunction = typeof t;
 
 const FIELD_LABEL_KEYS: Record<DraftFieldKey, string> = {
   finished: "editor.field.finished",
+  youtubeTrailer: "editor.field.youtubeTrailer",
   title: "editor.field.title",
   description: "editor.field.description",
   developers: "editor.field.developers",

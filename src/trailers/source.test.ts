@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isTrailerHomeRoute, resolveTrailerAppSource, resolveTrailerSource } from "./source";
+import { isTrailerHomeRoute, parseYoutubeTrailerId, resolveTrailerAppSource, resolveTrailerSource } from "./source";
 
 const nativeGame = { appid: 55150, app_type: 1 };
 const shortcut = { appid: 0x80000010, app_type: 1073741824 };
@@ -101,5 +101,26 @@ describe("Home trailer source boundaries", () => {
     });
     expect(resolveTrailerAppSource({ ...context, overview: { ...shortcut, appid: shortcut.appid + 1 } })).toBeNull();
     expect(resolveTrailerAppSource({ ...context, hydrated: false })).toBeNull();
+  });
+});
+
+describe("parseYoutubeTrailerId", () => {
+  it("accepts a raw id and the supported YouTube link shapes", () => {
+    expect(parseYoutubeTrailerId("dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
+    expect(parseYoutubeTrailerId("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1s")).toBe("dQw4w9WgXcQ");
+    expect(parseYoutubeTrailerId("https://youtu.be/dQw4w9WgXcQ?si=2")).toBe("dQw4w9WgXcQ");
+    expect(parseYoutubeTrailerId("https://www.youtube.com/shorts/dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
+    expect(parseYoutubeTrailerId("https://m.youtube.com/watch?v=dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
+    expect(parseYoutubeTrailerId("https://youtube.com/embed/dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
+  });
+
+  it("rejects empty text, other sites, search pages, and malformed ids", () => {
+    expect(parseYoutubeTrailerId("")).toBeNull();
+    expect(parseYoutubeTrailerId("   ")).toBeNull();
+    expect(parseYoutubeTrailerId("not a link")).toBeNull();
+    expect(parseYoutubeTrailerId("https://vimeo.com/12345")).toBeNull();
+    expect(parseYoutubeTrailerId("https://youtube.com/results?search_query=x")).toBeNull();
+    expect(parseYoutubeTrailerId("https://youtube.com/watch?v=short")).toBeNull();
+    expect(parseYoutubeTrailerId("dQw4w9WgX")).toBeNull();
   });
 });

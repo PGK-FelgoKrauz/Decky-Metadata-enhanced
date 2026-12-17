@@ -1,6 +1,7 @@
-import { DialogControlsSection, DropdownItem, Field, SliderField, ToggleField } from "@decky/ui";
+import { DialogButton, DialogControlsSection, DropdownItem, Field, SliderField, ToggleField } from "@decky/ui";
 import { SettingsSectionHeader } from "../SettingsSectionHeader";
 
+import { pickLocalFolder } from "../../deckyFilePicker";
 import { useT } from "../../i18n";
 import { inlineStatusStyle } from "../../styles";
 import type { TrailerControllerSnapshot } from "../../trailers/controller";
@@ -18,6 +19,9 @@ type GameTrailersBodyProps = {
   onDetailFadeInDelayChange: (seconds: number) => void;
   onHomeFadeInDelayChange: (seconds: number) => void;
   onQualityChange: (quality: TrailerQuality) => void | Promise<boolean>;
+  onYoutubeEnabledChange: (enabled: boolean) => void;
+  onYoutubeSearchEnabledChange: (enabled: boolean) => void;
+  onLocalFolderChange: (folder: string) => void;
 };
 
 export function GameTrailersBody({
@@ -30,6 +34,9 @@ export function GameTrailersBody({
   onDetailFadeInDelayChange,
   onHomeFadeInDelayChange,
   onQualityChange,
+  onYoutubeEnabledChange,
+  onYoutubeSearchEnabledChange,
+  onLocalFolderChange,
 }: GameTrailersBodyProps) {
   const t = useT();
   const qualityOptions: Array<{ data: TrailerQuality; label: string }> = [
@@ -58,6 +65,22 @@ export function GameTrailersBody({
     t("trailers.matchesUnavailable"),
   ]);
   const displayStatus = actionableStatuses.has(state.status) ? state.status : undefined;
+  const youtubeDependentDisabled = dependentDisabled || !state.settings.youtubeEnabled;
+  const pickFolder = async (change: (folder: string) => void) => {
+    try {
+      const picked = await pickLocalFolder({ startPath: state.settings.localTrailerFolder || undefined });
+      if (picked) change(picked);
+    } catch { /* A cancelled or unavailable picker keeps the current folder. */ }
+  };
+  const localFolderDescription = state.settings.localTrailerFolder
+    ? t("qam.trailers.localFolderDescription")
+    : `${t("qam.trailers.localFolderDescription")} ${t("qam.trailers.localFolderEmpty")}`;
+  const toolsStatus = state.mediaTools === null
+    ? t("qam.trailers.toolsChecking")
+    : t("qam.trailers.toolsStatus", {
+        ytDlp: t(state.mediaTools.ytDlp ? "qam.trailers.toolsFound" : "qam.trailers.toolsMissing"),
+        ffmpeg: t(state.mediaTools.ffmpeg ? "qam.trailers.toolsFound" : "qam.trailers.toolsMissing"),
+      });
 
   return (
     <>
@@ -99,6 +122,57 @@ export function GameTrailersBody({
             {state.settingsError ? <div style={inlineStatusStyle("error")}>{state.settingsError}</div> : null}
           </Field>
         ) : null}
+      </DialogControlsSection>
+      <DialogControlsSection>
+        <SettingsSectionHeader>{t("qam.trailers.youtubeHeading")}</SettingsSectionHeader>
+        <ToggleField
+          label={t("qam.trailers.youtubeLabel")}
+          description={t("qam.trailers.youtubeDescription")}
+          checked={state.settings.youtubeEnabled}
+          disabled={dependentDisabled}
+          onChange={onYoutubeEnabledChange}
+        />
+        <ToggleField
+          label={t("qam.trailers.youtubeSearchLabel")}
+          description={t("qam.trailers.youtubeSearchDescription")}
+          checked={state.settings.youtubeSearchEnabled}
+          disabled={youtubeDependentDisabled}
+          onChange={onYoutubeSearchEnabledChange}
+        />
+        <Field
+          label={t("qam.trailers.localFolderLabel")}
+          description={localFolderDescription}
+          childrenLayout="below"
+          padding="standard"
+          focusable={true}
+          highlightOnFocus={true}
+        >
+          <div style={{ color: colors.textSecondary, wordBreak: "break-all" }}>
+            {state.settings.localTrailerFolder || t("qam.trailers.localFolderEmpty")}
+          </div>
+          <div style={{ display: "flex", gap: "8px", marginTop: "8px" }}>
+            <DialogButton
+              disabled={dependentDisabled}
+              onClick={() => { void pickFolder(onLocalFolderChange); }}
+            >
+              {t("qam.trailers.localFolderBrowse")}
+            </DialogButton>
+            <DialogButton
+              disabled={dependentDisabled || !state.settings.localTrailerFolder}
+              onClick={() => onLocalFolderChange("")}
+            >
+              {t("qam.trailers.localFolderClear")}
+            </DialogButton>
+          </div>
+        </Field>
+        <Field
+          label={t("qam.trailers.toolsLabel")}
+          focusable={false}
+          childrenLayout="below"
+          padding="standard"
+        >
+          <div style={{ color: colors.textSecondary }}>{toolsStatus}</div>
+        </Field>
       </DialogControlsSection>
       <DialogControlsSection>
         <SettingsSectionHeader>{t("qam.trailers.detailHeading")}</SettingsSectionHeader>

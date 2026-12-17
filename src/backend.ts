@@ -39,6 +39,7 @@ import {
   SgdbSlotFilter,
   IgnTrailerResult,
   ProtonDbTier,
+  TrailerMediaTools,
 } from "./types";
 import type { HltbSettings } from "./hltb/settings";
 import type { PlaytimeScope } from "./playtime/api";
@@ -232,6 +233,23 @@ export const setTrailerSettings = callable<
   [settings: TrailerSettings],
   TrailerSettings
 >("set_trailer_settings");
+/** Whether yt-dlp and ffmpeg are on this device's PATH. */
+export const getTrailerMediaTools = callable<[], TrailerMediaTools>(
+  "get_trailer_media_tools"
+);
+/**
+ * Resolves YouTube (yt-dlp) and local-folder trailer media for one game.
+ * `mode` selects manual/local sources ("preempt") or automatic search ("search").
+ */
+export const findGameTrailer = callable<
+  [appId: number, title: string, manualRef?: string | null, mode?: "preempt" | "search"],
+  IgnTrailerResult | null
+>("find_game_trailer");
+/** Drops one game's cached YouTube trailer download. */
+export const clearYouTubeTrailerCache = callable<
+  [appId: number],
+  { ok: boolean; cleared: boolean }
+>("clear_youtube_trailer_cache");
 export const getMiniAchievementsEnabled = callable<[], boolean>("get_mini_achievements_enabled");
 export const setMiniAchievementsEnabled = callable<[enabled: boolean], boolean>(
   "set_mini_achievements_enabled"

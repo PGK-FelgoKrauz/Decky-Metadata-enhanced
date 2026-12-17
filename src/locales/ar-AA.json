@@ -255,7 +255,22 @@
       "displayPixels": "{{width}} × {{height}} بكسل",
       "displayUnavailable": "غير متاح",
       "displayTarget": "{{display}} · الهدف {{height}}p",
-      "footnote": "تبقى رسومات Steam ظاهرة حتى يصبح المقطع الدعائي جاهزًا للتشغيل. تُبثّ المقاطع من Steam أو IGN ولا تُحفظ للتشغيل دون اتصال."
+      "footnote": "تبقى رسومات Steam ظاهرة حتى يصبح المقطع الدعائي جاهزًا للتشغيل. تُبثّ مقاطع Steam وIGN؛ بينما يُنزَّل مقطع YouTube مرة واحدة ويبقى على هذا الجهاز.",
+      "youtubeHeading": "YouTube & local trailers",
+      "youtubeLabel": "YouTube and local trailers",
+      "youtubeDescription": "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+      "youtubeSearchLabel": "Automatic YouTube search",
+      "youtubeSearchDescription": "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+      "localFolderLabel": "Local trailer folder",
+      "localFolderDescription": "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+      "localFolderEmpty": "No folder chosen.",
+      "localFolderBrowse": "Browse…",
+      "localFolderClear": "Clear",
+      "toolsLabel": "Backend tools",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "found",
+      "toolsMissing": "not found",
+      "toolsChecking": "Checking…"
     },
     "protondb": {
       "title": "شارات ProtonDB",
@@ -1277,7 +1292,8 @@
       "categories": "الفئات",
       "steamData": "بيانات Steam غير المعروضة في النموذج",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube trailer link or video ID"
     },
     "compat": {
       "statusLabel": "الحالة",
@@ -1368,7 +1384,12 @@
       "shortcutNameNotRestoredTitle": "لم تتم استعادة اسم الاختصار",
       "nameHistoryForgottenTitle": "تم نسيان سجل الأسماء المحفوظ",
       "nameHistoryForgottenBody": "لم يغيّر Steam اسم الاختصار.",
-      "nameHistoryNotClearedTitle": "لم يُمسح سجل الأسماء المحفوظ"
+      "nameHistoryNotClearedTitle": "لم يُمسح سجل الأسماء المحفوظ",
+      "youtubeInvalidTitle": "Invalid YouTube trailer",
+      "youtubeInvalidBody": "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+      "trailerClearedTitle": "Trailer cache cleared",
+      "trailerClearedBody": "The next view will resolve the trailer again.",
+      "trailerClearFailed": "Could not clear the trailer cache"
     },
     "steamTextLanguage": "لغة نص Steam: {{language}}",
     "fetchSteamText": "تحميل نص Steam باللغة {{language}}",
@@ -1540,7 +1561,10 @@
       "cropLoading": "جارٍ تحميل العمل الفني بدقة كاملة…",
       "cropApplying": "جارٍ قص العمل الفني وتطبيقه…",
       "cropLoadFailed": "تعذر تحميل العمل الفني للقص."
-    }
+    },
+    "trailerHeading": "YouTube trailer",
+    "youtubeTrailerHelp": "Plays on the game page before any automatic trailer. Empty clears the choice.",
+    "clearTrailerCache": "Clear cached trailer"
   },
   "matchPicker": {
     "help": "ابحث في Steam، ثم اختر نتيجة لمراجعة تفاصيلها. يحمّل «تطبيق» تفاصيلها إلى هذا النموذج، ويحفظها زر «حفظ». لا يعيد تسمية اختصارك ولا يستبدل رسوماتك المخصصة.",

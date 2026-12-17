@@ -253,7 +253,22 @@
       "displayPixels": "{{width}} × {{height}} pikseli",
       "displayUnavailable": "Niedostępne",
       "displayTarget": "{{display}} · cel {{height}}p",
-      "footnote": "Grafika Steam pozostaje widoczna, dopóki gotowy zwiastun nie będzie dostępny. Zwiastuny są przesyłane strumieniowo ze Steam lub IGN i nie są zapisywane do odtwarzania offline."
+      "footnote": "Grafika Steam pozostaje widoczna, dopóki gotowy zwiastun nie będzie dostępny. Zwiastuny Steam i IGN są strumieniowane; zwiastun z YouTube pobiera się raz i zostaje na tym urządzeniu.",
+      "youtubeHeading": "Zwiastuny YouTube i lokalne",
+      "youtubeLabel": "Zwiastuny YouTube i lokalne",
+      "youtubeDescription": "Odtwarza ręcznie wybrany lub automatycznie wyszukany zwiastun z YouTube albo własne pliki wideo przez yt-dlp na tym urządzeniu.",
+      "youtubeSearchLabel": "Automatyczne wyszukiwanie na YouTube",
+      "youtubeSearchDescription": "Gdy Steam i IGN nie mają zwiastunu, yt-dlp wyszuka go na YouTube, pobierze i zachowa na następny raz.",
+      "localFolderLabel": "Folder lokalnych zwiastunów",
+      "localFolderDescription": "Opcjonalny folder z własnymi plikami zwiastunów, dopasowanymi po appid.webm, appid.mp4 lub nazwie gry. Działają ścieżki bezwzględne i z ~.",
+      "localFolderEmpty": "Nie wybrano folderu.",
+      "localFolderBrowse": "Przeglądaj…",
+      "localFolderClear": "Wyczyść",
+      "toolsLabel": "Narzędzia backendu",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "zainstalowany",
+      "toolsMissing": "brak",
+      "toolsChecking": "Sprawdzanie…"
     },
     "protondb": {
       "title": "Odznaki ProtonDB",
@@ -1259,7 +1274,8 @@
       "categories": "Kategorie",
       "steamData": "Dane ze Steam niewyświetlane w formularzu",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Link lub ID filmu YouTube"
     },
     "compat": {
       "statusLabel": "Status",
@@ -1350,7 +1366,12 @@
       "shortcutNameNotRestoredTitle": "Nie przywrócono nazwy skrótu",
       "nameHistoryForgottenTitle": "Zapomniano zapisaną historię nazw",
       "nameHistoryForgottenBody": "Steam nie zmienił nazwy skrótu.",
-      "nameHistoryNotClearedTitle": "Nie wyczyszczono zapisanej historii nazw"
+      "nameHistoryNotClearedTitle": "Nie wyczyszczono zapisanej historii nazw",
+      "youtubeInvalidTitle": "Nieprawidłowy zwiastun YouTube",
+      "youtubeInvalidBody": "Wpisz identyfikator filmu YouTube albo link watch, shorts lub youtu.be.",
+      "trailerClearedTitle": "Pamięć zwiastunów wyczyszczona",
+      "trailerClearedBody": "Następne wyświetlenie ponownie ustali zwiastun.",
+      "trailerClearFailed": "Nie udało się wyczyścić pamięci zwiastunów"
     },
     "steamTextLanguage": "Język tekstu Steam: {{language}}",
     "fetchSteamText": "Wczytaj tekst ze Steam w języku: {{language}}",
@@ -1522,7 +1543,10 @@
       "cropLoading": "Wczytywanie grafiki w pełnej rozdzielczości…",
       "cropApplying": "Przycinanie i stosowanie grafiki…",
       "cropLoadFailed": "Nie udało się wczytać grafiki do przycięcia."
-    }
+    },
+    "trailerHeading": "Zwiastun YouTube",
+    "youtubeTrailerHelp": "Odtwarza się na stronie gry przed każdym automatycznym zwiastunem. Puste czyści wybór.",
+    "clearTrailerCache": "Wyczyść zapisany zwiastun"
   },
   "matchPicker": {
     "help": "Wyszukaj grę w Steam, a następnie wybierz wynik, aby sprawdzić szczegóły. „Zastosuj” wczytuje je do tego formularza, a „Zapisz” zapisuje. Nie zmienia nazwy skrótu ani nie zastępuje własnej grafiki.",

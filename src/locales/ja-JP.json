@@ -250,7 +250,22 @@
       "displayPixels": "{{width}} × {{height}} ピクセル",
       "displayUnavailable": "利用不可",
       "displayTarget": "{{display}} · 目標 {{height}}p",
-      "footnote": "再生可能なトレーラーが準備できるまで、Steam のアートワークは表示されたままです。トレーラーは Steam または IGN からストリーミングされ、オフライン再生用に保存されません。"
+      "footnote": "再Steam と IGN のトレーラーはストリーミングされ、YouTube のトレーラーは一度ダウンロードされこの端末に残ります。",
+      "youtubeHeading": "YouTube とローカルのトレーラー",
+      "youtubeLabel": "YouTube とローカルのトレーラー",
+      "youtubeDescription": "この端末上の yt-dlp を使って、手動選択または自動検索した YouTube トレーラーや、自分の動画ファイルを再生します。",
+      "youtubeSearchLabel": "YouTube の自動検索",
+      "youtubeSearchDescription": "Steam と IGN にトレーラーがないとき、yt-dlp が YouTube を検索してダウンロードし、次回のために保存します。",
+      "localFolderLabel": "ローカルトレーラーフォルダー",
+      "localFolderDescription": "自分のトレーラーファイルを入れる任意のフォルダー。appid.webm、appid.mp4、ゲーム名で照合します。絶対パスと ~ パスが使えます。",
+      "localFolderEmpty": "フォルダー未選択。",
+      "localFolderBrowse": "参照…",
+      "localFolderClear": "クリア",
+      "toolsLabel": "バックエンドツール",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "あり",
+      "toolsMissing": "なし",
+      "toolsChecking": "確認中…"
     },
     "protondb": {
       "title": "ProtonDB バッジ",
@@ -1232,7 +1247,8 @@
       "categories": "カテゴリ",
       "steamData": "フォームに表示されない Steam データ",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube トレーラーのリンクまたは動画 ID"
     },
     "compat": {
       "statusLabel": "ステータス",
@@ -1323,7 +1339,12 @@
       "shortcutNameNotRestoredTitle": "ショートカット名は復元されませんでした",
       "nameHistoryForgottenTitle": "保存された名前履歴を忘れました",
       "nameHistoryForgottenBody": "Steam 側のショートカット名は変更されていません。",
-      "nameHistoryNotClearedTitle": "保存された名前履歴は消去されませんでした"
+      "nameHistoryNotClearedTitle": "保存された名前履歴は消去されませんでした",
+      "youtubeInvalidTitle": "無効な YouTube トレーラー",
+      "youtubeInvalidBody": "YouTube の動画 ID、または watch・shorts・youtu.be のリンクを入力してください。",
+      "trailerClearedTitle": "トレーラーのキャッシュを削除しました",
+      "trailerClearedBody": "次回表示時にトレーラーが再び解決されます。",
+      "trailerClearFailed": "トレーラーのキャッシュを削除できませんでした"
     },
     "steamTextLanguage": "Steam テキストの言語: {{language}}",
     "fetchSteamText": "{{language}} で Steam のテキストを読み込む",
@@ -1495,7 +1516,10 @@
       "cropLoading": "フル解像度のアートワークを読み込み中…",
       "cropApplying": "アートワークをトリミングして適用中…",
       "cropLoadFailed": "トリミング用のアートワークを読み込めませんでした。"
-    }
+    },
+    "trailerHeading": "YouTube トレーラー",
+    "youtubeTrailerHelp": "ゲームページで自動トレーラーより先に再生されます。空にすると選択を解除します。",
+    "clearTrailerCache": "キャッシュ済みトレーラーを削除"
   },
   "matchPicker": {
     "help": "Steam を検索し、結果を選択して詳細を確認します。「適用」でこのフォームに読み込み、「保存」で保存します。ショートカット名の変更やカスタムアートワークの置き換えは行いません。",

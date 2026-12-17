@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} pikseliä",
       "displayUnavailable": "Ei käytettävissä",
       "displayTarget": "{{display}} · tavoite {{height}}p",
-      "footnote": "Steam-kuvitus pysyy näkyvissä, kunnes toistokelpoinen traileri on valmis. Trailerit striimataan Steamista tai IGN:stä, eikä niitä tallenneta offline-toistoa varten."
+      "footnote": "Steam-kuvitus pysyy näkyvissä, kunnes toistokelpoinen traileri on valmis. Steamin ja IGN:n trailerit striimataan; YouTube-traileri ladataan kerran ja jää tälle laitteelle.",
+      "youtubeHeading": "YouTube- ja paikalliset trailerit",
+      "youtubeLabel": "YouTube- ja paikalliset trailerit",
+      "youtubeDescription": "Toistaa käsin valitun tai automaattisesti löydetyn YouTube-trailerin tai omat videotiedostot tämän laitteen yt-dlp:llä.",
+      "youtubeSearchLabel": "Automaattinen YouTube-haku",
+      "youtubeSearchDescription": "Kun Steamiltä ja IGN:ltä ei löydy traileria, yt-dlp hakee YouTubesta, lataa ja tallentaa sen seuraavaa kertaa varten.",
+      "localFolderLabel": "Paikallisten trailerien kansio",
+      "localFolderDescription": "Valinnainen kansio omille traileritiedostoille, jotka löytyvät appid.webm-, appid.mp4- tai pelin nimellä. Absoluuttiset ja ~-polut toimivat.",
+      "localFolderEmpty": "Kansiota ei valittu.",
+      "localFolderBrowse": "Selaa…",
+      "localFolderClear": "Tyhjennä",
+      "toolsLabel": "Taustajärjestelmän työkalut",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "asennettu",
+      "toolsMissing": "puuttuu",
+      "toolsChecking": "Tarkistetaan…"
     },
     "protondb": {
       "title": "ProtonDB-tunnukset",
@@ -1241,7 +1256,8 @@
       "categories": "Luokat",
       "steamData": "Steam-tiedot, joita ei näytetä lomakkeessa",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube-trailerin linkki tai videon tunniste"
     },
     "compat": {
       "statusLabel": "Tila",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Pikakuvakkeen nimeä ei palautettu",
       "nameHistoryForgottenTitle": "Tallennettu nimihistoria unohdettu",
       "nameHistoryForgottenBody": "Steam ei muuttanut pikakuvakkeen nimeä.",
-      "nameHistoryNotClearedTitle": "Tallennettua nimihistoriaa ei tyhjennetty"
+      "nameHistoryNotClearedTitle": "Tallennettua nimihistoriaa ei tyhjennetty",
+      "youtubeInvalidTitle": "Virheellinen YouTube-traileri",
+      "youtubeInvalidBody": "Anna YouTube-videon tunniste tai watch-, shorts- tai youtu.be-linkki.",
+      "trailerClearedTitle": "Trailerin välimuisti tyhjennettiin",
+      "trailerClearedBody": "Seuraava katselu hakee trailerin uudelleen.",
+      "trailerClearFailed": "Trailerin välimuistia ei voitu tyhjentää"
     },
     "steamTextLanguage": "Steamin tekstin kieli: {{language}}",
     "fetchSteamText": "Lataa Steamin teksti kielellä {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Ladataan täyden tarkkuuden kuvaa…",
       "cropApplying": "Rajataan ja otetaan kuvaa käyttöön…",
       "cropLoadFailed": "Kuvaa ei voitu ladata rajaamista varten."
-    }
+    },
+    "trailerHeading": "YouTube-traileri",
+    "youtubeTrailerHelp": "Toistuu pelisivulla ennen automaattisia trailereita. Tyhjä tyhjentää valinnan.",
+    "clearTrailerCache": "Tyhjennä tallennettu traileri"
   },
   "matchPicker": {
     "help": "Hae Steamista ja valitse sitten tulos tarkistaaksesi sen tiedot. Käytä lataa ne tähän lomakkeeseen ja Tallenna tallentaa ne. Se ei nimeä pikakuvakettasi uudelleen eikä korvaa omaa kuvitustasi.",

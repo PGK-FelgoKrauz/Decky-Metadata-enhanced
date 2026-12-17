@@ -34,6 +34,7 @@ import {
   saveShortcutNameState,
   searchMetadata,
   enrichSteamApp,
+  clearYouTubeTrailerCache,
 } from "./backend";
 import {
   appName,
@@ -71,6 +72,7 @@ import {
 import { isVerboseLogging } from "./log";
 import { currentLocale, currentSteamLanguage, refreshLanguage, translateBackendError, useT } from "./i18n";
 import { toastError, toastSuccess, toastWarn } from "./toast";
+import { parseYoutubeTrailerId } from "./trailers/source";
 import { SteamMatchPicker, type SteamSearchSnapshot } from "./SteamMatchPicker";
 import { parseHltbGameId } from "./hltb/gameId";
 import { HltbGameSearch } from "./hltb/HltbGameSearch";
@@ -1233,7 +1235,17 @@ export const MetadataPage = () => {
         toastSuccess(t("editor.toast.metadataSaved"), appName(appId));
         return true;
       }
-      const record = hltb ? { ...normalizedMetadata, hltb_game_id: hltb.id } : normalizedMetadata;
+      const youtubeText = (metadata.youtube_trailer ?? "").trim();
+      const youtubeId = youtubeText ? parseYoutubeTrailerId(youtubeText) : null;
+      if (youtubeText && !youtubeId) {
+        toastWarn(t("editor.toast.youtubeInvalidTitle"), t("editor.toast.youtubeInvalidBody"));
+        return false;
+      }
+      // The draft text is replaced by its parsed id; an empty field clears the choice.
+      const { youtube_trailer: _youtubeDraft, ...recordBase } = normalizedMetadata;
+      const record: MetadataData = youtubeId
+        ? { ...recordBase, ...(hltb ? { hltb_game_id: hltb.id } : {}), youtube_trailer: youtubeId }
+        : hltb ? { ...recordBase, hltb_game_id: hltb.id } : recordBase;
       const previousSteamAppId = normalizedSteamAppId(savedRecordRef.current?.steam_appid);
       const steamAppId = normalizedSteamAppId(record.steam_appid);
       // Only a trusted save may store the provider fields a preview fetched.
@@ -1718,6 +1730,21 @@ export const MetadataPage = () => {
     });
   };
 
+  /** Drops this game's cached YouTube trailer download from the editor. */
+  const clearTrailerCache = async () => {
+    const requestedEntry = editorEntryToken;
+    try {
+      await clearYouTubeTrailerCache(appId);
+    } catch (error) {
+      if (isCurrentEditorEntry(requestedEntry)) {
+        toastError(t("editor.toast.trailerClearFailed"), translateBackendError(error));
+      }
+      return;
+    }
+    if (!isCurrentEditorEntry(requestedEntry)) return;
+    toastSuccess(t("editor.toast.trailerClearedTitle"), t("editor.toast.trailerClearedBody"));
+  };
+
   function renderDetailsPage() {
     const finishedToggle = (
       <ToggleField
@@ -1838,6 +1865,40 @@ export const MetadataPage = () => {
         <div className="DialogControlsSection DialogLabelledControlsSection DialogSettingsSection">
           <div className="SettingsDialogSubHeader">{t("editor.completionHeading")}</div>
           {finishedToggle}
+        </div>
+        <div className="DialogControlsSection DialogLabelledControlsSection DialogSettingsSection">
+          <div className="SettingsDialogSubHeader">{t("editor.trailerHeading")}</div>
+          <Field
+            label={markedLabel("youtubeTrailer", "editor.field.youtubeTrailer")}
+            description={t("editor.youtubeTrailerHelp")}
+            childrenLayout="below"
+            childrenContainerWidth="max"
+            bottomSeparator="none"
+          >
+            <div style={editorSearchRowStyle}>
+              <div style={editorSearchInputStyle}>
+                <TextField
+                  className={editorFocusTargetClassName}
+                  aria-label={t("editor.field.youtubeTrailer")}
+                  value={metadata.youtube_trailer ?? ""}
+                  onChange={(e) => {
+                    markFormEdited();
+                    clearPreviewMarker("youtubeTrailer");
+                    updateMetadata((prev) => ({ ...prev, youtube_trailer: e.target.value }));
+                  }}
+                  style={{ ...fieldStyle, width: "100%" }}
+                />
+              </div>
+              <FocusableButton
+                className={editorFocusTargetClassName}
+                disabled={entryBusy}
+                onClick={() => void clearTrailerCache()}
+                style={editorSearchButtonStyle}
+              >
+                {t("editor.clearTrailerCache")}
+              </FocusableButton>
+            </div>
+          </Field>
         </div>
       </>
     );

@@ -253,7 +253,22 @@
       "displayPixels": "{{width}} × {{height}} pixelů",
       "displayUnavailable": "Nedostupné",
       "displayTarget": "{{display}} · cíl {{height}}p",
-      "footnote": "Grafika Steam zůstává viditelná, dokud není připravený přehratelný trailer. Trailery se streamují ze Steamu nebo IGN a neukládají se pro offline přehrávání."
+      "footnote": "Grafika Steam zůstává viditelná, dokud není připravený přehratelný trailer. Trailery ze Steam a IGN se streamují; trailer z YouTube se stáhne jednou a zůstane v tomto zařízení.",
+      "youtubeHeading": "YouTube a místní trailery",
+      "youtubeLabel": "YouTube a místní trailery",
+      "youtubeDescription": "Přehraje ručně vybraný nebo automaticky nalezený trailer z YouTube, nebo vlastní videosoubory, přes yt-dlp na tomto zařízení.",
+      "youtubeSearchLabel": "Automatické hledání na YouTube",
+      "youtubeSearchDescription": "Když Steam a IGN nemají trailer, yt-dlp ho na YouTube najde, stáhne a uloží pro příště.",
+      "localFolderLabel": "Složka místních trailerů",
+      "localFolderDescription": "Nepovinná složka s vlastními soubory trailerů, hledanými podle appid.webm, appid.mp4 nebo názvu hry. Fungují absolutní cesty a s ~.",
+      "localFolderEmpty": "Nevybrána žádná složka.",
+      "localFolderBrowse": "Procházet…",
+      "localFolderClear": "Vymazat",
+      "toolsLabel": "Nástroje backendu",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "nalezen",
+      "toolsMissing": "chybí",
+      "toolsChecking": "Kontroluji…"
     },
     "protondb": {
       "title": "Odznaky ProtonDB",
@@ -1259,7 +1274,8 @@
       "categories": "Kategorie",
       "steamData": "Data ze Steamu nezobrazená ve formuláři",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Odkaz nebo ID videa YouTube"
     },
     "compat": {
       "statusLabel": "Stav",
@@ -1350,7 +1366,12 @@
       "shortcutNameNotRestoredTitle": "Název zástupce nebyl obnoven",
       "nameHistoryForgottenTitle": "Uložená historie názvů zapomenuta",
       "nameHistoryForgottenBody": "Steam název zástupce nezměnil.",
-      "nameHistoryNotClearedTitle": "Uložená historie názvů nebyla vymazána"
+      "nameHistoryNotClearedTitle": "Uložená historie názvů nebyla vymazána",
+      "youtubeInvalidTitle": "Neplatný trailer YouTube",
+      "youtubeInvalidBody": "Zadejte ID videa YouTube nebo odkaz watch, shorts či youtu.be.",
+      "trailerClearedTitle": "Cache traileru vymazána",
+      "trailerClearedBody": "Při dalším zobrazení se trailer vyhledá znovu.",
+      "trailerClearFailed": "Cache traileru se nepodařilo vymazat"
     },
     "steamTextLanguage": "Jazyk textu ve Steamu: {{language}}",
     "fetchSteamText": "Načíst text ze Steamu v jazyce {{language}}",
@@ -1522,7 +1543,10 @@
       "cropLoading": "Načítání grafiky v plném rozlišení…",
       "cropApplying": "Ořezávání a použití grafiky…",
       "cropLoadFailed": "Grafiku se nepodařilo načíst k oříznutí."
-    }
+    },
+    "trailerHeading": "Trailer YouTube",
+    "youtubeTrailerHelp": "Přehraje se na stránce hry před každým automatickým trailerem. Prázdné pole volbu zruší.",
+    "clearTrailerCache": "Vymazat uložený trailer"
   },
   "matchPicker": {
     "help": "Vyhledejte hru ve Steamu, poté vyberte výsledek pro kontrolu podrobností. „Použít“ je načte do tohoto formuláře a „Uložit“ je uloží. Nezmění název zástupce ani nenahradí vaši vlastní grafiku.",

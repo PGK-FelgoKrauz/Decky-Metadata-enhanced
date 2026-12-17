@@ -114,7 +114,14 @@ export type PreparedTestingVersion =
 export type TrailerQuality = "auto" | 720 | 1080 | 1440 | 2160;
 export type IgnTrailerResult = {
   name: string;
-  candidates: Array<{ format: "mp4"; url: string; height: number }>;
+  /** A manual or local source that preempts Steam's own trailer. */
+  preempt?: boolean;
+  candidates: Array<{ format: "mp4" | "webm"; url: string; height: number }>;
+};
+/** Backend tool discovery for YouTube trailer downloads. */
+export type TrailerMediaTools = {
+  ytDlp: boolean;
+  ffmpeg: boolean;
 };
 
 
@@ -128,6 +135,12 @@ export type TrailerSettings = {
   quality: TrailerQuality;
   detailFadeInDelaySeconds: number;
   homeFadeInDelaySeconds: number;
+  /** Master switch for YouTube and local trailer sources. */
+  youtubeEnabled: boolean;
+  /** Whether yt-dlp may search automatically when Steam and IGN have nothing. */
+  youtubeSearchEnabled: boolean;
+  /** Optional folder with the user's own trailer files. */
+  localTrailerFolder: string;
 };
 
 export type TrailerStatus = {
@@ -367,6 +380,8 @@ export type MetadataData = {
   steam_appid?: number | string | null;
   /** A HowLongToBeat game the user chose for this shortcut. */
   hltb_game_id?: number | null;
+  /** A YouTube video id the user chose as this game's trailer. */
+  youtube_trailer?: string;
   /** Whether the player has marked this game as finished. */
   finished?: boolean;
   /** Steam's own cleaned display name, kept separate from editable title data. */

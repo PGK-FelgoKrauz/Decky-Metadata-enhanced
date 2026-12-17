@@ -250,7 +250,22 @@
       "displayPixels": "{{width}} × {{height}} 像素",
       "displayUnavailable": "不可用",
       "displayTarget": "{{display}} · 目标 {{height}}p",
-      "footnote": "在可播放的预告片就绪前，Steam 艺术图保持可见。预告片由 Steam 或 IGN 流式传输，不会保存以供离线播放。"
+      "footnote": "在Steam 和 IGN 的预告片在线播放；YouTube 预告片下载一次后保留在本机。",
+      "youtubeHeading": "YouTube 与本地预告片",
+      "youtubeLabel": "YouTube 与本地预告片",
+      "youtubeDescription": "通过本机上的 yt-dlp 播放手选或自动搜索的 YouTube 预告片，或你自己的视频文件。",
+      "youtubeSearchLabel": "自动搜索 YouTube",
+      "youtubeSearchDescription": "当 Steam 和 IGN 都没有预告片时，让 yt-dlp 在 YouTube 上搜索、下载并缓存，供下次使用。",
+      "localFolderLabel": "本地预告片文件夹",
+      "localFolderDescription": "可选文件夹，存放你自己的预告片文件，按 appid.webm、appid.mp4 或游戏名匹配。支持绝对路径和 ~ 路径。",
+      "localFolderEmpty": "未选择文件夹。",
+      "localFolderBrowse": "浏览…",
+      "localFolderClear": "清除",
+      "toolsLabel": "后端工具",
+      "toolsStatus": "yt-dlp：{{ytDlp}} · ffmpeg：{{ffmpeg}}",
+      "toolsFound": "已安装",
+      "toolsMissing": "未安装",
+      "toolsChecking": "检查中…"
     },
     "protondb": {
       "title": "ProtonDB 徽章",
@@ -1232,7 +1247,8 @@
       "categories": "分类",
       "steamData": "表单中未显示的 Steam 数据",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube 预告片链接或视频 ID"
     },
     "compat": {
       "statusLabel": "状态",
@@ -1323,7 +1339,12 @@
       "shortcutNameNotRestoredTitle": "快捷方式名称未恢复",
       "nameHistoryForgottenTitle": "已忘记保存的名称历史记录",
       "nameHistoryForgottenBody": "Steam 未更改快捷方式名称。",
-      "nameHistoryNotClearedTitle": "未清除保存的名称历史记录"
+      "nameHistoryNotClearedTitle": "未清除保存的名称历史记录",
+      "youtubeInvalidTitle": "无效的 YouTube 预告片",
+      "youtubeInvalidBody": "请输入 YouTube 视频 ID 或 watch、shorts、youtu.be 链接。",
+      "trailerClearedTitle": "预告片缓存已清除",
+      "trailerClearedBody": "下次查看时将重新解析预告片。",
+      "trailerClearFailed": "无法清除预告片缓存"
     },
     "steamTextLanguage": "Steam 文本语言：{{language}}",
     "fetchSteamText": "加载 Steam 文本（{{language}}）",
@@ -1495,7 +1516,10 @@
       "cropLoading": "正在加载完整分辨率图片…",
       "cropApplying": "正在裁剪并应用图片…",
       "cropLoadFailed": "无法加载用于裁剪的图片。"
-    }
+    },
+    "trailerHeading": "YouTube 预告片",
+    "youtubeTrailerHelp": "在游戏页面优先于任何自动预告片播放。留空表示清除选择。",
+    "clearTrailerCache": "清除已缓存的预告片"
   },
   "matchPicker": {
     "help": "搜索 Steam，然后选择一个结果查看详情。应用会将其加载到此表单，保存会将其存储。它不会重命名你的快捷方式，也不会替换你的自定义艺术图。",

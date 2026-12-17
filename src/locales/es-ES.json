@@ -252,7 +252,22 @@
       "displayPixels": "{{width}} × {{height}} píxeles",
       "displayUnavailable": "No disponible",
       "displayTarget": "{{display}} · objetivo {{height}}p",
-      "footnote": "La ilustración de Steam permanece visible hasta que hay un tráiler reproducible listo. Los tráilers se transmiten desde Steam o IGN y no se guardan para reproducirlos sin conexión."
+      "footnote": "La ilustración de Steam permanece visible hasta que hay un tráiler reproducible listo. Los tráilers de Steam e IGN se transmiten; un tráiler de YouTube se descarga una vez y queda en este dispositivo.",
+      "youtubeHeading": "Tráilers de YouTube y locales",
+      "youtubeLabel": "Tráilers de YouTube y locales",
+      "youtubeDescription": "Reproduce un tráiler de YouTube elegido a mano o buscado automáticamente, o tus propios archivos de vídeo, mediante yt-dlp en este dispositivo.",
+      "youtubeSearchLabel": "Búsqueda automática en YouTube",
+      "youtubeSearchDescription": "Cuando Steam e IGN no tengan tráiler, deja que yt-dlp busque en YouTube, lo descargue y lo guarde para la próxima vez.",
+      "localFolderLabel": "Carpeta de tráilers locales",
+      "localFolderDescription": "Carpeta opcional con tus propios archivos de tráiler, emparejados por appid.webm, appid.mp4 o el nombre del juego. Rutas absolutas y con ~ funcionan.",
+      "localFolderEmpty": "Sin carpeta elegida.",
+      "localFolderBrowse": "Examinar…",
+      "localFolderClear": "Quitar",
+      "toolsLabel": "Herramientas del backend",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "instalado",
+      "toolsMissing": "no instalado",
+      "toolsChecking": "Comprobando…"
     },
     "protondb": {
       "title": "Insignias de ProtonDB",
@@ -1250,7 +1265,8 @@
       "categories": "Categorías",
       "steamData": "Datos de Steam no mostrados en el formulario",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "Enlace o ID de vídeo del tráiler de YouTube"
     },
     "compat": {
       "statusLabel": "Estado",
@@ -1341,7 +1357,12 @@
       "shortcutNameNotRestoredTitle": "El nombre del acceso directo no se restauró",
       "nameHistoryForgottenTitle": "Historial de nombres guardado olvidado",
       "nameHistoryForgottenBody": "Steam no cambió el nombre del acceso directo.",
-      "nameHistoryNotClearedTitle": "No se borró el historial de nombres guardado"
+      "nameHistoryNotClearedTitle": "No se borró el historial de nombres guardado",
+      "youtubeInvalidTitle": "Tráiler de YouTube no válido",
+      "youtubeInvalidBody": "Introduce un ID de vídeo de YouTube o un enlace watch, shorts o youtu.be.",
+      "trailerClearedTitle": "Caché del tráiler borrada",
+      "trailerClearedBody": "La próxima vista volverá a resolver el tráiler.",
+      "trailerClearFailed": "No se pudo borrar la caché del tráiler"
     },
     "steamTextLanguage": "Idioma del texto de Steam: {{language}}",
     "fetchSteamText": "Cargar el texto de Steam en {{language}}",
@@ -1513,7 +1534,10 @@
       "cropLoading": "Cargando imagen a resolución completa…",
       "cropApplying": "Recortando y aplicando imagen…",
       "cropLoadFailed": "No se pudo cargar la imagen para recortar."
-    }
+    },
+    "trailerHeading": "Tráiler de YouTube",
+    "youtubeTrailerHelp": "Se reproduce en la página del juego antes que cualquier tráiler automático. Vacío borra la elección.",
+    "clearTrailerCache": "Borrar tráiler en caché"
   },
   "matchPicker": {
     "help": "Busca en Steam y luego selecciona un resultado para revisar sus detalles. Aplicar los carga en este formulario y Guardar los conserva. No cambia el nombre de tu acceso directo ni sustituye tu ilustración personalizada.",

@@ -251,7 +251,22 @@
       "displayPixels": "{{width}} × {{height}} piksela",
       "displayUnavailable": "I padisponueshëm",
       "displayTarget": "{{display}} · objektivi {{height}}p",
-      "footnote": "Arti i Steam mbetet i dukshëm derisa një trailer të jetë gati për riprodhim. Trailerat transmetohen nga Steam ose IGN dhe nuk ruhen për riprodhim offline."
+      "footnote": "Arti i Steam mbetet i dukshëm derisa një trailer të jetë gati për riprodhim. Steam and IGN trailers stream; a YouTube trailer downloads once and stays on this device.",
+      "youtubeHeading": "YouTube & local trailers",
+      "youtubeLabel": "YouTube and local trailers",
+      "youtubeDescription": "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+      "youtubeSearchLabel": "Automatic YouTube search",
+      "youtubeSearchDescription": "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+      "localFolderLabel": "Local trailer folder",
+      "localFolderDescription": "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+      "localFolderEmpty": "No folder chosen.",
+      "localFolderBrowse": "Browse…",
+      "localFolderClear": "Clear",
+      "toolsLabel": "Backend tools",
+      "toolsStatus": "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+      "toolsFound": "found",
+      "toolsMissing": "not found",
+      "toolsChecking": "Checking…"
     },
     "protondb": {
       "title": "Distinktivët ProtonDB",
@@ -1241,7 +1256,8 @@
       "categories": "Kategoritë",
       "steamData": "Të dhënat e Steam që nuk shfaqen në formular",
       "finished": "Finished game",
-      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library."
+      "finishedDescription": "Show a finished indicator on this game's cover in Home and Library.",
+      "youtubeTrailer": "YouTube trailer link or video ID"
     },
     "compat": {
       "statusLabel": "Gjendja",
@@ -1332,7 +1348,12 @@
       "shortcutNameNotRestoredTitle": "Emri i shkurtores nuk u rikthye",
       "nameHistoryForgottenTitle": "Historia e ruajtur e emrave u harrua",
       "nameHistoryForgottenBody": "Steam nuk e ndryshoi emrin e shkurtores.",
-      "nameHistoryNotClearedTitle": "Historia e ruajtur e emrave nuk u pastrua"
+      "nameHistoryNotClearedTitle": "Historia e ruajtur e emrave nuk u pastrua",
+      "youtubeInvalidTitle": "Invalid YouTube trailer",
+      "youtubeInvalidBody": "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+      "trailerClearedTitle": "Trailer cache cleared",
+      "trailerClearedBody": "The next view will resolve the trailer again.",
+      "trailerClearFailed": "Could not clear the trailer cache"
     },
     "steamTextLanguage": "Gjuha e tekstit të Steam: {{language}}",
     "fetchSteamText": "Ngarko tekstin e Steam në {{language}}",
@@ -1504,7 +1525,10 @@
       "cropLoading": "Duke ngarkuar imazhin me rezolucion të plotë…",
       "cropApplying": "Duke prerë dhe zbatuar imazhin…",
       "cropLoadFailed": "Imazhi nuk u ngarkua për prerje."
-    }
+    },
+    "trailerHeading": "YouTube trailer",
+    "youtubeTrailerHelp": "Plays on the game page before any automatic trailer. Empty clears the choice.",
+    "clearTrailerCache": "Clear cached trailer"
   },
   "matchPicker": {
     "help": "Kërko në Steam, pastaj zgjidh një rezultat për të shqyrtuar detajet e tij. Zbato i ngarkon ato në këtë formular dhe Ruaj i ruan. Nuk e riemërton shkurtoren dhe nuk e zëvendëson artin tënd të personalizuar.",

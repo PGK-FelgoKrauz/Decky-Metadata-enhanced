@@ -30,6 +30,7 @@ const backend = vi.hoisted(() => ({
   saveShortcutNameState: vi.fn(),
   searchMetadata: vi.fn(),
   searchSteamMatches: vi.fn(),
+  clearYouTubeTrailerCache: vi.fn(async () => ({ ok: true, cleared: true })),
   frontendLog: vi.fn().mockResolvedValue(true),
 }));
 
@@ -2474,7 +2475,7 @@ describe("Steam information toggles", () => {
       details,
       (node) => node.type === "div" && node.props?.className === "SettingsDialogSubHeader",
     ).map((node) => text(node.props.children));
-    expect(subheaders).toEqual(["Store Categories", "Completion"]);
+    expect(subheaders).toEqual(["Store Categories", "Completion", "YouTube trailer"]);
 
     const topSection = walk(details, (node) => node.type === "DialogControlsSection")[0];
     expect(walk(topSection, (node) => node.type === "ToggleField")).toEqual([]);
@@ -2539,6 +2540,46 @@ describe("Draft field markers and editor actions", () => {
     expect(dirtyPageIds(restored)).toEqual([]);
     expect(text(saveButton(restored))).toBe("Save");
     expect(saveButton(restored).props.disabled).toBe(true);
+  });
+
+  it("stores the parsed YouTube trailer id from the editor field", async () => {
+    configureShortcutPanel({ metadata: { youtube_trailer: "manual00000" } });
+    const details = openPage("Details");
+    const field = () => textField(renderPage(), "YouTube trailer link or video ID");
+    expect(field().props.value).toBe("manual00000");
+    expect(field().props.value).not.toBe("");
+
+    field().props.onChange({ target: { value: "https://youtu.be/other000000" } });
+    const edited = renderPage();
+    expect(dirtyPageIds(edited)).toEqual(["details"]);
+    expect(text(saveButton(edited))).toBe("Save (1)");
+
+    const savedRecord = makeMetadata({ youtube_trailer: "other000000" });
+    backend.saveMetadata.mockResolvedValue(savedRecord);
+    await clickSave(edited);
+    expect(backend.saveMetadata).toHaveBeenCalledWith(
+      100,
+      expect.objectContaining({ youtube_trailer: "other000000" }),
+    );
+    expect(field().props.value).toBe("other000000");
+  });
+
+  it("blocks the save and warns when the YouTube reference cannot be parsed", async () => {
+    configureShortcutPanel();
+    const details = openPage("Details");
+    textField(details, "YouTube trailer link or video ID").props.onChange({ target: { value: "definitely not a link" } });
+    await clickSave(renderPage());
+    expect(backend.saveMetadata).not.toHaveBeenCalled();
+    expect(toast.toastWarn).toHaveBeenCalledWith("Invalid YouTube trailer", expect.any(String));
+  });
+
+  it("clears the game's cached YouTube trailer from the editor", async () => {
+    configureShortcutPanel({ metadata: { youtube_trailer: "manual00000" } });
+    const details = openPage("Details");
+    action(details, "Clear cached trailer").props.onClick();
+    await flushAsyncWork();
+    expect(backend.clearYouTubeTrailerCache).toHaveBeenCalledWith(100);
+    expect(toast.toastSuccess).toHaveBeenCalledWith("Trailer cache cleared", expect.any(String));
   });
 
   it("marks a user-edited field as Edited", () => {

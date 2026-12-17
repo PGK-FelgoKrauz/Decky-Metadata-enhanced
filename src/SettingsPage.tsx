@@ -187,6 +187,9 @@ function TrailersTab({ visible }: { visible: boolean }) {
       onDetailFadeInDelayChange={(seconds) => void trailerController.setDetailFadeInDelaySeconds(seconds)}
       onHomeFadeInDelayChange={(seconds) => void trailerController.setHomeFadeInDelaySeconds(seconds)}
       onQualityChange={(quality) => trailerController.setQuality(quality)}
+      onYoutubeEnabledChange={(enabled) => void trailerController.setYoutubeEnabled(enabled)}
+      onYoutubeSearchEnabledChange={(enabled) => void trailerController.setYoutubeSearchEnabled(enabled)}
+      onLocalFolderChange={(folder) => void trailerController.setLocalTrailerFolder(folder)}
     />
   );
 }
