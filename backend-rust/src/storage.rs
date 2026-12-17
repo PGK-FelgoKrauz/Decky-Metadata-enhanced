@@ -460,6 +460,9 @@ pub fn default_trailer_settings() -> Value {
         "hideLogoDuringTrailer": false,
         "detailFadeInDelaySeconds": 3,
         "homeFadeInDelaySeconds": 3,
+        "youtubeEnabled": false,
+        "youtubeSearchEnabled": true,
+        "localTrailerFolder": "",
     })
 }
 
@@ -706,6 +709,8 @@ pub fn normalize_trailer_settings(value: &Value) -> Value {
         "homeEnabled",
         "audioEnabled",
         "hideLogoDuringTrailer",
+        "youtubeEnabled",
+        "youtubeSearchEnabled",
     ] {
         if let Some(value) = source
             .and_then(|source| source.get(key))
@@ -713,6 +718,13 @@ pub fn normalize_trailer_settings(value: &Value) -> Value {
         {
             normalized.insert(key.to_owned(), Value::Bool(value));
         }
+    }
+    let folder = source
+        .and_then(|source| source.get("localTrailerFolder"))
+        .map(|value| crate::matching::py_string(value).trim().to_owned())
+        .filter(|folder| !folder.is_empty() && folder.len() <= 4096 && !folder.contains('\0'));
+    if let Some(folder) = folder {
+        normalized.insert("localTrailerFolder".to_owned(), json!(folder));
     }
     let quality = source.and_then(|source| source.get("quality"));
     if let Some(quality) = quality.filter(|value| valid_trailer_quality(value)) {
@@ -1239,10 +1251,16 @@ pub fn validate_trailer_settings(value: &Value) -> Result<Value, String> {
         "homeEnabled",
         "audioEnabled",
         "hideLogoDuringTrailer",
+        "youtubeEnabled",
+        "youtubeSearchEnabled",
     ] {
         if !source.get(key).is_some_and(Value::is_boolean) {
             return Err("invalid trailer settings".to_owned());
         }
+    }
+    let folder = source.get("localTrailerFolder").map(|value| crate::matching::py_string(value).trim().to_owned());
+    if folder.as_deref().is_none_or(|folder| folder.len() > 4096 || folder.contains('\0')) {
+        return Err("invalid trailer settings".to_owned());
     }
     if !source.get("quality").is_some_and(valid_trailer_quality)
         || !source

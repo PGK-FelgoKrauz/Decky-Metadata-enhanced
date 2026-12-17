@@ -271,6 +271,11 @@ pub fn sanitize(value: &Value, index: &Value) -> Result<Value, String> {
     if let Some(id) = safe_int(&value["hltb_game_id"]).filter(|id| *id > 0) {
         result["hltb_game_id"] = json!(id);
     }
+    // A user-chosen YouTube trailer; the parser drops anything but an id or
+    // a YouTube link, and an empty value clears the choice.
+    if let Some(video_id) = crate::trailers::sanitize_youtube_ref(&value["youtube_trailer"]) {
+        result["youtube_trailer"] = json!(video_id);
+    }
     // Player-managed completion flag; omitted when false or absent.
     if value.get("finished").and_then(Value::as_bool) == Some(true) {
         result["finished"] = Value::Bool(true);
@@ -302,6 +307,9 @@ pub fn merge_fetched(existing: &Value, fetched: Value) -> Value {
     }
     if let Some(choice) = existing.get("hltb_game_id") {
         merged["hltb_game_id"] = choice.clone();
+    }
+    if let Some(choice) = existing.get("youtube_trailer") {
+        merged["youtube_trailer"] = choice.clone();
     }
     if existing.get("finished").and_then(Value::as_bool) == Some(true) {
         merged["finished"] = Value::Bool(true);
@@ -579,6 +587,10 @@ pub async fn save_guarded(
         return Err("backend stopping".into());
     }
     let index = state.delisted.lock().await.clone();
+    let previous_youtube = storage.data()["metadata"]
+        .get(&key)
+        .and_then(|record| record.get("youtube_trailer"))
+        .cloned();
     let saved = storage
         .transaction(|transaction| {
             let existing = transaction.get(&["metadata", &key]).unwrap_or(&Value::Null);
@@ -607,6 +619,10 @@ pub async fn save_guarded(
         .await?;
     drop(storage);
     if let Some(cleaned) = saved.as_ref() {
+        // A changed manual YouTube reference invalidates the cached trailer.
+        if previous_youtube != cleaned.get("youtube_trailer").cloned() {
+            crate::trailers::invalidate_for_metadata_change(state, &key).await;
+        }
         let key_for_playtime = key.clone();
         let record_for_playtime = cleaned.clone();
         let _ = state

@@ -46,6 +46,8 @@ pub struct AppState {
     pub hltb_retry: Mutex<std::collections::HashMap<u32, tokio::time::Instant>>,
     pub jobs: crate::scan_runner::Jobs,
     pub artwork_asset_cache: Mutex<crate::artwork::AssetCache>,
+    /// YouTube and local trailer media, cache, and loopback server state.
+    pub trailers: Mutex<crate::trailers::Trailers>,
     updater_rate_limit: Mutex<Option<chrono::DateTime<chrono::Utc>>>,
 }
 
@@ -56,7 +58,8 @@ impl AppState {
         let cef = crate::cef_bridge::BigPictureEvaluator::new(cancel.child_token())?;
         let runtime_dir = (!env.plugin_runtime_dir.as_os_str().is_empty())
             .then(|| env.plugin_runtime_dir.clone());
-        let playtime = crate::playtime::Playtime::new(runtime_dir);
+        let playtime = crate::playtime::Playtime::new(runtime_dir.clone());
+        let trailers = crate::trailers::Trailers::new(runtime_dir.as_deref());
         Ok(Arc::new(Self {
             env,
             cancel,
@@ -74,6 +77,7 @@ impl AppState {
             hltb_retry: Mutex::new(std::collections::HashMap::new()),
             jobs: crate::scan_runner::Jobs::new(),
             artwork_asset_cache: Mutex::new(crate::artwork::AssetCache::default()),
+            trailers: Mutex::new(trailers),
             updater_rate_limit: Mutex::new(None),
         }))
     }

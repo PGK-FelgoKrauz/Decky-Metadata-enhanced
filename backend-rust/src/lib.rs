@@ -16,6 +16,7 @@ pub mod state;
 pub mod steam_paths;
 pub mod steamgriddb;
 pub mod storage;
+pub mod trailers;
 pub mod updater;
 
 use decky_plugin::Plugin;

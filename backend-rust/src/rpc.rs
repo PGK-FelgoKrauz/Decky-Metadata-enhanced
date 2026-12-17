@@ -5,6 +5,7 @@ use crate::{
     providers::{community, ign, steam},
     state::{self, AppState},
     storage,
+    trailers,
 };
 use decky_plugin::{MethodResult, RawMethodResult};
 use serde::{Serialize, Serializer};
@@ -26,6 +27,9 @@ pub const METHODS: &[&str] = &[
     "set_compatibility_default_scope",
     "get_trailer_settings",
     "set_trailer_settings",
+    "get_trailer_media_tools",
+    "find_game_trailer",
+    "clear_youtube_trailer_cache",
     "get_mini_achievements_enabled",
     "set_mini_achievements_enabled",
     "get_protondb_badge_settings",
@@ -403,6 +407,51 @@ pub async fn dispatch(state: Arc<AppState>, method: &str, args: Vec<Value>) -> M
                     storage::validate_trailer_settings(&args[0])?,
                 )
                 .await
+        }
+        "get_trailer_media_tools" => {
+            arity(&args, 0, 0)?;
+            Ok(json!({
+                "ytDlp": trailers::tool_on_path("yt-dlp").await,
+                "ffmpeg": trailers::tool_on_path("ffmpeg").await,
+            }))
+        }
+        "find_game_trailer" => {
+            arity(&args, 2, 4)?;
+            // A bad app id is a caller bug, while a failed resolution is simply
+            // "no trailer media" for the runtime to fall back from.
+            trailers::trailer_app_key(&args[0])?;
+            let title = metadata::text(&args[1]);
+            let manual_ref = args
+                .get(2)
+                .filter(|value| !value.is_null())
+                .map(metadata::text);
+            let mode = trailers::Mode::from_value(args.get(3).unwrap_or(&Value::Null))
+                .ok_or("invalid trailer mode")?;
+            let mut yt_dlp = trailers::ProcessYtDlp;
+            Ok(trailers::find_game_trailer(
+                &state,
+                &mut yt_dlp,
+                &args[0],
+                &title,
+                manual_ref.as_deref(),
+                mode,
+            )
+            .await
+            .unwrap_or(Value::Null))
+        }
+        "clear_youtube_trailer_cache" => {
+            arity(&args, 1, 1)?;
+            let key = trailers::trailer_app_key(&args[0])?;
+            let mut trailers_state = state.trailers.lock().await;
+            if !trailers_state.available() {
+                return Ok(json!({"ok": false, "cleared": false}));
+            }
+            trailers_state.load().await;
+            let cleared = trailers_state.invalidate(&key).await;
+            if cleared {
+                let _ = trailers_state.save().await;
+            }
+            Ok(json!({"ok": true, "cleared": cleared}))
         }
         "get_mini_achievements_enabled" => {
             arity(&args, 0, 0)?;

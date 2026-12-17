@@ -8,7 +8,7 @@ publish = false
 
 [dependencies]
 decky-plugin = { git = "https://github.com/beallio/decky-loader", rev = "f642fa5bd59d4b43e837eba17955c44c3641f80e" }
-tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-util = { version = "0.7", features = ["rt"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order", "raw_value"] }
