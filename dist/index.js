@@ -3536,7 +3536,22 @@ var qam$o = {
 		displayPixels: "{{width}} × {{height}} بكسل",
 		displayUnavailable: "غير متاح",
 		displayTarget: "{{display}} · الهدف {{height}}p",
-		footnote: "تبقى رسومات Steam ظاهرة حتى يصبح المقطع الدعائي جاهزًا للتشغيل. تُبثّ المقاطع من Steam أو IGN ولا تُحفظ للتشغيل دون اتصال."
+		footnote: "تبقى رسومات Steam ظاهرة حتى يصبح المقطع الدعائي جاهزًا للتشغيل. تُبثّ مقاطع Steam وIGN؛ بينما يُنزَّل مقطع YouTube مرة واحدة ويبقى على هذا الجهاز.",
+		youtubeHeading: "YouTube & local trailers",
+		youtubeLabel: "YouTube and local trailers",
+		youtubeDescription: "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+		youtubeSearchLabel: "Automatic YouTube search",
+		youtubeSearchDescription: "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+		localFolderLabel: "Local trailer folder",
+		localFolderDescription: "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+		localFolderEmpty: "No folder chosen.",
+		localFolderBrowse: "Browse…",
+		localFolderClear: "Clear",
+		toolsLabel: "Backend tools",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "found",
+		toolsMissing: "not found",
+		toolsChecking: "Checking…"
 	},
 	protondb: {
 		title: "شارات ProtonDB",
@@ -4558,7 +4573,8 @@ var editor$o = {
 		categories: "الفئات",
 		steamData: "بيانات Steam غير المعروضة في النموذج",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube trailer link or video ID"
 	},
 	compat: {
 		statusLabel: "الحالة",
@@ -4649,7 +4665,12 @@ var editor$o = {
 		shortcutNameNotRestoredTitle: "لم تتم استعادة اسم الاختصار",
 		nameHistoryForgottenTitle: "تم نسيان سجل الأسماء المحفوظ",
 		nameHistoryForgottenBody: "لم يغيّر Steam اسم الاختصار.",
-		nameHistoryNotClearedTitle: "لم يُمسح سجل الأسماء المحفوظ"
+		nameHistoryNotClearedTitle: "لم يُمسح سجل الأسماء المحفوظ",
+		youtubeInvalidTitle: "Invalid YouTube trailer",
+		youtubeInvalidBody: "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+		trailerClearedTitle: "Trailer cache cleared",
+		trailerClearedBody: "The next view will resolve the trailer again.",
+		trailerClearFailed: "Could not clear the trailer cache"
 	},
 	steamTextLanguage: "لغة نص Steam: {{language}}",
 	fetchSteamText: "تحميل نص Steam باللغة {{language}}",
@@ -4821,7 +4842,10 @@ var editor$o = {
 		cropLoading: "جارٍ تحميل العمل الفني بدقة كاملة…",
 		cropApplying: "جارٍ قص العمل الفني وتطبيقه…",
 		cropLoadFailed: "تعذر تحميل العمل الفني للقص."
-	}
+	},
+	trailerHeading: "YouTube trailer",
+	youtubeTrailerHelp: "Plays on the game page before any automatic trailer. Empty clears the choice.",
+	clearTrailerCache: "Clear cached trailer"
 };
 var matchPicker$o = {
 	help: "ابحث في Steam، ثم اختر نتيجة لمراجعة تفاصيلها. يحمّل «تطبيق» تفاصيلها إلى هذا النموذج، ويحفظها زر «حفظ». لا يعيد تسمية اختصارك ولا يستبدل رسوماتك المخصصة.",
@@ -5150,7 +5174,22 @@ var qam$n = {
 		displayPixels: "{{width}} × {{height}} пиксела",
 		displayUnavailable: "Недостъпно",
 		displayTarget: "{{display}} · цел {{height}}p",
-		footnote: "Изображенията от Steam остават видими, докато не стане готов трейлър за възпроизвеждане. Трейлърите се предават поточно от Steam или IGN и не се запазват за офлайн възпроизвеждане."
+		footnote: "Изображенията от Steam остават видими, докато не стане готов трейлър за възпроизвеждане. Трейлърите от Steam и IGN се излъчват; YouTube трейлърът се изтегля веднъж и остава на устройството.",
+		youtubeHeading: "YouTube и локални трейлъри",
+		youtubeLabel: "YouTube и локални трейлъри",
+		youtubeDescription: "Възпроизвежда ръчно избран или автоматично намерен YouTube трейлър, или собствени видеофайлове, чрез yt-dlp на това устройство.",
+		youtubeSearchLabel: "Автоматично търсене в YouTube",
+		youtubeSearchDescription: "Когато Steam и IGN нямат трейлър, yt-dlp ще намери в YouTube, ще го изтегли и запази за следващия път.",
+		localFolderLabel: "Папка за локални трейлъри",
+		localFolderDescription: "Незадължителна папка със собствени файлове, откривани по appid.webm, appid.mp4 или името на играта. Работят абсолютни пътища и с ~.",
+		localFolderEmpty: "Не е избрана папка.",
+		localFolderBrowse: "Преглед…",
+		localFolderClear: "Изчисти",
+		toolsLabel: "Инструменти на бекенда",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "инсталиран",
+		toolsMissing: "липсва",
+		toolsChecking: "Проверка…"
 	},
 	protondb: {
 		title: "Значки на ProtonDB",
@@ -6140,7 +6179,8 @@ var editor$n = {
 		categories: "Категории",
 		steamData: "Данни от Steam, които не се показват във формуляра",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Линк или ID на YouTube видео"
 	},
 	compat: {
 		statusLabel: "Състояние",
@@ -6231,7 +6271,12 @@ var editor$n = {
 		shortcutNameNotRestoredTitle: "Името на прекия път не е възстановено",
 		nameHistoryForgottenTitle: "Запазената история на имената е забравена",
 		nameHistoryForgottenBody: "Steam не промени името на прекия път.",
-		nameHistoryNotClearedTitle: "Запазената история на имената не беше изчистена"
+		nameHistoryNotClearedTitle: "Запазената история на имената не беше изчистена",
+		youtubeInvalidTitle: "Невалиден YouTube трейлър",
+		youtubeInvalidBody: "Въведете ID на YouTube видео или линк watch, shorts или youtu.be.",
+		trailerClearedTitle: "Кешът на трейлъра е изчистен",
+		trailerClearedBody: "При следващо показване трейлърът ще бъде намерен отново.",
+		trailerClearFailed: "Кешът на трейлъра не можа да бъде изчистен"
 	},
 	steamTextLanguage: "Език на текста в Steam: {{language}}",
 	fetchSteamText: "Зареждане на текст от Steam на {{language}}",
@@ -6403,7 +6448,10 @@ var editor$n = {
 		cropLoading: "Зареждане на изображението в пълна резолюция…",
 		cropApplying: "Изрязване и прилагане на изображението…",
 		cropLoadFailed: "Изображението не можа да се зареди за изрязване."
-	}
+	},
+	trailerHeading: "YouTube трейлър",
+	youtubeTrailerHelp: "Възпроизвежда се в страницата на играта преди автоматичен трейлър. Празно изчиства избора.",
+	clearTrailerCache: "Изчисти кеширания трейлър"
 };
 var matchPicker$n = {
 	help: "Потърсете в Steam, след което изберете резултат, за да прегледате подробностите му. „Прилагане“ ги зарежда в този формуляр, а „Запазване“ ги запазва. Това не преименува прекия път и не заменя персонализираното ви изображение.",
@@ -6734,7 +6782,22 @@ var qam$m = {
 		displayPixels: "{{width}} × {{height}} pixelů",
 		displayUnavailable: "Nedostupné",
 		displayTarget: "{{display}} · cíl {{height}}p",
-		footnote: "Grafika Steam zůstává viditelná, dokud není připravený přehratelný trailer. Trailery se streamují ze Steamu nebo IGN a neukládají se pro offline přehrávání."
+		footnote: "Grafika Steam zůstává viditelná, dokud není připravený přehratelný trailer. Trailery ze Steam a IGN se streamují; trailer z YouTube se stáhne jednou a zůstane v tomto zařízení.",
+		youtubeHeading: "YouTube a místní trailery",
+		youtubeLabel: "YouTube a místní trailery",
+		youtubeDescription: "Přehraje ručně vybraný nebo automaticky nalezený trailer z YouTube, nebo vlastní videosoubory, přes yt-dlp na tomto zařízení.",
+		youtubeSearchLabel: "Automatické hledání na YouTube",
+		youtubeSearchDescription: "Když Steam a IGN nemají trailer, yt-dlp ho na YouTube najde, stáhne a uloží pro příště.",
+		localFolderLabel: "Složka místních trailerů",
+		localFolderDescription: "Nepovinná složka s vlastními soubory trailerů, hledanými podle appid.webm, appid.mp4 nebo názvu hry. Fungují absolutní cesty a s ~.",
+		localFolderEmpty: "Nevybrána žádná složka.",
+		localFolderBrowse: "Procházet…",
+		localFolderClear: "Vymazat",
+		toolsLabel: "Nástroje backendu",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "nalezen",
+		toolsMissing: "chybí",
+		toolsChecking: "Kontroluji…"
 	},
 	protondb: {
 		title: "Odznaky ProtonDB",
@@ -7740,7 +7803,8 @@ var editor$m = {
 		categories: "Kategorie",
 		steamData: "Data ze Steamu nezobrazená ve formuláři",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Odkaz nebo ID videa YouTube"
 	},
 	compat: {
 		statusLabel: "Stav",
@@ -7831,7 +7895,12 @@ var editor$m = {
 		shortcutNameNotRestoredTitle: "Název zástupce nebyl obnoven",
 		nameHistoryForgottenTitle: "Uložená historie názvů zapomenuta",
 		nameHistoryForgottenBody: "Steam název zástupce nezměnil.",
-		nameHistoryNotClearedTitle: "Uložená historie názvů nebyla vymazána"
+		nameHistoryNotClearedTitle: "Uložená historie názvů nebyla vymazána",
+		youtubeInvalidTitle: "Neplatný trailer YouTube",
+		youtubeInvalidBody: "Zadejte ID videa YouTube nebo odkaz watch, shorts či youtu.be.",
+		trailerClearedTitle: "Cache traileru vymazána",
+		trailerClearedBody: "Při dalším zobrazení se trailer vyhledá znovu.",
+		trailerClearFailed: "Cache traileru se nepodařilo vymazat"
 	},
 	steamTextLanguage: "Jazyk textu ve Steamu: {{language}}",
 	fetchSteamText: "Načíst text ze Steamu v jazyce {{language}}",
@@ -8003,7 +8072,10 @@ var editor$m = {
 		cropLoading: "Načítání grafiky v plném rozlišení…",
 		cropApplying: "Ořezávání a použití grafiky…",
 		cropLoadFailed: "Grafiku se nepodařilo načíst k oříznutí."
-	}
+	},
+	trailerHeading: "Trailer YouTube",
+	youtubeTrailerHelp: "Přehraje se na stránce hry před každým automatickým trailerem. Prázdné pole volbu zruší.",
+	clearTrailerCache: "Vymazat uložený trailer"
 };
 var matchPicker$m = {
 	help: "Vyhledejte hru ve Steamu, poté vyberte výsledek pro kontrolu podrobností. „Použít“ je načte do tohoto formuláře a „Uložit“ je uloží. Nezmění název zástupce ani nenahradí vaši vlastní grafiku.",
@@ -8332,7 +8404,22 @@ var qam$l = {
 		displayPixels: "{{width}} × {{height}} Pixel",
 		displayUnavailable: "Nicht verfügbar",
 		displayTarget: "{{display}} · Ziel {{height}}p",
-		footnote: "Steam-Artwork bleibt sichtbar, bis ein abspielbarer Trailer bereit ist. Trailer werden von Steam oder IGN gestreamt und nicht für die Offline-Wiedergabe gespeichert."
+		footnote: "Steam-Artwork bleibt sichtbar, bis ein abspielbarer Trailer bereit ist. Steam- und IGN-Trailer werden gestreamt; ein YouTube-Trailer wird einmal geladen und bleibt auf diesem Gerät.",
+		youtubeHeading: "YouTube- und lokale Trailer",
+		youtubeLabel: "YouTube- und lokale Trailer",
+		youtubeDescription: "Spielt einen manuell gewählten oder automatisch gesuchten YouTube-Trailer oder eigene Videodateien über yt-dlp auf diesem Gerät ab.",
+		youtubeSearchLabel: "Automatische YouTube-Suche",
+		youtubeSearchDescription: "Wenn Steam und IGN keinen Trailer haben, sucht yt-dlp auf YouTube, lädt ihn herunter und speichert ihn für das nächste Mal.",
+		localFolderLabel: "Ordner für lokale Trailer",
+		localFolderDescription: "Optionaler Ordner mit eigenen Trailerdateien, gefunden über appid.webm, appid.mp4 oder den Namen des Spiels. Absolute Pfade und ~ funktionieren.",
+		localFolderEmpty: "Kein Ordner gewählt.",
+		localFolderBrowse: "Durchsuchen…",
+		localFolderClear: "Leeren",
+		toolsLabel: "Backend-Werkzeuge",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "vorhanden",
+		toolsMissing: "fehlt",
+		toolsChecking: "Prüfen…"
 	},
 	protondb: {
 		title: "ProtonDB-Abzeichen",
@@ -9322,7 +9409,8 @@ var editor$l = {
 		categories: "Kategorien",
 		steamData: "Nicht im Formular angezeigte Steam-Daten",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube-Trailer-Link oder Video-ID"
 	},
 	compat: {
 		statusLabel: "Status",
@@ -9413,7 +9501,12 @@ var editor$l = {
 		shortcutNameNotRestoredTitle: "Verknüpfungsname wurde nicht wiederhergestellt",
 		nameHistoryForgottenTitle: "Gespeicherter Namensverlauf vergessen",
 		nameHistoryForgottenBody: "Steam hat den Verknüpfungsnamen nicht geändert.",
-		nameHistoryNotClearedTitle: "Gespeicherter Namensverlauf wurde nicht gelöscht"
+		nameHistoryNotClearedTitle: "Gespeicherter Namensverlauf wurde nicht gelöscht",
+		youtubeInvalidTitle: "Ungültiger YouTube-Trailer",
+		youtubeInvalidBody: "Gib eine YouTube-Video-ID oder einen watch-, shorts- oder youtu.be-Link ein.",
+		trailerClearedTitle: "Trailer-Cache geleert",
+		trailerClearedBody: "Die nächste Ansicht löst den Trailer erneut auf.",
+		trailerClearFailed: "Trailer-Cache konnte nicht geleert werden"
 	},
 	steamTextLanguage: "Sprache des Steam-Texts: {{language}}",
 	fetchSteamText: "Steam-Text auf {{language}} laden",
@@ -9585,7 +9678,10 @@ var editor$l = {
 		cropLoading: "Artwork in voller Auflösung wird geladen…",
 		cropApplying: "Artwork wird zugeschnitten und angewendet…",
 		cropLoadFailed: "Artwork konnte zum Zuschneiden nicht geladen werden."
-	}
+	},
+	trailerHeading: "YouTube-Trailer",
+	youtubeTrailerHelp: "Spielt auf der Spielseite vor jedem automatischen Trailer. Leer löscht die Auswahl.",
+	clearTrailerCache: "Trailer aus Cache entfernen"
 };
 var matchPicker$l = {
 	help: "Durchsuche Steam und wähle dann ein Ergebnis, um die Details zu prüfen. Anwenden lädt sie in dieses Formular, Speichern übernimmt sie. Es benennt deine Verknüpfung nicht um und ersetzt dein eigenes Artwork nicht.",
@@ -9914,7 +10010,22 @@ var qam$k = {
 		displayPixels: "{{width}} × {{height}} pixel",
 		displayUnavailable: "Μη διαθέσιμο",
 		displayTarget: "{{display}} · στόχος {{height}}p",
-		footnote: "Τα γραφικά Steam παραμένουν ορατά μέχρι να είναι έτοιμο ένα τρέιλερ. Τα τρέιλερ μεταδίδονται από το Steam ή το IGN και δεν αποθηκεύονται για αναπαραγωγή εκτός σύνδεσης."
+		footnote: "Τα γραφικά Steam παραμένουν ορατά μέχρι να είναι έτοιμο ένα τρέιλερ. Τα trailers του Steam και του IGN μεταδίδονται· ένα YouTube trailer κατεβαίνει μία φορά και παραμένει στη συσκευή.",
+		youtubeHeading: "YouTube και τοπικά trailers",
+		youtubeLabel: "YouTube και τοπικά trailers",
+		youtubeDescription: "Αναπαράγει ένα YouTube trailer που επιλέξατε ή βρέθηκε αυτόματα, ή τα δικά σας αρχεία βίντεο, μέσω yt-dlp σε αυτή τη συσκευή.",
+		youtubeSearchLabel: "Αυτόματη αναζήτηση στο YouTube",
+		youtubeSearchDescription: "Όταν το Steam και το IGN δεν έχουν trailer, το yt-dlp αναζητά στο YouTube, το κατεβάζει και το αποθηκεύει για την επόμενη φορά.",
+		localFolderLabel: "Φάκελος τοπικών trailers",
+		localFolderDescription: "Προαιρετικός φάκελος με δικά σας αρχεία trailers, που βρίσκονται μέσω appid.webm, appid.mp4 ή του ονόματος του παιχνιδιού. Λειτουργούν απόλυτες διαδρομές και με ~.",
+		localFolderEmpty: "Δεν επιλέχθηκε φάκελος.",
+		localFolderBrowse: "Αναζήτηση…",
+		localFolderClear: "Καθαρισμός",
+		toolsLabel: "Εργαλεία backend",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "παρόν",
+		toolsMissing: "απομένει",
+		toolsChecking: "Έλεγχος…"
 	},
 	protondb: {
 		title: "Σήματα ProtonDB",
@@ -10904,7 +11015,8 @@ var editor$k = {
 		categories: "Κατηγορίες",
 		steamData: "Δεδομένα Steam που δεν εμφανίζονται στη φόρμα",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Σύνδεσμος ή ID βίντεο YouTube"
 	},
 	compat: {
 		statusLabel: "Κατάσταση",
@@ -10995,7 +11107,12 @@ var editor$k = {
 		shortcutNameNotRestoredTitle: "Το όνομα της συντόμευσης δεν επαναφέρθηκε",
 		nameHistoryForgottenTitle: "Το αποθηκευμένο ιστορικό ονομάτων διαγράφηκε",
 		nameHistoryForgottenBody: "Το Steam δεν άλλαξε το όνομα της συντόμευσης.",
-		nameHistoryNotClearedTitle: "Το αποθηκευμένο ιστορικό ονομάτων δεν εκκαθαρίστηκε"
+		nameHistoryNotClearedTitle: "Το αποθηκευμένο ιστορικό ονομάτων δεν εκκαθαρίστηκε",
+		youtubeInvalidTitle: "Μη έγκυρο trailer YouTube",
+		youtubeInvalidBody: "Εισαγάγετε ένα ID βίντεο YouTube ή σύνδεσμο watch, shorts ή youtu.be.",
+		trailerClearedTitle: "Η προσωρινή μνήμη του trailer διαγράφηκε",
+		trailerClearedBody: "Η επόμενη προβολή θα βρει ξανά το trailer.",
+		trailerClearFailed: "Δεν κατέστη δυνατή η διαγραφή της προσωρινής μνήμης του trailer"
 	},
 	steamTextLanguage: "Γλώσσα κειμένου Steam: {{language}}",
 	fetchSteamText: "Φόρτωση κειμένου από το Steam στα {{language}}",
@@ -11167,7 +11284,10 @@ var editor$k = {
 		cropLoading: "Φόρτωση εικόνας πλήρους ανάλυσης…",
 		cropApplying: "Περικοπή και εφαρμογή εικόνας…",
 		cropLoadFailed: "Δεν ήταν δυνατή η φόρτωση της εικόνας για περικοπή."
-	}
+	},
+	trailerHeading: "Trailer YouTube",
+	youtubeTrailerHelp: "Αναπαράγεται στη σελίδα του παιχνιδιού πριν από κάθε αυτόματο trailer. Κενό διαγράφει την επιλογή.",
+	clearTrailerCache: "Διαγραφή trailer από την προσωρινή μνήμη"
 };
 var matchPicker$k = {
 	help: "Αναζητήστε στο Steam και μετά επιλέξτε ένα αποτέλεσμα για να ελέγξετε τις λεπτομέρειες. Η «Εφαρμογή» τις φορτώνει σε αυτή τη φόρμα και η «Αποθήκευση» τις διατηρεί. Δεν μετονομάζει τη συντόμευση ούτε αντικαθιστά τα προσαρμοσμένα γραφικά σας.",
@@ -11496,7 +11616,22 @@ var qam$j = {
 		displayPixels: "{{width}} × {{height}} pixels",
 		displayUnavailable: "Unavailable",
 		displayTarget: "{{display}} · target {{height}}p",
-		footnote: "Steam artwork stays visible until a playable trailer is ready. Trailers stream from Steam or IGN and are not saved for offline playback."
+		footnote: "Steam artwork stays visible until a playable trailer is ready. Steam and IGN trailers stream; a YouTube trailer downloads once and stays on this device.",
+		youtubeHeading: "YouTube & local trailers",
+		youtubeLabel: "YouTube and local trailers",
+		youtubeDescription: "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+		youtubeSearchLabel: "Automatic YouTube search",
+		youtubeSearchDescription: "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+		localFolderLabel: "Local trailer folder",
+		localFolderDescription: "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+		localFolderEmpty: "No folder chosen.",
+		localFolderBrowse: "Browse…",
+		localFolderClear: "Clear",
+		toolsLabel: "Backend tools",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "found",
+		toolsMissing: "not found",
+		toolsChecking: "Checking…"
 	},
 	protondb: {
 		title: "ProtonDB badges",
@@ -12486,7 +12621,8 @@ var editor$j = {
 		categories: "Categories",
 		steamData: "Steam data not shown in the form",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube trailer link or video ID"
 	},
 	compat: {
 		statusLabel: "Status",
@@ -12577,7 +12713,12 @@ var editor$j = {
 		shortcutNameNotRestoredTitle: "Shortcut name was not restored",
 		nameHistoryForgottenTitle: "Saved name history forgotten",
 		nameHistoryForgottenBody: "Steam did not change the shortcut name.",
-		nameHistoryNotClearedTitle: "Saved name history was not cleared"
+		nameHistoryNotClearedTitle: "Saved name history was not cleared",
+		youtubeInvalidTitle: "Invalid YouTube trailer",
+		youtubeInvalidBody: "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+		trailerClearedTitle: "Trailer cache cleared",
+		trailerClearedBody: "The next view will resolve the trailer again.",
+		trailerClearFailed: "Could not clear the trailer cache"
 	},
 	steamTextLanguage: "Steam text language: {{language}}",
 	fetchSteamText: "Load Steam text in {{language}}",
@@ -12749,7 +12890,10 @@ var editor$j = {
 		cropLoading: "Loading full-resolution artwork…",
 		cropApplying: "Cropping and applying artwork…",
 		cropLoadFailed: "Could not load artwork for cropping."
-	}
+	},
+	trailerHeading: "YouTube trailer",
+	youtubeTrailerHelp: "Plays on the game page before any automatic trailer. Empty clears the choice.",
+	clearTrailerCache: "Clear cached trailer"
 };
 var matchPicker$j = {
 	help: "Search Steam, then select a result to review its details. Apply loads them into this form and Save stores them. Save does not rename your shortcut. If Automatically apply Steam artwork is on, Save also applies Steam artwork.",
@@ -13079,7 +13223,22 @@ var qam$i = {
 		displayPixels: "{{width}} × {{height}} píxeles",
 		displayUnavailable: "No disponible",
 		displayTarget: "{{display}} · objetivo {{height}}p",
-		footnote: "La ilustración de Steam permanece visible hasta que hay un tráiler reproducible listo. Los tráilers se transmiten desde Steam o IGN y no se guardan para reproducirlos sin conexión."
+		footnote: "La ilustración de Steam permanece visible hasta que hay un tráiler reproducible listo. Los tráilers de Steam e IGN se transmiten; un tráiler de YouTube se descarga una vez y queda en este dispositivo.",
+		youtubeHeading: "Tráilers de YouTube y locales",
+		youtubeLabel: "Tráilers de YouTube y locales",
+		youtubeDescription: "Reproduce un tráiler de YouTube elegido a mano o buscado automáticamente, o tus propios archivos de vídeo, mediante yt-dlp en este dispositivo.",
+		youtubeSearchLabel: "Búsqueda automática en YouTube",
+		youtubeSearchDescription: "Cuando Steam e IGN no tengan tráiler, deja que yt-dlp busque en YouTube, lo descargue y lo guarde para la próxima vez.",
+		localFolderLabel: "Carpeta de tráilers locales",
+		localFolderDescription: "Carpeta opcional con tus propios archivos de tráiler, emparejados por appid.webm, appid.mp4 o el nombre del juego. Rutas absolutas y con ~ funcionan.",
+		localFolderEmpty: "Sin carpeta elegida.",
+		localFolderBrowse: "Examinar…",
+		localFolderClear: "Quitar",
+		toolsLabel: "Herramientas del backend",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "instalado",
+		toolsMissing: "no instalado",
+		toolsChecking: "Comprobando…"
 	},
 	protondb: {
 		title: "Insignias de ProtonDB",
@@ -14077,7 +14236,8 @@ var editor$i = {
 		categories: "Categorías",
 		steamData: "Datos de Steam no mostrados en el formulario",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Enlace o ID de vídeo del tráiler de YouTube"
 	},
 	compat: {
 		statusLabel: "Estado",
@@ -14168,7 +14328,12 @@ var editor$i = {
 		shortcutNameNotRestoredTitle: "El nombre del acceso directo no se restauró",
 		nameHistoryForgottenTitle: "Historial de nombres guardado olvidado",
 		nameHistoryForgottenBody: "Steam no cambió el nombre del acceso directo.",
-		nameHistoryNotClearedTitle: "No se borró el historial de nombres guardado"
+		nameHistoryNotClearedTitle: "No se borró el historial de nombres guardado",
+		youtubeInvalidTitle: "Tráiler de YouTube no válido",
+		youtubeInvalidBody: "Introduce un ID de vídeo de YouTube o un enlace watch, shorts o youtu.be.",
+		trailerClearedTitle: "Caché del tráiler borrada",
+		trailerClearedBody: "La próxima vista volverá a resolver el tráiler.",
+		trailerClearFailed: "No se pudo borrar la caché del tráiler"
 	},
 	steamTextLanguage: "Idioma del texto de Steam: {{language}}",
 	fetchSteamText: "Cargar el texto de Steam en {{language}}",
@@ -14340,7 +14505,10 @@ var editor$i = {
 		cropLoading: "Cargando imagen a resolución completa…",
 		cropApplying: "Recortando y aplicando imagen…",
 		cropLoadFailed: "No se pudo cargar la imagen para recortar."
-	}
+	},
+	trailerHeading: "Tráiler de YouTube",
+	youtubeTrailerHelp: "Se reproduce en la página del juego antes que cualquier tráiler automático. Vacío borra la elección.",
+	clearTrailerCache: "Borrar tráiler en caché"
 };
 var matchPicker$i = {
 	help: "Busca en Steam y luego selecciona un resultado para revisar sus detalles. Aplicar los carga en este formulario y Guardar los conserva. No cambia el nombre de tu acceso directo ni sustituye tu ilustración personalizada.",
@@ -14669,7 +14837,22 @@ var qam$h = {
 		displayPixels: "{{width}} × {{height}} pikseliä",
 		displayUnavailable: "Ei käytettävissä",
 		displayTarget: "{{display}} · tavoite {{height}}p",
-		footnote: "Steam-kuvitus pysyy näkyvissä, kunnes toistokelpoinen traileri on valmis. Trailerit striimataan Steamista tai IGN:stä, eikä niitä tallenneta offline-toistoa varten."
+		footnote: "Steam-kuvitus pysyy näkyvissä, kunnes toistokelpoinen traileri on valmis. Steamin ja IGN:n trailerit striimataan; YouTube-traileri ladataan kerran ja jää tälle laitteelle.",
+		youtubeHeading: "YouTube- ja paikalliset trailerit",
+		youtubeLabel: "YouTube- ja paikalliset trailerit",
+		youtubeDescription: "Toistaa käsin valitun tai automaattisesti löydetyn YouTube-trailerin tai omat videotiedostot tämän laitteen yt-dlp:llä.",
+		youtubeSearchLabel: "Automaattinen YouTube-haku",
+		youtubeSearchDescription: "Kun Steamiltä ja IGN:ltä ei löydy traileria, yt-dlp hakee YouTubesta, lataa ja tallentaa sen seuraavaa kertaa varten.",
+		localFolderLabel: "Paikallisten trailerien kansio",
+		localFolderDescription: "Valinnainen kansio omille traileritiedostoille, jotka löytyvät appid.webm-, appid.mp4- tai pelin nimellä. Absoluuttiset ja ~-polut toimivat.",
+		localFolderEmpty: "Kansiota ei valittu.",
+		localFolderBrowse: "Selaa…",
+		localFolderClear: "Tyhjennä",
+		toolsLabel: "Taustajärjestelmän työkalut",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "asennettu",
+		toolsMissing: "puuttuu",
+		toolsChecking: "Tarkistetaan…"
 	},
 	protondb: {
 		title: "ProtonDB-tunnukset",
@@ -15659,7 +15842,8 @@ var editor$h = {
 		categories: "Luokat",
 		steamData: "Steam-tiedot, joita ei näytetä lomakkeessa",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube-trailerin linkki tai videon tunniste"
 	},
 	compat: {
 		statusLabel: "Tila",
@@ -15750,7 +15934,12 @@ var editor$h = {
 		shortcutNameNotRestoredTitle: "Pikakuvakkeen nimeä ei palautettu",
 		nameHistoryForgottenTitle: "Tallennettu nimihistoria unohdettu",
 		nameHistoryForgottenBody: "Steam ei muuttanut pikakuvakkeen nimeä.",
-		nameHistoryNotClearedTitle: "Tallennettua nimihistoriaa ei tyhjennetty"
+		nameHistoryNotClearedTitle: "Tallennettua nimihistoriaa ei tyhjennetty",
+		youtubeInvalidTitle: "Virheellinen YouTube-traileri",
+		youtubeInvalidBody: "Anna YouTube-videon tunniste tai watch-, shorts- tai youtu.be-linkki.",
+		trailerClearedTitle: "Trailerin välimuisti tyhjennettiin",
+		trailerClearedBody: "Seuraava katselu hakee trailerin uudelleen.",
+		trailerClearFailed: "Trailerin välimuistia ei voitu tyhjentää"
 	},
 	steamTextLanguage: "Steamin tekstin kieli: {{language}}",
 	fetchSteamText: "Lataa Steamin teksti kielellä {{language}}",
@@ -15922,7 +16111,10 @@ var editor$h = {
 		cropLoading: "Ladataan täyden tarkkuuden kuvaa…",
 		cropApplying: "Rajataan ja otetaan kuvaa käyttöön…",
 		cropLoadFailed: "Kuvaa ei voitu ladata rajaamista varten."
-	}
+	},
+	trailerHeading: "YouTube-traileri",
+	youtubeTrailerHelp: "Toistuu pelisivulla ennen automaattisia trailereita. Tyhjä tyhjentää valinnan.",
+	clearTrailerCache: "Tyhjennä tallennettu traileri"
 };
 var matchPicker$h = {
 	help: "Hae Steamista ja valitse sitten tulos tarkistaaksesi sen tiedot. Käytä lataa ne tähän lomakkeeseen ja Tallenna tallentaa ne. Se ei nimeä pikakuvakettasi uudelleen eikä korvaa omaa kuvitustasi.",
@@ -16252,7 +16444,22 @@ var qam$g = {
 		displayPixels: "{{width}} × {{height}} pixels",
 		displayUnavailable: "Indisponible",
 		displayTarget: "{{display}} · cible {{height}}p",
-		footnote: "La jaquette Steam reste visible jusqu'à ce qu'une bande-annonce lisible soit prête. Les bandes-annonces sont diffusées depuis Steam ou IGN et ne sont pas enregistrées pour une lecture hors ligne."
+		footnote: "La jaquette Steam reste visible jusqu'à ce qu'une bande-annonce lisible soit prête. Les trailers Steam et IGN sont diffusés ; une bande-annonce YouTube est téléchargée une fois et reste sur cet appareil.",
+		youtubeHeading: "Bandes-annonces YouTube et locales",
+		youtubeLabel: "Bandes-annonces YouTube et locales",
+		youtubeDescription: "Lit une bande-annonce YouTube choisie manuellement ou trouvée automatiquement, ou vos propres fichiers vidéo, via yt-dlp sur cet appareil.",
+		youtubeSearchLabel: "Recherche YouTube automatique",
+		youtubeSearchDescription: "Quand Steam et IGN n'ont pas de bande-annonce, yt-dlp cherche sur YouTube, la télécharge et la met en cache pour la prochaine fois.",
+		localFolderLabel: "Dossier de bandes-annonces locales",
+		localFolderDescription: "Dossier facultatif avec vos propres fichiers, trouvés via appid.webm, appid.mp4 ou le nom du jeu. Les chemins absolus et avec ~ fonctionnent.",
+		localFolderEmpty: "Aucun dossier choisi.",
+		localFolderBrowse: "Parcourir…",
+		localFolderClear: "Effacer",
+		toolsLabel: "Outils du backend",
+		toolsStatus: "yt-dlp : {{ytDlp}} · ffmpeg : {{ffmpeg}}",
+		toolsFound: "présent",
+		toolsMissing: "absent",
+		toolsChecking: "Vérification…"
 	},
 	protondb: {
 		title: "Badges ProtonDB",
@@ -17250,7 +17457,8 @@ var editor$g = {
 		categories: "Catégories",
 		steamData: "Données Steam non affichées dans le formulaire",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Lien ou ID de vidéo YouTube"
 	},
 	compat: {
 		statusLabel: "État",
@@ -17341,7 +17549,12 @@ var editor$g = {
 		shortcutNameNotRestoredTitle: "Le nom du raccourci n'a pas été restauré",
 		nameHistoryForgottenTitle: "Historique des noms oublié",
 		nameHistoryForgottenBody: "Steam n'a pas modifié le nom du raccourci.",
-		nameHistoryNotClearedTitle: "L'historique des noms n'a pas été effacé"
+		nameHistoryNotClearedTitle: "L'historique des noms n'a pas été effacé",
+		youtubeInvalidTitle: "Bande-annonce YouTube invalide",
+		youtubeInvalidBody: "Saisissez un ID de vidéo YouTube ou un lien watch, shorts ou youtu.be.",
+		trailerClearedTitle: "Cache de bande-annonce effacé",
+		trailerClearedBody: "La prochaine vue résoudra à nouveau la bande-annonce.",
+		trailerClearFailed: "Impossible d'effacer le cache de la bande-annonce"
 	},
 	steamTextLanguage: "Langue du texte Steam : {{language}}",
 	fetchSteamText: "Charger le texte de Steam en {{language}}",
@@ -17513,7 +17726,10 @@ var editor$g = {
 		cropLoading: "Chargement de l'image en pleine résolution…",
 		cropApplying: "Recadrage et application de l'image…",
 		cropLoadFailed: "Impossible de charger l'image pour le recadrage."
-	}
+	},
+	trailerHeading: "Bande-annonce YouTube",
+	youtubeTrailerHelp: "Lu sur la page du jeu avant toute bande-annonce automatique. Vide efface le choix.",
+	clearTrailerCache: "Effacer la bande-annonce en cache"
 };
 var matchPicker$g = {
 	help: "Recherchez sur Steam, puis sélectionnez un résultat pour vérifier ses détails. Appliquer les charge dans ce formulaire et Enregistrer les conserve. Cela ne renomme pas votre raccourci et ne remplace pas votre jaquette personnalisée.",
@@ -17843,7 +18059,22 @@ var qam$f = {
 		displayPixels: "{{width}} × {{height}} pixel",
 		displayUnavailable: "Non disponibile",
 		displayTarget: "{{display}} · obiettivo {{height}}p",
-		footnote: "L'immagine Steam resta visibile finché un trailer riproducibile non è pronto. I trailer vengono trasmessi in streaming da Steam o IGN e non vengono salvati per la riproduzione offline."
+		footnote: "L'immagine Steam resta visibile finché un trailer riproducibile non è pronto. I trailer Steam e IGN vengono trasmessi; un trailer YouTube viene scaricato una volta e resta su questo dispositivo.",
+		youtubeHeading: "Trailer YouTube e locali",
+		youtubeLabel: "Trailer YouTube e locali",
+		youtubeDescription: "Riproduce un trailer YouTube scelto manualmente o trovato automaticamente, oppure i tuoi file video, tramite yt-dlp su questo dispositivo.",
+		youtubeSearchLabel: "Ricerca automatica su YouTube",
+		youtubeSearchDescription: "Quando Steam e IGN non hanno un trailer, yt-dlp cerca su YouTube, lo scarica e lo salva per la prossima volta.",
+		localFolderLabel: "Cartella trailer locali",
+		localFolderDescription: "Cartella facoltativa con i tuoi file trailer, trovati tramite appid.webm, appid.mp4 o il nome del gioco. Funzionano i percorsi assoluti e con ~.",
+		localFolderEmpty: "Nessuna cartella scelta.",
+		localFolderBrowse: "Sfoglia…",
+		localFolderClear: "Cancella",
+		toolsLabel: "Strumenti del backend",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "presente",
+		toolsMissing: "assente",
+		toolsChecking: "Verifica…"
 	},
 	protondb: {
 		title: "Badge ProtonDB",
@@ -18841,7 +19072,8 @@ var editor$f = {
 		categories: "Categorie",
 		steamData: "Dati Steam non mostrati nel modulo",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Link o ID video del trailer YouTube"
 	},
 	compat: {
 		statusLabel: "Stato",
@@ -18932,7 +19164,12 @@ var editor$f = {
 		shortcutNameNotRestoredTitle: "Il nome del collegamento non è stato ripristinato",
 		nameHistoryForgottenTitle: "Cronologia dei nomi salvata dimenticata",
 		nameHistoryForgottenBody: "Steam non ha cambiato il nome del collegamento.",
-		nameHistoryNotClearedTitle: "La cronologia dei nomi salvata non è stata cancellata"
+		nameHistoryNotClearedTitle: "La cronologia dei nomi salvata non è stata cancellata",
+		youtubeInvalidTitle: "Trailer YouTube non valido",
+		youtubeInvalidBody: "Inserisci un ID video di YouTube oppure un link watch, shorts o youtu.be.",
+		trailerClearedTitle: "Cache del trailer cancellata",
+		trailerClearedBody: "La prossima visualizzazione risolverà di nuovo il trailer.",
+		trailerClearFailed: "Impossibile cancellare la cache del trailer"
 	},
 	steamTextLanguage: "Lingua del testo Steam: {{language}}",
 	fetchSteamText: "Carica il testo di Steam in {{language}}",
@@ -19104,7 +19341,10 @@ var editor$f = {
 		cropLoading: "Caricamento immagine ad alta risoluzione…",
 		cropApplying: "Ritaglio e applicazione immagine…",
 		cropLoadFailed: "Impossibile caricare l'immagine per il ritaglio."
-	}
+	},
+	trailerHeading: "Trailer YouTube",
+	youtubeTrailerHelp: "Viene riprodotto nella pagina del gioco prima di ogni trailer automatico. Vuoto cancella la scelta.",
+	clearTrailerCache: "Cancella trailer in cache"
 };
 var matchPicker$f = {
 	help: "Cerca su Steam, poi seleziona un risultato per controllarne i dettagli. Applica li carica in questo modulo e Salva li conserva. Non rinomina il collegamento né sostituisce la tua immagine personalizzata.",
@@ -19432,7 +19672,22 @@ var qam$e = {
 		displayPixels: "{{width}} × {{height}} ピクセル",
 		displayUnavailable: "利用不可",
 		displayTarget: "{{display}} · 目標 {{height}}p",
-		footnote: "再生可能なトレーラーが準備できるまで、Steam のアートワークは表示されたままです。トレーラーは Steam または IGN からストリーミングされ、オフライン再生用に保存されません。"
+		footnote: "再Steam と IGN のトレーラーはストリーミングされ、YouTube のトレーラーは一度ダウンロードされこの端末に残ります。",
+		youtubeHeading: "YouTube とローカルのトレーラー",
+		youtubeLabel: "YouTube とローカルのトレーラー",
+		youtubeDescription: "この端末上の yt-dlp を使って、手動選択または自動検索した YouTube トレーラーや、自分の動画ファイルを再生します。",
+		youtubeSearchLabel: "YouTube の自動検索",
+		youtubeSearchDescription: "Steam と IGN にトレーラーがないとき、yt-dlp が YouTube を検索してダウンロードし、次回のために保存します。",
+		localFolderLabel: "ローカルトレーラーフォルダー",
+		localFolderDescription: "自分のトレーラーファイルを入れる任意のフォルダー。appid.webm、appid.mp4、ゲーム名で照合します。絶対パスと ~ パスが使えます。",
+		localFolderEmpty: "フォルダー未選択。",
+		localFolderBrowse: "参照…",
+		localFolderClear: "クリア",
+		toolsLabel: "バックエンドツール",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "あり",
+		toolsMissing: "なし",
+		toolsChecking: "確認中…"
 	},
 	protondb: {
 		title: "ProtonDB バッジ",
@@ -20414,7 +20669,8 @@ var editor$e = {
 		categories: "カテゴリ",
 		steamData: "フォームに表示されない Steam データ",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube トレーラーのリンクまたは動画 ID"
 	},
 	compat: {
 		statusLabel: "ステータス",
@@ -20505,7 +20761,12 @@ var editor$e = {
 		shortcutNameNotRestoredTitle: "ショートカット名は復元されませんでした",
 		nameHistoryForgottenTitle: "保存された名前履歴を忘れました",
 		nameHistoryForgottenBody: "Steam 側のショートカット名は変更されていません。",
-		nameHistoryNotClearedTitle: "保存された名前履歴は消去されませんでした"
+		nameHistoryNotClearedTitle: "保存された名前履歴は消去されませんでした",
+		youtubeInvalidTitle: "無効な YouTube トレーラー",
+		youtubeInvalidBody: "YouTube の動画 ID、または watch・shorts・youtu.be のリンクを入力してください。",
+		trailerClearedTitle: "トレーラーのキャッシュを削除しました",
+		trailerClearedBody: "次回表示時にトレーラーが再び解決されます。",
+		trailerClearFailed: "トレーラーのキャッシュを削除できませんでした"
 	},
 	steamTextLanguage: "Steam テキストの言語: {{language}}",
 	fetchSteamText: "{{language}} で Steam のテキストを読み込む",
@@ -20677,7 +20938,10 @@ var editor$e = {
 		cropLoading: "フル解像度のアートワークを読み込み中…",
 		cropApplying: "アートワークをトリミングして適用中…",
 		cropLoadFailed: "トリミング用のアートワークを読み込めませんでした。"
-	}
+	},
+	trailerHeading: "YouTube トレーラー",
+	youtubeTrailerHelp: "ゲームページで自動トレーラーより先に再生されます。空にすると選択を解除します。",
+	clearTrailerCache: "キャッシュ済みトレーラーを削除"
 };
 var matchPicker$e = {
 	help: "Steam を検索し、結果を選択して詳細を確認します。「適用」でこのフォームに読み込み、「保存」で保存します。ショートカット名の変更やカスタムアートワークの置き換えは行いません。",
@@ -21006,7 +21270,22 @@ var qam$d = {
 		displayPixels: "{{width}} × {{height}} პიქსელი",
 		displayUnavailable: "მიუწვდომელია",
 		displayTarget: "{{display}} · სამიზნე {{height}}p",
-		footnote: "Steam-ის არტი ხილული რჩება მანამ, სანამ დასაკრავი ტრეილერი მზად იქნება. ტრეილერები გადმოიცემა Steam-იდან ან IGN-იდან და არ ინახება ოფლაინ დაკვრისთვის."
+		footnote: "Steam-ის არტი ხილული რჩება მანამ, სანამ დასაკრავი ტრეილერი მზად იქნება. Steam and IGN trailers stream; a YouTube trailer downloads once and stays on this device.",
+		youtubeHeading: "YouTube & local trailers",
+		youtubeLabel: "YouTube and local trailers",
+		youtubeDescription: "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+		youtubeSearchLabel: "Automatic YouTube search",
+		youtubeSearchDescription: "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+		localFolderLabel: "Local trailer folder",
+		localFolderDescription: "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+		localFolderEmpty: "No folder chosen.",
+		localFolderBrowse: "Browse…",
+		localFolderClear: "Clear",
+		toolsLabel: "Backend tools",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "found",
+		toolsMissing: "not found",
+		toolsChecking: "Checking…"
 	},
 	protondb: {
 		title: "ProtonDB-ის ნიშნები",
@@ -21996,7 +22275,8 @@ var editor$d = {
 		categories: "კატეგორიები",
 		steamData: "ფორმაში არ ნაჩვენები Steam-ის მონაცემები",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube trailer link or video ID"
 	},
 	compat: {
 		statusLabel: "სტატუსი",
@@ -22087,7 +22367,12 @@ var editor$d = {
 		shortcutNameNotRestoredTitle: "მალსახმობის სახელი არ აღდგა",
 		nameHistoryForgottenTitle: "სახელის შენახული ისტორია დავიწყებულია",
 		nameHistoryForgottenBody: "Steam-მა მალსახმობის სახელი არ შეცვალა.",
-		nameHistoryNotClearedTitle: "სახელის შენახული ისტორია არ გასუფთავდა"
+		nameHistoryNotClearedTitle: "სახელის შენახული ისტორია არ გასუფთავდა",
+		youtubeInvalidTitle: "Invalid YouTube trailer",
+		youtubeInvalidBody: "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+		trailerClearedTitle: "Trailer cache cleared",
+		trailerClearedBody: "The next view will resolve the trailer again.",
+		trailerClearFailed: "Could not clear the trailer cache"
 	},
 	steamTextLanguage: "Steam-ის ტექსტის ენა: {{language}}",
 	fetchSteamText: "Steam-ის ტექსტის ჩატვირთვა {{language}} ენაზე",
@@ -22259,7 +22544,10 @@ var editor$d = {
 		cropLoading: "სრული გარჩევადობის სურათის ჩატვირთვა…",
 		cropApplying: "სურათის ჩამოჭრა და გამოყენება…",
 		cropLoadFailed: "სურათის ჩატვირთვა ჩამოსაჭრელად ვერ მოხერხდა."
-	}
+	},
+	trailerHeading: "YouTube trailer",
+	youtubeTrailerHelp: "Plays on the game page before any automatic trailer. Empty clears the choice.",
+	clearTrailerCache: "Clear cached trailer"
 };
 var matchPicker$d = {
 	help: "მოძებნეთ Steam-ში, შემდეგ აირჩიეთ შედეგი დეტალების გადასახედად. „გამოყენება“ ტვირთავს მათ ამ ფორმაში, ხოლო „შენახვა“ ინახავს. ის არ გადაარქმევს თქვენს მალსახმობს და არ ჩაანაცვლებს მორგებულ არტს.",
@@ -22587,7 +22875,22 @@ var qam$c = {
 		displayPixels: "{{width}} × {{height}} 픽셀",
 		displayUnavailable: "사용할 수 없음",
 		displayTarget: "{{display}} · 목표 {{height}}p",
-		footnote: "재생 가능한 트레일러가 준비될 때까지 Steam 아트워크가 계속 표시됩니다. 트레일러는 Steam 또는 IGN에서 스트리밍되며 오프라인 재생용으로 저장되지 않습니다."
+		footnote: "재생 가능한 트레일러가 준비될 때까지 Steam 아트워크가 계속 표시됩니다. Steam과 IGN 트레일러는 스트리밍되고, YouTube 트레일러는 한 번 내려받아 이 기기에 남습니다.",
+		youtubeHeading: "YouTube 및 로컬 트레일러",
+		youtubeLabel: "YouTube 및 로컬 트레일러",
+		youtubeDescription: "이 기기의 yt-dlp로 직접 고르거나 자동 검색한 YouTube 트레일러, 또는 직접 만든 영상 파일을 재생합니다.",
+		youtubeSearchLabel: "YouTube 자동 검색",
+		youtubeSearchDescription: "Steam과 IGN에 트레일러가 없으면 yt-dlp가 YouTube에서 검색해 내려받고 다음을 위해 저장합니다.",
+		localFolderLabel: "로컬 트레일러 폴더",
+		localFolderDescription: "자신의 트레일러 파일을 넣는 선택 폴더. appid.webm, appid.mp4 또는 게임 이름으로 찾습니다. 절대 경로와 ~ 경로 모두 작동합니다.",
+		localFolderEmpty: "폴더가 선택되지 않았습니다.",
+		localFolderBrowse: "찾아보기…",
+		localFolderClear: "지우기",
+		toolsLabel: "백엔드 도구",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "설치됨",
+		toolsMissing: "설치 안 됨",
+		toolsChecking: "확인 중…"
 	},
 	protondb: {
 		title: "ProtonDB 배지",
@@ -23569,7 +23872,8 @@ var editor$c = {
 		categories: "카테고리",
 		steamData: "양식에 표시되지 않는 Steam 데이터",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube 트레일러 링크 또는 영상 ID"
 	},
 	compat: {
 		statusLabel: "상태",
@@ -23660,7 +23964,12 @@ var editor$c = {
 		shortcutNameNotRestoredTitle: "바로가기 이름이 복원되지 않았습니다",
 		nameHistoryForgottenTitle: "저장된 이름 기록을 지웠습니다",
 		nameHistoryForgottenBody: "Steam은 바로가기 이름을 변경하지 않았습니다.",
-		nameHistoryNotClearedTitle: "저장된 이름 기록이 지워지지 않았습니다"
+		nameHistoryNotClearedTitle: "저장된 이름 기록이 지워지지 않았습니다",
+		youtubeInvalidTitle: "잘못된 YouTube 트레일러",
+		youtubeInvalidBody: "YouTube 영상 ID 또는 watch, shorts, youtu.be 링크를 입력하세요.",
+		trailerClearedTitle: "트레일러 캐시를 지웠습니다",
+		trailerClearedBody: "다음에 표시할 때 트레일러를 다시 찾습니다.",
+		trailerClearFailed: "트레일러 캐시를 지우지 못했습니다"
 	},
 	steamTextLanguage: "Steam 텍스트 언어: {{language}}",
 	fetchSteamText: "Steam 텍스트 불러오기 ({{language}})",
@@ -23832,7 +24141,10 @@ var editor$c = {
 		cropLoading: "원본 해상도 아트워크 불러오는 중…",
 		cropApplying: "아트워크 자르기 및 적용 중…",
 		cropLoadFailed: "자르기에 사용할 아트워크를 불러오지 못했습니다."
-	}
+	},
+	trailerHeading: "YouTube 트레일러",
+	youtubeTrailerHelp: "게임 페이지에서 자동 트레일러보다 먼저 재생됩니다. 비우면 선택이 해제됩니다.",
+	clearTrailerCache: "캐시된 트레일러 지우기"
 };
 var matchPicker$c = {
 	help: "Steam을 검색한 다음 결과를 선택해 세부 정보를 검토하세요. '적용'은 세부 정보를 이 양식에 로드하고, '저장'은 이를 저장합니다. 바로가기 이름을 바꾸거나 사용자 지정 아트워크를 교체하지는 않습니다.",
@@ -24161,7 +24473,22 @@ var qam$b = {
 		displayPixels: "{{width}} × {{height}} pixels",
 		displayUnavailable: "Niet beschikbaar",
 		displayTarget: "{{display}} · doel {{height}}p",
-		footnote: "Steam-illustraties blijven zichtbaar totdat een afspeelbare trailer klaar is. Trailers worden gestreamd van Steam of IGN en worden niet opgeslagen voor offline afspelen."
+		footnote: "Steam-illustraties blijven zichtbaar totdat een afspeelbare trailer klaar is. Steam- en IGN-trailers worden gestreamd; een YouTube-trailer wordt eenmaal gedownload en blijft op dit apparaat.",
+		youtubeHeading: "YouTube- en lokale trailers",
+		youtubeLabel: "YouTube- en lokale trailers",
+		youtubeDescription: "Speelt een handmatig gekozen of automatisch gevonden YouTube-trailer af, of je eigen videobestanden, via yt-dlp op dit apparaat.",
+		youtubeSearchLabel: "Automatisch YouTube zoeken",
+		youtubeSearchDescription: "Als Steam en IGN geen trailer hebben, zoekt yt-dlp op YouTube, downloadt en bewaart die voor de volgende keer.",
+		localFolderLabel: "Map met lokale trailers",
+		localFolderDescription: "Optionele map met je eigen trailerbestanden, gevonden via appid.webm, appid.mp4 of de naam van het spel. Absolute paden en ~ werken.",
+		localFolderEmpty: "Geen map gekozen.",
+		localFolderBrowse: "Bladeren…",
+		localFolderClear: "Wissen",
+		toolsLabel: "Backendhulpmiddelen",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "aanwezig",
+		toolsMissing: "ontbreekt",
+		toolsChecking: "Controleren…"
 	},
 	protondb: {
 		title: "ProtonDB-badges",
@@ -25151,7 +25478,8 @@ var editor$b = {
 		categories: "Categorieën",
 		steamData: "Steam-gegevens niet in het formulier",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube-trailerlink of video-id"
 	},
 	compat: {
 		statusLabel: "Status",
@@ -25242,7 +25570,12 @@ var editor$b = {
 		shortcutNameNotRestoredTitle: "Naam van snelkoppeling is niet hersteld",
 		nameHistoryForgottenTitle: "Opgeslagen naamgeschiedenis vergeten",
 		nameHistoryForgottenBody: "Steam heeft de naam van de snelkoppeling niet gewijzigd.",
-		nameHistoryNotClearedTitle: "Opgeslagen naamgeschiedenis is niet gewist"
+		nameHistoryNotClearedTitle: "Opgeslagen naamgeschiedenis is niet gewist",
+		youtubeInvalidTitle: "Ongeldige YouTube-trailer",
+		youtubeInvalidBody: "Voer een YouTube-video-id of een watch-, shorts- of youtu.be-link in.",
+		trailerClearedTitle: "Trailercache gewist",
+		trailerClearedBody: "De volgende weergave zoekt de trailer opnieuw op.",
+		trailerClearFailed: "Kon de trailercache niet wissen"
 	},
 	steamTextLanguage: "Taal van Steam-tekst: {{language}}",
 	fetchSteamText: "Steam-tekst laden in {{language}}",
@@ -25414,7 +25747,10 @@ var editor$b = {
 		cropLoading: "Artwork in volledige resolutie laden…",
 		cropApplying: "Artwork bijsnijden en toepassen…",
 		cropLoadFailed: "Kan artwork niet laden om bij te snijden."
-	}
+	},
+	trailerHeading: "YouTube-trailer",
+	youtubeTrailerHelp: "Speelt op de spelpagina vóór elke automatische trailer. Leeg wist de keuze.",
+	clearTrailerCache: "Trailer in cache wissen"
 };
 var matchPicker$b = {
 	help: "Doorzoek Steam en selecteer dan een resultaat om de details te bekijken. Toepassen laadt ze in dit formulier en Opslaan bewaart ze. Je snelkoppeling wordt niet hernoemd en je eigen illustratie wordt niet vervangen.",
@@ -25745,7 +26081,22 @@ var qam$a = {
 		displayPixels: "{{width}} × {{height}} pikseli",
 		displayUnavailable: "Niedostępne",
 		displayTarget: "{{display}} · cel {{height}}p",
-		footnote: "Grafika Steam pozostaje widoczna, dopóki gotowy zwiastun nie będzie dostępny. Zwiastuny są przesyłane strumieniowo ze Steam lub IGN i nie są zapisywane do odtwarzania offline."
+		footnote: "Grafika Steam pozostaje widoczna, dopóki gotowy zwiastun nie będzie dostępny. Zwiastuny Steam i IGN są strumieniowane; zwiastun z YouTube pobiera się raz i zostaje na tym urządzeniu.",
+		youtubeHeading: "Zwiastuny YouTube i lokalne",
+		youtubeLabel: "Zwiastuny YouTube i lokalne",
+		youtubeDescription: "Odtwarza ręcznie wybrany lub automatycznie wyszukany zwiastun z YouTube albo własne pliki wideo przez yt-dlp na tym urządzeniu.",
+		youtubeSearchLabel: "Automatyczne wyszukiwanie na YouTube",
+		youtubeSearchDescription: "Gdy Steam i IGN nie mają zwiastunu, yt-dlp wyszuka go na YouTube, pobierze i zachowa na następny raz.",
+		localFolderLabel: "Folder lokalnych zwiastunów",
+		localFolderDescription: "Opcjonalny folder z własnymi plikami zwiastunów, dopasowanymi po appid.webm, appid.mp4 lub nazwie gry. Działają ścieżki bezwzględne i z ~.",
+		localFolderEmpty: "Nie wybrano folderu.",
+		localFolderBrowse: "Przeglądaj…",
+		localFolderClear: "Wyczyść",
+		toolsLabel: "Narzędzia backendu",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "zainstalowany",
+		toolsMissing: "brak",
+		toolsChecking: "Sprawdzanie…"
 	},
 	protondb: {
 		title: "Odznaki ProtonDB",
@@ -26751,7 +27102,8 @@ var editor$a = {
 		categories: "Kategorie",
 		steamData: "Dane ze Steam niewyświetlane w formularzu",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Link lub ID filmu YouTube"
 	},
 	compat: {
 		statusLabel: "Status",
@@ -26842,7 +27194,12 @@ var editor$a = {
 		shortcutNameNotRestoredTitle: "Nie przywrócono nazwy skrótu",
 		nameHistoryForgottenTitle: "Zapomniano zapisaną historię nazw",
 		nameHistoryForgottenBody: "Steam nie zmienił nazwy skrótu.",
-		nameHistoryNotClearedTitle: "Nie wyczyszczono zapisanej historii nazw"
+		nameHistoryNotClearedTitle: "Nie wyczyszczono zapisanej historii nazw",
+		youtubeInvalidTitle: "Nieprawidłowy zwiastun YouTube",
+		youtubeInvalidBody: "Wpisz identyfikator filmu YouTube albo link watch, shorts lub youtu.be.",
+		trailerClearedTitle: "Pamięć zwiastunów wyczyszczona",
+		trailerClearedBody: "Następne wyświetlenie ponownie ustali zwiastun.",
+		trailerClearFailed: "Nie udało się wyczyścić pamięci zwiastunów"
 	},
 	steamTextLanguage: "Język tekstu Steam: {{language}}",
 	fetchSteamText: "Wczytaj tekst ze Steam w języku: {{language}}",
@@ -27014,7 +27371,10 @@ var editor$a = {
 		cropLoading: "Wczytywanie grafiki w pełnej rozdzielczości…",
 		cropApplying: "Przycinanie i stosowanie grafiki…",
 		cropLoadFailed: "Nie udało się wczytać grafiki do przycięcia."
-	}
+	},
+	trailerHeading: "Zwiastun YouTube",
+	youtubeTrailerHelp: "Odtwarza się na stronie gry przed każdym automatycznym zwiastunem. Puste czyści wybór.",
+	clearTrailerCache: "Wyczyść zapisany zwiastun"
 };
 var matchPicker$a = {
 	help: "Wyszukaj grę w Steam, a następnie wybierz wynik, aby sprawdzić szczegóły. „Zastosuj” wczytuje je do tego formularza, a „Zapisz” zapisuje. Nie zmienia nazwy skrótu ani nie zastępuje własnej grafiki.",
@@ -27344,7 +27704,22 @@ var qam$9 = {
 		displayPixels: "{{width}} × {{height}} pixels",
 		displayUnavailable: "Indisponível",
 		displayTarget: "{{display}} · alvo {{height}}p",
-		footnote: "A arte da Steam permanece visível até um trailer reproduzível estar pronto. Os trailers são transmitidos da Steam ou da IGN e não são salvos para reprodução offline."
+		footnote: "A arte da Steam permanece visível até um trailer reproduzível estar pronto. Trailers do Steam e do IGN são transmitidos; um trailer do YouTube é baixado uma vez e fica neste dispositivo.",
+		youtubeHeading: "Trailers do YouTube e locais",
+		youtubeLabel: "Trailers do YouTube e locais",
+		youtubeDescription: "Reproduz um trailer do YouTube escolhido manualmente ou buscado automaticamente, ou seus próprios arquivos de vídeo, através do yt-dlp neste dispositivo.",
+		youtubeSearchLabel: "Busca automática no YouTube",
+		youtubeSearchDescription: "Quando Steam e IGN não tiverem trailer, o yt-dlp busca no YouTube, baixa e guarda para a próxima vez.",
+		localFolderLabel: "Pasta de trailers locais",
+		localFolderDescription: "Pasta opcional com seus próprios arquivos de trailer, encontrados por appid.webm, appid.mp4 ou o nome do jogo. Caminhos absolutos e com ~ funcionam.",
+		localFolderEmpty: "Nenhuma pasta escolhida.",
+		localFolderBrowse: "Procurar…",
+		localFolderClear: "Limpar",
+		toolsLabel: "Ferramentas do backend",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "presente",
+		toolsMissing: "ausente",
+		toolsChecking: "Verificando…"
 	},
 	protondb: {
 		title: "Selos do ProtonDB",
@@ -28342,7 +28717,8 @@ var editor$9 = {
 		categories: "Categorias",
 		steamData: "Dados da Steam não exibidos no formulário",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Link ou ID de vídeo do YouTube"
 	},
 	compat: {
 		statusLabel: "Status",
@@ -28433,7 +28809,12 @@ var editor$9 = {
 		shortcutNameNotRestoredTitle: "O nome do atalho não foi restaurado",
 		nameHistoryForgottenTitle: "Histórico de nomes salvo esquecido",
 		nameHistoryForgottenBody: "A Steam não alterou o nome do atalho.",
-		nameHistoryNotClearedTitle: "O histórico de nomes salvo não foi limpo"
+		nameHistoryNotClearedTitle: "O histórico de nomes salvo não foi limpo",
+		youtubeInvalidTitle: "Trailer do YouTube inválido",
+		youtubeInvalidBody: "Digite um ID de vídeo do YouTube ou um link watch, shorts ou youtu.be.",
+		trailerClearedTitle: "Cache do trailer limpo",
+		trailerClearedBody: "A próxima visualização resolverá o trailer novamente.",
+		trailerClearFailed: "Não foi possível limpar o cache do trailer"
 	},
 	steamTextLanguage: "Idioma do texto da Steam: {{language}}",
 	fetchSteamText: "Carregar texto da Steam em {{language}}",
@@ -28605,7 +28986,10 @@ var editor$9 = {
 		cropLoading: "Carregando arte em resolução máxima…",
 		cropApplying: "Recortando e aplicando arte…",
 		cropLoadFailed: "Não foi possível carregar a arte para recortar."
-	}
+	},
+	trailerHeading: "Trailer do YouTube",
+	youtubeTrailerHelp: "Reproduz na página do jogo antes de qualquer trailer automático. Vazio limpa a escolha.",
+	clearTrailerCache: "Limpar trailer em cache"
 };
 var matchPicker$9 = {
 	help: "Pesquise na Steam e selecione um resultado para revisar seus detalhes. Aplicar os carrega neste formulário e Salvar os armazena. Isso não renomeia seu atalho nem substitui sua arte personalizada.",
@@ -28935,7 +29319,22 @@ var qam$8 = {
 		displayPixels: "{{width}} × {{height}} píxeis",
 		displayUnavailable: "Indisponível",
 		displayTarget: "{{display}} · alvo {{height}}p",
-		footnote: "A arte da Steam permanece visível até um trailer reproduzível estar pronto. Os trailers são transmitidos da Steam ou da IGN e não são guardados para reprodução offline."
+		footnote: "A arte da Steam permanece visível até um trailer reproduzível estar pronto. Os trailers do Steam e do IGN são transmitidos; um trailer do YouTube é transferido uma vez e fica neste dispositivo.",
+		youtubeHeading: "Trailers do YouTube e locais",
+		youtubeLabel: "Trailers do YouTube e locais",
+		youtubeDescription: "Reproduz um trailer do YouTube escolhido manualmente ou encontrado automaticamente, ou os seus próprios ficheiros de vídeo, através do yt-dlp neste dispositivo.",
+		youtubeSearchLabel: "Pesquisa automática no YouTube",
+		youtubeSearchDescription: "Quando o Steam e o IGN não têm trailer, o yt-dlp pesquisa no YouTube, transfere e guarda para a próxima vez.",
+		localFolderLabel: "Pasta de trailers locais",
+		localFolderDescription: "Pasta opcional com os seus próprios ficheiros de trailer, encontrados por appid.webm, appid.mp4 ou o nome do jogo. Caminhos absolutos e com ~ funcionam.",
+		localFolderEmpty: "Nenhuma pasta escolhida.",
+		localFolderBrowse: "Procurar…",
+		localFolderClear: "Limpar",
+		toolsLabel: "Ferramentas do backend",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "presente",
+		toolsMissing: "ausente",
+		toolsChecking: "A verificar…"
 	},
 	protondb: {
 		title: "Selos do ProtonDB",
@@ -29933,7 +30332,8 @@ var editor$8 = {
 		categories: "Categorias",
 		steamData: "Dados da Steam não apresentados no formulário",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Ligação ou ID de vídeo do YouTube"
 	},
 	compat: {
 		statusLabel: "Estado",
@@ -30024,7 +30424,12 @@ var editor$8 = {
 		shortcutNameNotRestoredTitle: "O nome do atalho não foi restaurado",
 		nameHistoryForgottenTitle: "Histórico de nomes guardado esquecido",
 		nameHistoryForgottenBody: "A Steam não alterou o nome do atalho.",
-		nameHistoryNotClearedTitle: "O histórico de nomes guardado não foi limpo"
+		nameHistoryNotClearedTitle: "O histórico de nomes guardado não foi limpo",
+		youtubeInvalidTitle: "Trailer do YouTube inválido",
+		youtubeInvalidBody: "Introduza um ID de vídeo do YouTube ou uma ligação watch, shorts ou youtu.be.",
+		trailerClearedTitle: "Cache do trailer limpa",
+		trailerClearedBody: "A próxima visualização resolverá o trailer de novo.",
+		trailerClearFailed: "Não foi possível limpar a cache do trailer"
 	},
 	steamTextLanguage: "Idioma do texto da Steam: {{language}}",
 	fetchSteamText: "Carregar texto da Steam em {{language}}",
@@ -30196,7 +30601,10 @@ var editor$8 = {
 		cropLoading: "A carregar imagem em resolução total…",
 		cropApplying: "A recortar e aplicar imagem…",
 		cropLoadFailed: "Não foi possível carregar a imagem para recortar."
-	}
+	},
+	trailerHeading: "Trailer do YouTube",
+	youtubeTrailerHelp: "Reproduz na página do jogo antes de qualquer trailer automático. Vazio limpa a escolha.",
+	clearTrailerCache: "Limpar trailer em cache"
 };
 var matchPicker$8 = {
 	help: "Pesquise na Steam e selecione um resultado para rever os detalhes. Aplicar carrega-os neste formulário e Guardar mantém-nos. Não renomeia o seu atalho nem substitui a sua arte personalizada.",
@@ -30526,7 +30934,22 @@ var qam$7 = {
 		displayPixels: "{{width}} × {{height}} pixeli",
 		displayUnavailable: "Indisponibil",
 		displayTarget: "{{display}} · țintă {{height}}p",
-		footnote: "Imaginea Steam rămâne vizibilă până când un trailer redabil este gata. Trailerele sunt transmise de pe Steam sau IGN și nu sunt salvate pentru redare offline."
+		footnote: "Imaginea Steam rămâne vizibilă până când un trailer redabil este gata. Trailerele Steam și IGN sunt transmise; un trailer YouTube se descarcă o dată și rămâne pe acest dispozitiv.",
+		youtubeHeading: "Trailere YouTube și locale",
+		youtubeLabel: "Trailere YouTube și locale",
+		youtubeDescription: "Redă un trailer YouTube ales manual sau găsit automat, sau propriile fișiere video, prin yt-dlp pe acest dispozitiv.",
+		youtubeSearchLabel: "Căutare automată pe YouTube",
+		youtubeSearchDescription: "Când Steam și IGN nu au trailer, yt-dlp caută pe YouTube, îl descarcă și îl păstrează pentru data viitoare.",
+		localFolderLabel: "Dosarul cu trailere locale",
+		localFolderDescription: "Dosar opțional cu propriile fișiere de trailer, găsite după appid.webm, appid.mp4 sau numele jocului. Funcționează căile absolute și cu ~.",
+		localFolderEmpty: "Niciun dosar ales.",
+		localFolderBrowse: "Răsfoiește…",
+		localFolderClear: "Golește",
+		toolsLabel: "Unelte backend",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "prezent",
+		toolsMissing: "absent",
+		toolsChecking: "Se verifică…"
 	},
 	protondb: {
 		title: "Insigne ProtonDB",
@@ -31524,7 +31947,8 @@ var editor$7 = {
 		categories: "Categorii",
 		steamData: "Date Steam care nu sunt afișate în formular",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Link sau ID de video YouTube"
 	},
 	compat: {
 		statusLabel: "Stare",
@@ -31615,7 +32039,12 @@ var editor$7 = {
 		shortcutNameNotRestoredTitle: "Numele scurtăturii nu a fost restaurat",
 		nameHistoryForgottenTitle: "Istoricul numelor salvat a fost uitat",
 		nameHistoryForgottenBody: "Steam nu a schimbat numele scurtăturii.",
-		nameHistoryNotClearedTitle: "Istoricul numelor salvat nu a fost șters"
+		nameHistoryNotClearedTitle: "Istoricul numelor salvat nu a fost șters",
+		youtubeInvalidTitle: "Trailer YouTube invalid",
+		youtubeInvalidBody: "Introduceți un ID de video YouTube sau un link watch, shorts sau youtu.be.",
+		trailerClearedTitle: "Cache-ul trailerului a fost golit",
+		trailerClearedBody: "Următoarea vizualizare va rezolva din nou trailerul.",
+		trailerClearFailed: "Nu s-a putut goli cache-ul trailerului"
 	},
 	steamTextLanguage: "Limba textului Steam: {{language}}",
 	fetchSteamText: "Încarcă textul Steam în {{language}}",
@@ -31787,7 +32216,10 @@ var editor$7 = {
 		cropLoading: "Se încarcă imaginea la rezoluție completă…",
 		cropApplying: "Se decupează și se aplică imaginea…",
 		cropLoadFailed: "Nu s-a putut încărca imaginea pentru decupare."
-	}
+	},
+	trailerHeading: "Trailer YouTube",
+	youtubeTrailerHelp: "Rulează pe pagina jocului înaintea oricărui trailer automat. Gol elimină alegerea.",
+	clearTrailerCache: "Golește trailerul din cache"
 };
 var matchPicker$7 = {
 	help: "Caută pe Steam, apoi selectează un rezultat pentru a-i verifica detaliile. Aplică le încarcă în acest formular, iar Salvează le păstrează. Nu redenumește scurtătura și nu înlocuiește imaginea personalizată.",
@@ -32118,7 +32550,22 @@ var qam$6 = {
 		displayPixels: "{{width}} × {{height}} пикселей",
 		displayUnavailable: "Недоступно",
 		displayTarget: "{{display}} · целевое {{height}}p",
-		footnote: "Арт Steam остаётся видимым, пока не будет готов воспроизводимый трейлер. Трейлеры транслируются из Steam или IGN и не сохраняются для офлайн-просмотра."
+		footnote: "Арт Steam остаётся видимым, пока не будет готов воспроизводимый трейлер. Трейлеры Steam и IGN транслируются; трейлер YouTube скачивается один раз и остаётся на этом устройстве.",
+		youtubeHeading: "Трейлеры YouTube и локальные",
+		youtubeLabel: "Трейлеры YouTube и локальные",
+		youtubeDescription: "Воспроизводит выбранный вручную или найденный автоматически трейлер YouTube либо собственные видеофайлы через yt-dlp на этом устройстве.",
+		youtubeSearchLabel: "Автоматический поиск на YouTube",
+		youtubeSearchDescription: "Если у Steam и IGN нет трейлера, yt-dlp найдёт его на YouTube, скачает и сохранит на следующий раз.",
+		localFolderLabel: "Папка локальных трейлеров",
+		localFolderDescription: "Необязательная папка с вашими файлами трейлеров, подбираемыми по appid.webm, appid.mp4 или названию игры. Абсолютные пути и ~ работают.",
+		localFolderEmpty: "Папка не выбрана.",
+		localFolderBrowse: "Обзор…",
+		localFolderClear: "Очистить",
+		toolsLabel: "Инструменты бэкенда",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "установлен",
+		toolsMissing: "не найден",
+		toolsChecking: "Проверка…"
 	},
 	protondb: {
 		title: "Значки ProtonDB",
@@ -33124,7 +33571,8 @@ var editor$6 = {
 		categories: "Категории",
 		steamData: "Данные Steam, не показанные в форме",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Ссылка или ID видео YouTube"
 	},
 	compat: {
 		statusLabel: "Статус",
@@ -33215,7 +33663,12 @@ var editor$6 = {
 		shortcutNameNotRestoredTitle: "Название ярлыка не восстановлено",
 		nameHistoryForgottenTitle: "Сохранённая история названий удалена",
 		nameHistoryForgottenBody: "Steam не изменил название ярлыка.",
-		nameHistoryNotClearedTitle: "Сохранённая история названий не удалена"
+		nameHistoryNotClearedTitle: "Сохранённая история названий не удалена",
+		youtubeInvalidTitle: "Неверный трейлер YouTube",
+		youtubeInvalidBody: "Введите ID видео YouTube или ссылку watch, shorts или youtu.be.",
+		trailerClearedTitle: "Кэш трейлера очищен",
+		trailerClearedBody: "При следующем просмотре трейлер будет найден заново.",
+		trailerClearFailed: "Не удалось очистить кэш трейлера"
 	},
 	steamTextLanguage: "Язык текста Steam: {{language}}",
 	fetchSteamText: "Загрузить текст Steam на языке {{language}}",
@@ -33387,7 +33840,10 @@ var editor$6 = {
 		cropLoading: "Загрузка изображения в полном разрешении…",
 		cropApplying: "Обрезка и применение изображения…",
 		cropLoadFailed: "Не удалось загрузить изображение для обрезки."
-	}
+	},
+	trailerHeading: "Трейлер YouTube",
+	youtubeTrailerHelp: "Воспроизводится на странице игры до любого автоматического трейлера. Пусто — сброс выбора.",
+	clearTrailerCache: "Очистить кэш трейлера"
 };
 var matchPicker$6 = {
 	help: "Найдите игру в Steam, затем выберите результат, чтобы просмотреть сведения. «Применить» загружает их в эту форму, а «Сохранить» сохраняет. Оно не переименовывает ярлык и не заменяет ваш арт.",
@@ -33716,7 +34172,22 @@ var qam$5 = {
 		displayPixels: "{{width}} × {{height}} piksela",
 		displayUnavailable: "I padisponueshëm",
 		displayTarget: "{{display}} · objektivi {{height}}p",
-		footnote: "Arti i Steam mbetet i dukshëm derisa një trailer të jetë gati për riprodhim. Trailerat transmetohen nga Steam ose IGN dhe nuk ruhen për riprodhim offline."
+		footnote: "Arti i Steam mbetet i dukshëm derisa një trailer të jetë gati për riprodhim. Steam and IGN trailers stream; a YouTube trailer downloads once and stays on this device.",
+		youtubeHeading: "YouTube & local trailers",
+		youtubeLabel: "YouTube and local trailers",
+		youtubeDescription: "Play a manually picked or automatically searched YouTube trailer, or your own trailer files, through yt-dlp on this device.",
+		youtubeSearchLabel: "Automatic YouTube search",
+		youtubeSearchDescription: "When Steam and IGN have no trailer, let yt-dlp search YouTube, download, and cache one for next time.",
+		localFolderLabel: "Local trailer folder",
+		localFolderDescription: "Optional folder with your own trailer files, matched by appid.webm, appid.mp4, or the game's name. Absolute and ~/ paths work.",
+		localFolderEmpty: "No folder chosen.",
+		localFolderBrowse: "Browse…",
+		localFolderClear: "Clear",
+		toolsLabel: "Backend tools",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "found",
+		toolsMissing: "not found",
+		toolsChecking: "Checking…"
 	},
 	protondb: {
 		title: "Distinktivët ProtonDB",
@@ -34706,7 +35177,8 @@ var editor$5 = {
 		categories: "Kategoritë",
 		steamData: "Të dhënat e Steam që nuk shfaqen në formular",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube trailer link or video ID"
 	},
 	compat: {
 		statusLabel: "Gjendja",
@@ -34797,7 +35269,12 @@ var editor$5 = {
 		shortcutNameNotRestoredTitle: "Emri i shkurtores nuk u rikthye",
 		nameHistoryForgottenTitle: "Historia e ruajtur e emrave u harrua",
 		nameHistoryForgottenBody: "Steam nuk e ndryshoi emrin e shkurtores.",
-		nameHistoryNotClearedTitle: "Historia e ruajtur e emrave nuk u pastrua"
+		nameHistoryNotClearedTitle: "Historia e ruajtur e emrave nuk u pastrua",
+		youtubeInvalidTitle: "Invalid YouTube trailer",
+		youtubeInvalidBody: "Enter a YouTube video ID or a watch, shorts, or youtu.be link.",
+		trailerClearedTitle: "Trailer cache cleared",
+		trailerClearedBody: "The next view will resolve the trailer again.",
+		trailerClearFailed: "Could not clear the trailer cache"
 	},
 	steamTextLanguage: "Gjuha e tekstit të Steam: {{language}}",
 	fetchSteamText: "Ngarko tekstin e Steam në {{language}}",
@@ -34969,7 +35446,10 @@ var editor$5 = {
 		cropLoading: "Duke ngarkuar imazhin me rezolucion të plotë…",
 		cropApplying: "Duke prerë dhe zbatuar imazhin…",
 		cropLoadFailed: "Imazhi nuk u ngarkua për prerje."
-	}
+	},
+	trailerHeading: "YouTube trailer",
+	youtubeTrailerHelp: "Plays on the game page before any automatic trailer. Empty clears the choice.",
+	clearTrailerCache: "Clear cached trailer"
 };
 var matchPicker$5 = {
 	help: "Kërko në Steam, pastaj zgjidh një rezultat për të shqyrtuar detajet e tij. Zbato i ngarkon ato në këtë formular dhe Ruaj i ruan. Nuk e riemërton shkurtoren dhe nuk e zëvendëson artin tënd të personalizuar.",
@@ -35298,7 +35778,22 @@ var qam$4 = {
 		displayPixels: "{{width}} × {{height}} pixlar",
 		displayUnavailable: "Inte tillgänglig",
 		displayTarget: "{{display}} · mål {{height}}p",
-		footnote: "Steam-grafik visas tills en spelbar trailer är klar. Trailers strömmas från Steam eller IGN och sparas inte för uppspelning offline."
+		footnote: "Steam-grafik visas tills en spelbar trailer är klar. Steam- och IGN-trailers strömmas; en YouTube-trailer laddas ner en gång och blir kvar på enheten.",
+		youtubeHeading: "YouTube- och lokala trailers",
+		youtubeLabel: "YouTube- och lokala trailers",
+		youtubeDescription: "Spelar en manuellt vald eller automatiskt hittad YouTube-trailer, eller egna videofiler, via yt-dlp på den här enheten.",
+		youtubeSearchLabel: "Automatisk YouTube-sökning",
+		youtubeSearchDescription: "När Steam och IGN inte har en trailer letar yt-dlp på YouTube, laddar ner och sparar den till nästa gång.",
+		localFolderLabel: "Mapp för lokala trailers",
+		localFolderDescription: "Valfri mapp med egna trailerfiler, matchade via appid.webm, appid.mp4 eller spelets namn. Absoluta sökvägar och ~ fungerar.",
+		localFolderEmpty: "Ingen mapp vald.",
+		localFolderBrowse: "Bläddra…",
+		localFolderClear: "Rensa",
+		toolsLabel: "Backendverktyg",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "finns",
+		toolsMissing: "saknas",
+		toolsChecking: "Kontrollerar…"
 	},
 	protondb: {
 		title: "ProtonDB-märken",
@@ -36288,7 +36783,8 @@ var editor$4 = {
 		categories: "Kategorier",
 		steamData: "Steam-data som inte visas i formuläret",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube-trailerlänk eller video-id"
 	},
 	compat: {
 		statusLabel: "Status",
@@ -36379,7 +36875,12 @@ var editor$4 = {
 		shortcutNameNotRestoredTitle: "Genvägens namn återställdes inte",
 		nameHistoryForgottenTitle: "Sparad namnhistorik har glömts bort",
 		nameHistoryForgottenBody: "Steam ändrade inte genvägens namn.",
-		nameHistoryNotClearedTitle: "Sparad namnhistorik rensades inte"
+		nameHistoryNotClearedTitle: "Sparad namnhistorik rensades inte",
+		youtubeInvalidTitle: "Ogiltig YouTube-trailer",
+		youtubeInvalidBody: "Ange ett YouTube-video-id eller en watch-, shorts- eller youtu.be-länk.",
+		trailerClearedTitle: "Trailercachen rensades",
+		trailerClearedBody: "Nästa visning letar upp trailern igen.",
+		trailerClearFailed: "Kunde inte rensa trailercachen"
 	},
 	steamTextLanguage: "Språk för Steam-text: {{language}}",
 	fetchSteamText: "Läs in Steam-text på {{language}}",
@@ -36551,7 +37052,10 @@ var editor$4 = {
 		cropLoading: "Läser in bild i full upplösning…",
 		cropApplying: "Beskär och tillämpar bild…",
 		cropLoadFailed: "Kunde inte läsa in bilden för beskärning."
-	}
+	},
+	trailerHeading: "YouTube-trailer",
+	youtubeTrailerHelp: "Spelas på spelsidan före alla automatiska trailers. Tomt rensar valet.",
+	clearTrailerCache: "Rensa cachad trailer"
 };
 var matchPicker$4 = {
 	help: "Sök på Steam och välj sedan ett resultat för att granska detaljerna. Använd läser in dem i det här formuläret och Spara sparar dem. Det döper inte om din genväg och ersätter inte din egen grafik.",
@@ -36880,7 +37384,22 @@ var qam$3 = {
 		displayPixels: "{{width}} × {{height}} piksel",
 		displayUnavailable: "Kullanılamıyor",
 		displayTarget: "{{display}} · hedef {{height}}p",
-		footnote: "Oynatılabilir bir fragman hazır olana kadar Steam görselleri görünür kalır. Fragmanlar Steam veya IGN'den akışla oynatılır ve çevrimdışı oynatma için kaydedilmez."
+		footnote: "Oynatılabilir bir fragman hazır olana kadar Steam görselleri görünür kalır. Steam ve IGN fragmanları akıtılır; bir YouTube fragmanı bir kez indirilir ve bu cihazda kalır.",
+		youtubeHeading: "YouTube ve yerel fragmanlar",
+		youtubeLabel: "YouTube ve yerel fragmanlar",
+		youtubeDescription: "Bu cihazdaki yt-dlp aracılığıyla elle seçilen veya otomatik bulunan bir YouTube fragmanını ya da kendi video dosyalarınızı oynatır.",
+		youtubeSearchLabel: "Otomatik YouTube araması",
+		youtubeSearchDescription: "Steam ve IGN'de fragman yoksa yt-dlp YouTube'da arar, indirir ve sonraki sefer için saklar.",
+		localFolderLabel: "Yerel fragman klasörü",
+		localFolderDescription: "Kendi fragman dosyalarınız için isteğe bağlı klasör; appid.webm, appid.mp4 veya oyun adına göre eşleşir. Mutlak ve ~ yolları çalışır.",
+		localFolderEmpty: "Klasör seçilmedi.",
+		localFolderBrowse: "Gözat…",
+		localFolderClear: "Temizle",
+		toolsLabel: "Arka uç araçları",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "kurulu",
+		toolsMissing: "eksik",
+		toolsChecking: "Denetleniyor…"
 	},
 	protondb: {
 		title: "ProtonDB rozetleri",
@@ -37870,7 +38389,8 @@ var editor$3 = {
 		categories: "Kategoriler",
 		steamData: "Formda gösterilmeyen Steam verileri",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube fragman bağlantısı veya video kimliği"
 	},
 	compat: {
 		statusLabel: "Durum",
@@ -37961,7 +38481,12 @@ var editor$3 = {
 		shortcutNameNotRestoredTitle: "Kısayol adı geri yüklenmedi",
 		nameHistoryForgottenTitle: "Kaydedilmiş ad geçmişi unutuldu",
 		nameHistoryForgottenBody: "Steam kısayol adını değiştirmedi.",
-		nameHistoryNotClearedTitle: "Kaydedilmiş ad geçmişi temizlenmedi"
+		nameHistoryNotClearedTitle: "Kaydedilmiş ad geçmişi temizlenmedi",
+		youtubeInvalidTitle: "Geçersiz YouTube fragmanı",
+		youtubeInvalidBody: "Bir YouTube video kimliği ya da watch, shorts veya youtu.be bağlantısı girin.",
+		trailerClearedTitle: "Fragman önbelleği temizlendi",
+		trailerClearedBody: "Sonraki görüntülemede fragman yeniden bulunacak.",
+		trailerClearFailed: "Fragman önbelleği temizlenemedi"
 	},
 	steamTextLanguage: "Steam metin dili: {{language}}",
 	fetchSteamText: "Steam metnini {{language}} dilinde yükle",
@@ -38133,7 +38658,10 @@ var editor$3 = {
 		cropLoading: "Tam çözünürlüklü görsel yükleniyor…",
 		cropApplying: "Görsel kırpılıyor ve uygulanıyor…",
 		cropLoadFailed: "Kırpma için görsel yüklenemedi."
-	}
+	},
+	trailerHeading: "YouTube fragmanı",
+	youtubeTrailerHelp: "Oyun sayfasında otomatik fragmanlardan önce oynatılır. Boş bırakmak seçimi kaldırır.",
+	clearTrailerCache: "Önbellekteki fragmanı temizle"
 };
 var matchPicker$3 = {
 	help: "Steam'de arayın, ardından ayrıntılarını gözden geçirmek için bir sonuç seçin. Uygula bunları bu forma yükler ve Kaydet saklar. Kısayolunuzu yeniden adlandırmaz veya özel görselinizi değiştirmez.",
@@ -38464,7 +38992,22 @@ var qam$2 = {
 		displayPixels: "{{width}} × {{height}} пікселів",
 		displayUnavailable: "Недоступно",
 		displayTarget: "{{display}} · ціль {{height}}p",
-		footnote: "Арт Steam залишається видимим, поки не буде готовий трейлер для відтворення. Трейлери транслюються зі Steam або IGN і не зберігаються для офлайн-перегляду."
+		footnote: "Арт Steam залишається видимим, поки не буде готовий трейлер для відтворення. Трейлери Steam і IGN транслюються; трейлер з YouTube завантажується один раз і залишається на цьому пристрої.",
+		youtubeHeading: "Трейлери YouTube і локальні",
+		youtubeLabel: "Трейлери YouTube і локальні",
+		youtubeDescription: "Відтворює вручну обраний або автоматично знайдений трейлер YouTube, або власні відеофайли через yt-dlp на цьому пристрої.",
+		youtubeSearchLabel: "Автоматичний пошук на YouTube",
+		youtubeSearchDescription: "Коли в Steam і IGN немає трейлера, yt-dlp знайде його на YouTube, завантажить і збереже на наступний раз.",
+		localFolderLabel: "Папка локальних трейлерів",
+		localFolderDescription: "Необов'язкова папка з власними файлами трейлерів, що шукаються за appid.webm, appid.mp4 або назвою гри. Працюють абсолютні шляхи і з ~.",
+		localFolderEmpty: "Папку не вибрано.",
+		localFolderBrowse: "Огляд…",
+		localFolderClear: "Очистити",
+		toolsLabel: "Інструменти бекенду",
+		toolsStatus: "yt-dlp: {{ytDlp}} · ffmpeg: {{ffmpeg}}",
+		toolsFound: "встановлено",
+		toolsMissing: "відсутній",
+		toolsChecking: "Перевірка…"
 	},
 	protondb: {
 		title: "Значки ProtonDB",
@@ -39470,7 +40013,8 @@ var editor$2 = {
 		categories: "Категорії",
 		steamData: "Дані Steam, не показані у формі",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "Посилання або ID відео YouTube"
 	},
 	compat: {
 		statusLabel: "Статус",
@@ -39561,7 +40105,12 @@ var editor$2 = {
 		shortcutNameNotRestoredTitle: "Назву ярлика не відновлено",
 		nameHistoryForgottenTitle: "Збережену історію назв забуто",
 		nameHistoryForgottenBody: "Steam не змінив назву ярлика.",
-		nameHistoryNotClearedTitle: "Збережену історію назв не очищено"
+		nameHistoryNotClearedTitle: "Збережену історію назв не очищено",
+		youtubeInvalidTitle: "Неправильний трейлер YouTube",
+		youtubeInvalidBody: "Введіть ID відео YouTube або посилання watch, shorts чи youtu.be.",
+		trailerClearedTitle: "Кеш трейлера очищено",
+		trailerClearedBody: "Наступний перегляд знову знайде трейлер.",
+		trailerClearFailed: "Не вдалося очистити кеш трейлера"
 	},
 	steamTextLanguage: "Мова тексту Steam: {{language}}",
 	fetchSteamText: "Завантажити текст Steam мовою {{language}}",
@@ -39733,7 +40282,10 @@ var editor$2 = {
 		cropLoading: "Завантаження зображення повної роздільності…",
 		cropApplying: "Обрізання та застосування зображення…",
 		cropLoadFailed: "Не вдалося завантажити зображення для обрізання."
-	}
+	},
+	trailerHeading: "Трейлер YouTube",
+	youtubeTrailerHelp: "Відтворюється на сторінці гри до будь-якого автоматичного трейлера. Порожнє очищає вибір.",
+	clearTrailerCache: "Очистити кешований трейлер"
 };
 var matchPicker$2 = {
 	help: "Знайдіть гру в Steam, потім виберіть результат, щоб переглянути відомості. «Застосувати» завантажує їх у цю форму, а «Зберегти» зберігає. Воно не перейменовує ярлик і не замінює ваш арт.",
@@ -40061,7 +40613,22 @@ var qam$1 = {
 		displayPixels: "{{width}} × {{height}} 像素",
 		displayUnavailable: "不可用",
 		displayTarget: "{{display}} · 目标 {{height}}p",
-		footnote: "在可播放的预告片就绪前，Steam 艺术图保持可见。预告片由 Steam 或 IGN 流式传输，不会保存以供离线播放。"
+		footnote: "在Steam 和 IGN 的预告片在线播放；YouTube 预告片下载一次后保留在本机。",
+		youtubeHeading: "YouTube 与本地预告片",
+		youtubeLabel: "YouTube 与本地预告片",
+		youtubeDescription: "通过本机上的 yt-dlp 播放手选或自动搜索的 YouTube 预告片，或你自己的视频文件。",
+		youtubeSearchLabel: "自动搜索 YouTube",
+		youtubeSearchDescription: "当 Steam 和 IGN 都没有预告片时，让 yt-dlp 在 YouTube 上搜索、下载并缓存，供下次使用。",
+		localFolderLabel: "本地预告片文件夹",
+		localFolderDescription: "可选文件夹，存放你自己的预告片文件，按 appid.webm、appid.mp4 或游戏名匹配。支持绝对路径和 ~ 路径。",
+		localFolderEmpty: "未选择文件夹。",
+		localFolderBrowse: "浏览…",
+		localFolderClear: "清除",
+		toolsLabel: "后端工具",
+		toolsStatus: "yt-dlp：{{ytDlp}} · ffmpeg：{{ffmpeg}}",
+		toolsFound: "已安装",
+		toolsMissing: "未安装",
+		toolsChecking: "检查中…"
 	},
 	protondb: {
 		title: "ProtonDB 徽章",
@@ -41043,7 +41610,8 @@ var editor$1 = {
 		categories: "分类",
 		steamData: "表单中未显示的 Steam 数据",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube 预告片链接或视频 ID"
 	},
 	compat: {
 		statusLabel: "状态",
@@ -41134,7 +41702,12 @@ var editor$1 = {
 		shortcutNameNotRestoredTitle: "快捷方式名称未恢复",
 		nameHistoryForgottenTitle: "已忘记保存的名称历史记录",
 		nameHistoryForgottenBody: "Steam 未更改快捷方式名称。",
-		nameHistoryNotClearedTitle: "未清除保存的名称历史记录"
+		nameHistoryNotClearedTitle: "未清除保存的名称历史记录",
+		youtubeInvalidTitle: "无效的 YouTube 预告片",
+		youtubeInvalidBody: "请输入 YouTube 视频 ID 或 watch、shorts、youtu.be 链接。",
+		trailerClearedTitle: "预告片缓存已清除",
+		trailerClearedBody: "下次查看时将重新解析预告片。",
+		trailerClearFailed: "无法清除预告片缓存"
 	},
 	steamTextLanguage: "Steam 文本语言：{{language}}",
 	fetchSteamText: "加载 Steam 文本（{{language}}）",
@@ -41306,7 +41879,10 @@ var editor$1 = {
 		cropLoading: "正在加载完整分辨率图片…",
 		cropApplying: "正在裁剪并应用图片…",
 		cropLoadFailed: "无法加载用于裁剪的图片。"
-	}
+	},
+	trailerHeading: "YouTube 预告片",
+	youtubeTrailerHelp: "在游戏页面优先于任何自动预告片播放。留空表示清除选择。",
+	clearTrailerCache: "清除已缓存的预告片"
 };
 var matchPicker$1 = {
 	help: "搜索 Steam，然后选择一个结果查看详情。应用会将其加载到此表单，保存会将其存储。它不会重命名你的快捷方式，也不会替换你的自定义艺术图。",
@@ -41634,7 +42210,22 @@ var qam = {
 		displayPixels: "{{width}} × {{height}} 像素",
 		displayUnavailable: "無法使用",
 		displayTarget: "{{display}} · 目標 {{height}}p",
-		footnote: "在可播放的預告片就緒前，Steam 美術圖會保持顯示。預告片由 Steam 或 IGN 串流播放，不會儲存供離線播放。"
+		footnote: "在Steam 與 IGN 的預告片線上播放；YouTube 預告片下載一次後保留在本機。",
+		youtubeHeading: "YouTube 與本機預告片",
+		youtubeLabel: "YouTube 與本機預告片",
+		youtubeDescription: "透過本機上的 yt-dlp 播放手動選擇或自動搜尋的 YouTube 預告片，或你自己的影片檔案。",
+		youtubeSearchLabel: "自動搜尋 YouTube",
+		youtubeSearchDescription: "當 Steam 和 IGN 都沒有預告片時，讓 yt-dlp 在 YouTube 搜尋、下載並快取，供下次使用。",
+		localFolderLabel: "本機預告片資料夾",
+		localFolderDescription: "可選資料夾，存放你自己的預告片檔案，以 appid.webm、appid.mp4 或遊戲名稱比對。支援絕對路徑與 ~ 路徑。",
+		localFolderEmpty: "尚未選擇資料夾。",
+		localFolderBrowse: "瀏覽…",
+		localFolderClear: "清除",
+		toolsLabel: "後端工具",
+		toolsStatus: "yt-dlp：{{ytDlp}} · ffmpeg：{{ffmpeg}}",
+		toolsFound: "已安裝",
+		toolsMissing: "未安裝",
+		toolsChecking: "檢查中…"
 	},
 	protondb: {
 		title: "ProtonDB 徽章",
@@ -42616,7 +43207,8 @@ var editor = {
 		categories: "分類",
 		steamData: "表單中未顯示的 Steam 資料",
 		finished: "Finished game",
-		finishedDescription: "Show a finished indicator on this game's cover in Home and Library."
+		finishedDescription: "Show a finished indicator on this game's cover in Home and Library.",
+		youtubeTrailer: "YouTube 預告片連結或影片 ID"
 	},
 	compat: {
 		statusLabel: "狀態",
@@ -42707,7 +43299,12 @@ var editor = {
 		shortcutNameNotRestoredTitle: "捷徑名稱未還原",
 		nameHistoryForgottenTitle: "已忘記儲存的名稱歷史記錄",
 		nameHistoryForgottenBody: "Steam 未變更捷徑名稱。",
-		nameHistoryNotClearedTitle: "未清除已儲存的名稱歷史記錄"
+		nameHistoryNotClearedTitle: "未清除已儲存的名稱歷史記錄",
+		youtubeInvalidTitle: "無效的 YouTube 預告片",
+		youtubeInvalidBody: "請輸入 YouTube 影片 ID 或 watch、shorts、youtu.be 連結。",
+		trailerClearedTitle: "預告片快取已清除",
+		trailerClearedBody: "下次檢視時將重新解析預告片。",
+		trailerClearFailed: "無法清除預告片快取"
 	},
 	steamTextLanguage: "Steam 文字語言：{{language}}",
 	fetchSteamText: "載入 Steam 文字（{{language}}）",
@@ -42879,7 +43476,10 @@ var editor = {
 		cropLoading: "正在載入完整解析度圖片…",
 		cropApplying: "正在裁剪並套用圖片…",
 		cropLoadFailed: "無法載入要裁剪的圖片。"
-	}
+	},
+	trailerHeading: "YouTube 預告片",
+	youtubeTrailerHelp: "在遊戲頁面優先於任何自動預告片播放。留空即清除選擇。",
+	clearTrailerCache: "清除已快取的預告片"
 };
 var matchPicker = {
 	help: "搜尋 Steam，然後選取結果以查看詳細資料。套用會將其載入此表單，儲存會將其儲存。它不會重新命名你的捷徑，也不會取代你的自訂美術圖。",
@@ -43591,6 +44191,15 @@ const getTestingVersions = callable("get_testing_versions");
 const prepareTestingVersion = callable("prepare_testing_version");
 const getTrailerSettings = callable("get_trailer_settings");
 const setTrailerSettings = callable("set_trailer_settings");
+/** Whether yt-dlp and ffmpeg are on this device's PATH. */
+const getTrailerMediaTools = callable("get_trailer_media_tools");
+/**
+ * Resolves YouTube (yt-dlp) and local-folder trailer media for one game.
+ * `mode` selects manual/local sources ("preempt") or automatic search ("search").
+ */
+const findGameTrailer = callable("find_game_trailer");
+/** Drops one game's cached YouTube trailer download. */
+const clearYouTubeTrailerCache = callable("clear_youtube_trailer_cache");
 const getMiniAchievementsEnabled = callable("get_mini_achievements_enabled");
 const setMiniAchievementsEnabled = callable("set_mini_achievements_enabled");
 const getProtonDbBadgeSettings = callable("get_protondb_badge_settings");
@@ -43650,11 +44259,13 @@ var backend = /*#__PURE__*/Object.freeze({
     clearPendingUpdateInstall: clearPendingUpdateInstall,
     clearSgdbGameOverride: clearSgdbGameOverride,
     clearShortcutNameState: clearShortcutNameState,
+    clearYouTubeTrailerCache: clearYouTubeTrailerCache,
     confirmUpdateInstallHandoff: confirmUpdateInstallHandoff,
     enrichSteamApp: enrichSteamApp,
     evalInBigPicture: evalInBigPicture,
     fetchMetadata: fetchMetadata,
     fetchSteamArtworkAsset: fetchSteamArtworkAsset,
+    findGameTrailer: findGameTrailer,
     findIgnTrailer: findIgnTrailer,
     forgetAppliedArtwork: forgetAppliedArtwork,
     frontendLog: frontendLog,
@@ -43691,6 +44302,7 @@ var backend = /*#__PURE__*/Object.freeze({
     getSteamOverride: getSteamOverride,
     getSystemVersions: getSystemVersions,
     getTestingVersions: getTestingVersions,
+    getTrailerMediaTools: getTrailerMediaTools,
     getTrailerSettings: getTrailerSettings,
     getTransparentArtworkAsset: getTransparentArtworkAsset,
     getUpdateCheckContext: getUpdateCheckContext,
@@ -62561,6 +63173,161 @@ const categoryLabel = (category, t) => {
     }
 };
 
+const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+/** The 11-character video id in a raw id or a watch, shorts, embed, live, or youtu.be link. */
+const parseYoutubeTrailerId = (value) => {
+    const text = value.trim();
+    if (!text)
+        return null;
+    if (YOUTUBE_VIDEO_ID.test(text))
+        return text;
+    try {
+        const url = new URL(text);
+        if (url.protocol !== "https:" && url.protocol !== "http:")
+            return null;
+        if (url.username || url.password)
+            return null;
+        const host = url.hostname.toLowerCase().replace(/\.$/, "")
+            .replace(/^(?:www|m|music)\./, "");
+        if (host === "youtu.be") {
+            const id = url.pathname.split("/").filter(Boolean)[0] ?? "";
+            return YOUTUBE_VIDEO_ID.test(id) ? id : null;
+        }
+        if (host !== "youtube.com")
+            return null;
+        const segments = url.pathname.split("/").filter(Boolean);
+        for (const prefix of ["shorts", "embed", "live", "v"]) {
+            const at = segments.indexOf(prefix);
+            if (at !== -1 && segments.length > at + 1) {
+                return YOUTUBE_VIDEO_ID.test(segments[at + 1]) ? segments[at + 1] : null;
+            }
+        }
+        const id = url.searchParams.get("v") ?? "";
+        return YOUTUBE_VIDEO_ID.test(id) ? id : null;
+    }
+    catch {
+        return null;
+    }
+};
+const SHORTCUT_APP_ID_BOUNDARY = 0x80000000;
+const isTrailerHomeRoute = (route) => {
+    const first = String(route || "").trim().split(/\s+/, 1)[0];
+    if (!first)
+        return false;
+    try {
+        const parsed = new URL(first, "https://steamloopback.host/");
+        return parsed.hostname === "steamloopback.host" &&
+            /^\/(?:routes\/)?library\/home\/?$/i.test(parsed.pathname) &&
+            (!parsed.hash || parsed.hash.toLowerCase() === "#quickaccess");
+    }
+    catch {
+        return false;
+    }
+};
+const parseTrailerRootRoute = (route) => {
+    const routeText = String(route || "").trim();
+    const hashes = [...routeText.matchAll(/#([^\s]*)/g)].map((match) => match[1].toLowerCase());
+    if (hashes.some((hash) => hash && hash !== "quickaccess") || /\b(?:tab|page|section|subpage)=/i.test(routeText))
+        return null;
+    const first = routeText.split(/\s+/, 1)[0];
+    if (!first)
+        return null;
+    let path;
+    try {
+        const parsed = new URL(first, "https://steamloopback.host/");
+        if (parsed.hostname !== "steamloopback.host")
+            return null;
+        if ((parsed.hash && parsed.hash.toLowerCase() !== "#quickaccess") ||
+            ["tab", "page", "section", "subpage"].some((key) => parsed.searchParams.has(key)))
+            return null;
+        path = parsed.pathname.replace(/^\/routes(?=\/)/i, "");
+    }
+    catch {
+        return null;
+    }
+    const match = path.match(/^\/library\/(?:app|details)\/(\d{1,10})\/?$/i)
+        ?? path.match(/^\/library\/collection\/[^/]+\/(\d{1,10})\/?$/i)
+        ?? path.match(/^\/library\/collection\/[^/]+\/app\/(\d{1,10})\/?$/i);
+    if (!match)
+        return null;
+    const appId = Number(match[1]);
+    return Number.isInteger(appId) && appId > 0 && appId <= 0xffffffff ? appId : null;
+};
+const nativeOverviewAppId = (value) => {
+    if (!value || typeof value !== "object")
+        return null;
+    const appId = Number(value.appid);
+    return Number.isInteger(appId) && appId > 0 && appId <= 0xffffffff ? appId : null;
+};
+const isNativeShortcut = (value) => {
+    if (!value || typeof value !== "object")
+        return false;
+    const overview = value;
+    if (Number(overview.app_type) === 1073741824)
+        return true;
+    try {
+        return overview.BIsShortcut?.() === true;
+    }
+    catch {
+        return false;
+    }
+};
+const validSteamAppId$1 = (value) => {
+    if (typeof value !== "number" && !(typeof value === "string" && /^\d{1,10}$/.test(value)))
+        return null;
+    const appId = Number(value);
+    return Number.isSafeInteger(appId) && appId > 0 && appId < SHORTCUT_APP_ID_BOUNDARY
+        ? appId
+        : null;
+};
+const trailerTitle = (value) => {
+    const title = typeof value === "string" ? value.trim() : "";
+    return title.length <= 200 ? title : "";
+};
+const nativeTrailerGameTitle = (overview) => {
+    if (!overview || typeof overview !== "object")
+        return "";
+    const app = overview;
+    return trailerTitle(app.display_name) || trailerTitle(app.localized_name) ||
+        trailerTitle(app.name) || trailerTitle(app.strDisplayName);
+};
+const ignGameUrl = (metadata) => {
+    if (metadata?.source !== "IGN" || typeof metadata.source_url !== "string")
+        return null;
+    const url = metadata.source_url.trim();
+    return /^https:\/\/www\.ign\.com\/games\/[a-z0-9][a-z0-9-]{0,119}\/?$/i.test(url)
+        ? url.replace(/\/$/, "") : null;
+};
+/** Share native AppID validation without weakening the detail route/hero guard. */
+const resolveTrailerAppSource = (context) => {
+    const pageAppId = context.appId;
+    if (!context.hydrated || !Number.isInteger(pageAppId) || pageAppId <= 0 ||
+        pageAppId > 0xffffffff || nativeOverviewAppId(context.overview) !== pageAppId)
+        return null;
+    if (pageAppId < SHORTCUT_APP_ID_BOUNDARY) {
+        return isNativeShortcut(context.overview)
+            ? null
+            : { pageAppId, sourceAppId: pageAppId, kind: "steam" };
+    }
+    if (!isNativeShortcut(context.overview))
+        return null;
+    const sourceAppId = validSteamAppId$1(context.metadata?.steam_appid);
+    if (!sourceAppId && !nativeTrailerGameTitle(context.overview) &&
+        !(typeof context.metadata?.title === "string" && context.metadata.title.trim()) &&
+        !ignGameUrl(context.metadata))
+        return null;
+    return { pageAppId, sourceAppId, kind: "shortcut" };
+};
+/** Resolve detail playback only after the route and visible hero agree. */
+const resolveTrailerSource = (context) => {
+    const pageAppId = parseTrailerRootRoute(context.route);
+    if (!pageAppId || context.heroAppId !== pageAppId)
+        return null;
+    return resolveTrailerAppSource({
+        appId: pageAppId, overview: context.overview, metadata: context.metadata, hydrated: context.hydrated,
+    });
+};
+
 const EMPTY_MATCHES = [];
 const SteamMatchPicker = ({ initialQuery, matchedSteamAppId, disabled, savedSearch, onSearchChange, onApply, }) => {
     const t = useT();
@@ -62817,6 +63584,7 @@ const parseRating = (value) => {
 
 const DRAFT_FIELD_ORDER = [
     "finished",
+    "youtubeTrailer",
     "title",
     "description",
     "developers",
@@ -62843,6 +63611,7 @@ const HIDDEN_KEYS = {
     deck_compat_override: true,
     steam_appid: true,
     hltb_game_id: true,
+    youtube_trailer: true,
     updated_at: true,
 };
 const displayedDescription = (metadata) => metadata.short_description?.trim()
@@ -62896,6 +63665,7 @@ function changedDraftFields(saved, form) {
     const savedHltbText = saved.hltb_game_id == null ? "" : String(saved.hltb_game_id);
     const changed = {
         finished: Boolean(form.metadata.finished) !== Boolean(saved.finished),
+        youtubeTrailer: (form.metadata.youtube_trailer ?? "") !== (saved.youtube_trailer ?? ""),
         title: (form.metadata.title ?? "") !== (saved.title ?? ""),
         description: displayedDescription(form.metadata) !== displayedDescription(saved),
         developers: form.developerText !== personsToText(saved.developers),
@@ -62924,6 +63694,7 @@ function changedFormFields(before, after) {
     const b = after.metadata;
     const changed = {
         finished: Boolean(a.finished) !== Boolean(b.finished),
+        youtubeTrailer: (a.youtube_trailer ?? "") !== (b.youtube_trailer ?? ""),
         title: (a.title ?? "") !== (b.title ?? ""),
         description: displayedDescription(a) !== displayedDescription(b),
         developers: before.developerText !== after.developerText,
@@ -63355,6 +64126,7 @@ const EDITOR_PAGE_ORDER = [
 // Exhaustive: a new draft field fails typecheck until it has a page.
 const PAGE_OF_FIELD = {
     finished: "details",
+    youtubeTrailer: "details",
     title: "details",
     description: "details",
     developers: "details",
@@ -63374,6 +64146,7 @@ function dirtyPages(changed) {
 
 const FIELD_LABEL_KEYS = {
     finished: "editor.field.finished",
+    youtubeTrailer: "editor.field.youtubeTrailer",
     title: "editor.field.title",
     description: "editor.field.description",
     developers: "editor.field.developers",
@@ -64468,7 +65241,17 @@ const MetadataPage = () => {
                 toastSuccess(t("editor.toast.metadataSaved"), appName(appId));
                 return true;
             }
-            const record = hltb ? { ...normalizedMetadata, hltb_game_id: hltb.id } : normalizedMetadata;
+            const youtubeText = (metadata.youtube_trailer ?? "").trim();
+            const youtubeId = youtubeText ? parseYoutubeTrailerId(youtubeText) : null;
+            if (youtubeText && !youtubeId) {
+                toastWarn(t("editor.toast.youtubeInvalidTitle"), t("editor.toast.youtubeInvalidBody"));
+                return false;
+            }
+            // The draft text is replaced by its parsed id; an empty field clears the choice.
+            const { youtube_trailer: _youtubeDraft, ...recordBase } = normalizedMetadata;
+            const record = youtubeId
+                ? { ...recordBase, ...(hltb ? { hltb_game_id: hltb.id } : {}), youtube_trailer: youtubeId }
+                : hltb ? { ...recordBase, hltb_game_id: hltb.id } : recordBase;
             const previousSteamAppId = normalizedSteamAppId(savedRecordRef.current?.steam_appid);
             const steamAppId = normalizedSteamAppId(record.steam_appid);
             // Only a trusted save may store the provider fields a preview fetched.
@@ -64924,6 +65707,22 @@ const MetadataPage = () => {
             return { ...prev, store_categories: Array.from(next) };
         });
     };
+    /** Drops this game's cached YouTube trailer download from the editor. */
+    const clearTrailerCache = async () => {
+        const requestedEntry = editorEntryToken;
+        try {
+            await clearYouTubeTrailerCache(appId);
+        }
+        catch (error) {
+            if (isCurrentEditorEntry(requestedEntry)) {
+                toastError(t("editor.toast.trailerClearFailed"), translateBackendError(error));
+            }
+            return;
+        }
+        if (!isCurrentEditorEntry(requestedEntry))
+            return;
+        toastSuccess(t("editor.toast.trailerClearedTitle"), t("editor.toast.trailerClearedBody"));
+    };
     function renderDetailsPage() {
         const finishedToggle = (SP_JSX.jsx(DFL.ToggleField, { label: markedLabel("finished", "editor.field.finished"), description: t("editor.field.finishedDescription"), checked: Boolean(metadata.finished), disabled: entryBusy, bottomSeparator: "none", onChange: (finished) => {
                 clearPreviewMarker("finished");
@@ -64969,7 +65768,11 @@ const MetadataPage = () => {
                                     clearPreviewMarker("rating");
                                     ratingTextRef.current = e.target.value;
                                     setRatingText(e.target.value);
-                                }, style: editorInlineInputStyle }) })] }), renderCategoriesSection(), SP_JSX.jsxs("div", { className: "DialogControlsSection DialogLabelledControlsSection DialogSettingsSection", children: [SP_JSX.jsx("div", { className: "SettingsDialogSubHeader", children: t("editor.completionHeading") }), finishedToggle] })] }));
+                                }, style: editorInlineInputStyle }) })] }), renderCategoriesSection(), SP_JSX.jsxs("div", { className: "DialogControlsSection DialogLabelledControlsSection DialogSettingsSection", children: [SP_JSX.jsx("div", { className: "SettingsDialogSubHeader", children: t("editor.completionHeading") }), finishedToggle] }), SP_JSX.jsxs("div", { className: "DialogControlsSection DialogLabelledControlsSection DialogSettingsSection", children: [SP_JSX.jsx("div", { className: "SettingsDialogSubHeader", children: t("editor.trailerHeading") }), SP_JSX.jsx(DFL.Field, { label: markedLabel("youtubeTrailer", "editor.field.youtubeTrailer"), description: t("editor.youtubeTrailerHelp"), childrenLayout: "below", childrenContainerWidth: "max", bottomSeparator: "none", children: SP_JSX.jsxs("div", { style: editorSearchRowStyle, children: [SP_JSX.jsx("div", { style: editorSearchInputStyle, children: SP_JSX.jsx(DFL.TextField, { className: editorFocusTargetClassName, "aria-label": t("editor.field.youtubeTrailer"), value: metadata.youtube_trailer ?? "", onChange: (e) => {
+                                                markFormEdited();
+                                                clearPreviewMarker("youtubeTrailer");
+                                                updateMetadata((prev) => ({ ...prev, youtube_trailer: e.target.value }));
+                                            }, style: { ...fieldStyle, width: "100%" } }) }), SP_JSX.jsx(FocusableButton, { className: editorFocusTargetClassName, disabled: entryBusy, onClick: () => void clearTrailerCache(), style: editorSearchButtonStyle, children: t("editor.clearTrailerCache") })] }) })] })] }));
     }
     function renderSteamMatchPage() {
         const loadDisabled = !nonSteam || !hasSteamMatch;
@@ -65282,7 +66085,7 @@ function ContextMenuBody({ settings, error, onChange }) {
     return (SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(DFL.ToggleField, { label: t("qam.contextMenu.headerIconLabel"), description: t("qam.contextMenu.headerIconDescription"), checked: settings?.gameIcon ?? false, disabled: !settings, onChange: (enabled) => onChange("gameIcon", enabled) }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.contextMenu.steamIconLabel"), description: t("qam.contextMenu.steamIconDescription"), checked: settings?.steamIconFallback ?? false, disabled: !settings?.gameIcon, onChange: (enabled) => onChange("steamIconFallback", enabled) }), error ? (SP_JSX.jsx(DFL.Field, { focusable: false, childrenLayout: "below", padding: "none", children: SP_JSX.jsx("div", { style: inlineStatusStyle("error"), children: error }) })) : null] }));
 }
 
-function GameTrailersBody({ state, onEnabledChange, onDetailEnabledChange, onHomeEnabledChange, onAudioChange, onHideLogoChange, onDetailFadeInDelayChange, onHomeFadeInDelayChange, onQualityChange, }) {
+function GameTrailersBody({ state, onEnabledChange, onDetailEnabledChange, onHomeEnabledChange, onAudioChange, onHideLogoChange, onDetailFadeInDelayChange, onHomeFadeInDelayChange, onQualityChange, onYoutubeEnabledChange, onYoutubeSearchEnabledChange, onLocalFolderChange, }) {
     const t = useT();
     const qualityOptions = [
         { data: "auto", label: t("qam.trailers.qualityAuto") },
@@ -65310,7 +66113,25 @@ function GameTrailersBody({ state, onEnabledChange, onDetailEnabledChange, onHom
         t("trailers.matchesUnavailable"),
     ]);
     const displayStatus = actionableStatuses.has(state.status) ? state.status : undefined;
-    return (SP_JSX.jsxs(SP_JSX.Fragment, { children: [SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.enableLabel"), description: `${t("qam.trailers.enableDescription")} ${t("qam.trailers.footnote")}`, checked: state.settings.enabled, disabled: enableDisabled, onChange: onEnabledChange }), SP_JSX.jsx(DFL.DropdownItem, { label: t("qam.trailers.qualityLabel"), rgOptions: qualityOptions, selectedOption: state.settings.quality, disabled: dependentDisabled, onChange: (option) => { void onQualityChange(option.data); }, renderButtonValue: () => (SP_JSX.jsx("span", { style: { whiteSpace: "normal" }, children: qualityOptions.find((option) => option.data === state.settings.quality)?.label })) }), SP_JSX.jsx(DFL.Field, { label: t("qam.trailers.displayLabel"), childrenLayout: "below", description: displayStatus, padding: "standard", focusable: true, highlightOnFocus: true, children: SP_JSX.jsx("div", { style: { color: colors.textSecondary }, children: t("qam.trailers.displayTarget", { display, height: state.targetHeight }) }) }), conflictNotice || state.settingsError ? (SP_JSX.jsxs(DFL.Field, { focusable: false, childrenLayout: "below", padding: "none", children: [conflictNotice ? SP_JSX.jsx("div", { style: inlineStatusStyle("warning"), children: conflictNotice }) : null, state.settingsError ? SP_JSX.jsx("div", { style: inlineStatusStyle("error"), children: state.settingsError }) : null] })) : null] }), SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(SettingsSectionHeader, { children: t("qam.trailers.detailHeading") }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.detailLabel"), description: t("qam.trailers.detailDescription"), checked: state.settings.detailEnabled, disabled: dependentDisabled, onChange: onDetailEnabledChange }), SP_JSX.jsx(DFL.SliderField, { label: t("qam.trailers.detailDelayLabel"), description: t("qam.trailers.detailDelayDescription"), value: state.settings.detailFadeInDelaySeconds, min: 0, max: 10, step: 1, showValue: true, valueSuffix: "s", disabled: detailDependentDisabled, onChange: onDetailFadeInDelayChange }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.audioLabel"), description: t("qam.trailers.audioDescription"), checked: state.settings.audioEnabled, disabled: detailDependentDisabled, onChange: onAudioChange }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.hideLogoLabel"), description: t("qam.trailers.hideLogoDescription"), checked: state.settings.hideLogoDuringTrailer, disabled: detailDependentDisabled, onChange: onHideLogoChange })] }), SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(SettingsSectionHeader, { children: t("qam.trailers.homeHeading") }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.homeLabel"), description: t("qam.trailers.homeDescription"), checked: state.settings.homeEnabled, disabled: dependentDisabled, onChange: onHomeEnabledChange }), SP_JSX.jsx(DFL.SliderField, { label: t("qam.trailers.homeDelayLabel"), description: t("qam.trailers.homeDelayDescription"), value: state.settings.homeFadeInDelaySeconds, min: 0, max: 10, step: 1, showValue: true, valueSuffix: "s", disabled: homeDependentDisabled, onChange: onHomeFadeInDelayChange })] })] }));
+    const youtubeDependentDisabled = dependentDisabled || !state.settings.youtubeEnabled;
+    const pickFolder = async (change) => {
+        try {
+            const picked = await pickLocalFolder({ startPath: state.settings.localTrailerFolder || undefined });
+            if (picked)
+                change(picked);
+        }
+        catch { /* A cancelled or unavailable picker keeps the current folder. */ }
+    };
+    const localFolderDescription = state.settings.localTrailerFolder
+        ? t("qam.trailers.localFolderDescription")
+        : `${t("qam.trailers.localFolderDescription")} ${t("qam.trailers.localFolderEmpty")}`;
+    const toolsStatus = state.mediaTools === null
+        ? t("qam.trailers.toolsChecking")
+        : t("qam.trailers.toolsStatus", {
+            ytDlp: t(state.mediaTools.ytDlp ? "qam.trailers.toolsFound" : "qam.trailers.toolsMissing"),
+            ffmpeg: t(state.mediaTools.ffmpeg ? "qam.trailers.toolsFound" : "qam.trailers.toolsMissing"),
+        });
+    return (SP_JSX.jsxs(SP_JSX.Fragment, { children: [SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.enableLabel"), description: `${t("qam.trailers.enableDescription")} ${t("qam.trailers.footnote")}`, checked: state.settings.enabled, disabled: enableDisabled, onChange: onEnabledChange }), SP_JSX.jsx(DFL.DropdownItem, { label: t("qam.trailers.qualityLabel"), rgOptions: qualityOptions, selectedOption: state.settings.quality, disabled: dependentDisabled, onChange: (option) => { void onQualityChange(option.data); }, renderButtonValue: () => (SP_JSX.jsx("span", { style: { whiteSpace: "normal" }, children: qualityOptions.find((option) => option.data === state.settings.quality)?.label })) }), SP_JSX.jsx(DFL.Field, { label: t("qam.trailers.displayLabel"), childrenLayout: "below", description: displayStatus, padding: "standard", focusable: true, highlightOnFocus: true, children: SP_JSX.jsx("div", { style: { color: colors.textSecondary }, children: t("qam.trailers.displayTarget", { display, height: state.targetHeight }) }) }), conflictNotice || state.settingsError ? (SP_JSX.jsxs(DFL.Field, { focusable: false, childrenLayout: "below", padding: "none", children: [conflictNotice ? SP_JSX.jsx("div", { style: inlineStatusStyle("warning"), children: conflictNotice }) : null, state.settingsError ? SP_JSX.jsx("div", { style: inlineStatusStyle("error"), children: state.settingsError }) : null] })) : null] }), SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(SettingsSectionHeader, { children: t("qam.trailers.youtubeHeading") }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.youtubeLabel"), description: t("qam.trailers.youtubeDescription"), checked: state.settings.youtubeEnabled, disabled: dependentDisabled, onChange: onYoutubeEnabledChange }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.youtubeSearchLabel"), description: t("qam.trailers.youtubeSearchDescription"), checked: state.settings.youtubeSearchEnabled, disabled: youtubeDependentDisabled, onChange: onYoutubeSearchEnabledChange }), SP_JSX.jsxs(DFL.Field, { label: t("qam.trailers.localFolderLabel"), description: localFolderDescription, childrenLayout: "below", padding: "standard", focusable: true, highlightOnFocus: true, children: [SP_JSX.jsx("div", { style: { color: colors.textSecondary, wordBreak: "break-all" }, children: state.settings.localTrailerFolder || t("qam.trailers.localFolderEmpty") }), SP_JSX.jsxs("div", { style: { display: "flex", gap: "8px", marginTop: "8px" }, children: [SP_JSX.jsx(DFL.DialogButton, { disabled: dependentDisabled, onClick: () => { void pickFolder(onLocalFolderChange); }, children: t("qam.trailers.localFolderBrowse") }), SP_JSX.jsx(DFL.DialogButton, { disabled: dependentDisabled || !state.settings.localTrailerFolder, onClick: () => onLocalFolderChange(""), children: t("qam.trailers.localFolderClear") })] })] }), SP_JSX.jsx(DFL.Field, { label: t("qam.trailers.toolsLabel"), focusable: false, childrenLayout: "below", padding: "standard", children: SP_JSX.jsx("div", { style: { color: colors.textSecondary }, children: toolsStatus }) })] }), SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(SettingsSectionHeader, { children: t("qam.trailers.detailHeading") }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.detailLabel"), description: t("qam.trailers.detailDescription"), checked: state.settings.detailEnabled, disabled: dependentDisabled, onChange: onDetailEnabledChange }), SP_JSX.jsx(DFL.SliderField, { label: t("qam.trailers.detailDelayLabel"), description: t("qam.trailers.detailDelayDescription"), value: state.settings.detailFadeInDelaySeconds, min: 0, max: 10, step: 1, showValue: true, valueSuffix: "s", disabled: detailDependentDisabled, onChange: onDetailFadeInDelayChange }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.audioLabel"), description: t("qam.trailers.audioDescription"), checked: state.settings.audioEnabled, disabled: detailDependentDisabled, onChange: onAudioChange }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.hideLogoLabel"), description: t("qam.trailers.hideLogoDescription"), checked: state.settings.hideLogoDuringTrailer, disabled: detailDependentDisabled, onChange: onHideLogoChange })] }), SP_JSX.jsxs(DFL.DialogControlsSection, { children: [SP_JSX.jsx(SettingsSectionHeader, { children: t("qam.trailers.homeHeading") }), SP_JSX.jsx(DFL.ToggleField, { label: t("qam.trailers.homeLabel"), description: t("qam.trailers.homeDescription"), checked: state.settings.homeEnabled, disabled: dependentDisabled, onChange: onHomeEnabledChange }), SP_JSX.jsx(DFL.SliderField, { label: t("qam.trailers.homeDelayLabel"), description: t("qam.trailers.homeDelayDescription"), value: state.settings.homeFadeInDelaySeconds, min: 0, max: 10, step: 1, showValue: true, valueSuffix: "s", disabled: homeDependentDisabled, onChange: onHomeFadeInDelayChange })] })] }));
 }
 
 function HltbBody({ settings, settingsLoaded, conflict, settingsError, cacheStatus = "idle", onSettingsChange, onClearCache, onStyleChange, onBlurChange, }) {
@@ -68273,7 +69094,7 @@ const fetchProtonDbTier = async (steamAppId) => {
         throw new Error("ProtonDB returned an invalid tier");
     return tier;
 };
-const validSteamAppId$1 = (steamAppId) => Number.isSafeInteger(steamAppId) && steamAppId > 0 && steamAppId < 0x80000000;
+const validSteamAppId = (steamAppId) => Number.isSafeInteger(steamAppId) && steamAppId > 0 && steamAppId < 0x80000000;
 const ratingValue = (tier, status, updatedAt) => Object.freeze({ tier, status, updatedAt });
 const invalidRating = ratingValue(null, "idle", null);
 /** Shared in-memory ratings; fetches are owned by the currently visible subscribers. */
@@ -68323,7 +69144,7 @@ class ProtonDbRatingCache {
     /** Load saved ratings; never replaces a newer or in-flight in-memory rating. */
     seed(ratings) {
         for (const [steamAppId, tier, updatedAt] of ratings) {
-            if (!validSteamAppId$1(steamAppId) || !Number.isFinite(updatedAt) || updatedAt < 0)
+            if (!validSteamAppId(steamAppId) || !Number.isFinite(updatedAt) || updatedAt < 0)
                 continue;
             if (tier !== null && !isProtonDbTier$1(tier))
                 continue;
@@ -68336,12 +69157,12 @@ class ProtonDbRatingCache {
         }
     }
     getRating(steamAppId) {
-        if (!validSteamAppId$1(steamAppId))
+        if (!validSteamAppId(steamAppId))
             return invalidRating;
         return this.getEntry(steamAppId).rating;
     }
     subscribeRating(steamAppId, listener) {
-        if (!validSteamAppId$1(steamAppId))
+        if (!validSteamAppId(steamAppId))
             return () => undefined;
         const entry = this.getEntry(steamAppId);
         entry.listeners.add(listener);
@@ -70069,125 +70890,6 @@ function startMiniAchievementsController() {
     return () => miniAchievementsController.stop();
 }
 
-const SHORTCUT_APP_ID_BOUNDARY = 0x80000000;
-const isTrailerHomeRoute = (route) => {
-    const first = String(route || "").trim().split(/\s+/, 1)[0];
-    if (!first)
-        return false;
-    try {
-        const parsed = new URL(first, "https://steamloopback.host/");
-        return parsed.hostname === "steamloopback.host" &&
-            /^\/(?:routes\/)?library\/home\/?$/i.test(parsed.pathname) &&
-            (!parsed.hash || parsed.hash.toLowerCase() === "#quickaccess");
-    }
-    catch {
-        return false;
-    }
-};
-const parseTrailerRootRoute = (route) => {
-    const routeText = String(route || "").trim();
-    const hashes = [...routeText.matchAll(/#([^\s]*)/g)].map((match) => match[1].toLowerCase());
-    if (hashes.some((hash) => hash && hash !== "quickaccess") || /\b(?:tab|page|section|subpage)=/i.test(routeText))
-        return null;
-    const first = routeText.split(/\s+/, 1)[0];
-    if (!first)
-        return null;
-    let path;
-    try {
-        const parsed = new URL(first, "https://steamloopback.host/");
-        if (parsed.hostname !== "steamloopback.host")
-            return null;
-        if ((parsed.hash && parsed.hash.toLowerCase() !== "#quickaccess") ||
-            ["tab", "page", "section", "subpage"].some((key) => parsed.searchParams.has(key)))
-            return null;
-        path = parsed.pathname.replace(/^\/routes(?=\/)/i, "");
-    }
-    catch {
-        return null;
-    }
-    const match = path.match(/^\/library\/(?:app|details)\/(\d{1,10})\/?$/i)
-        ?? path.match(/^\/library\/collection\/[^/]+\/(\d{1,10})\/?$/i)
-        ?? path.match(/^\/library\/collection\/[^/]+\/app\/(\d{1,10})\/?$/i);
-    if (!match)
-        return null;
-    const appId = Number(match[1]);
-    return Number.isInteger(appId) && appId > 0 && appId <= 0xffffffff ? appId : null;
-};
-const nativeOverviewAppId = (value) => {
-    if (!value || typeof value !== "object")
-        return null;
-    const appId = Number(value.appid);
-    return Number.isInteger(appId) && appId > 0 && appId <= 0xffffffff ? appId : null;
-};
-const isNativeShortcut = (value) => {
-    if (!value || typeof value !== "object")
-        return false;
-    const overview = value;
-    if (Number(overview.app_type) === 1073741824)
-        return true;
-    try {
-        return overview.BIsShortcut?.() === true;
-    }
-    catch {
-        return false;
-    }
-};
-const validSteamAppId = (value) => {
-    if (typeof value !== "number" && !(typeof value === "string" && /^\d{1,10}$/.test(value)))
-        return null;
-    const appId = Number(value);
-    return Number.isSafeInteger(appId) && appId > 0 && appId < SHORTCUT_APP_ID_BOUNDARY
-        ? appId
-        : null;
-};
-const trailerTitle = (value) => {
-    const title = typeof value === "string" ? value.trim() : "";
-    return title.length <= 200 ? title : "";
-};
-const nativeTrailerGameTitle = (overview) => {
-    if (!overview || typeof overview !== "object")
-        return "";
-    const app = overview;
-    return trailerTitle(app.display_name) || trailerTitle(app.localized_name) ||
-        trailerTitle(app.name) || trailerTitle(app.strDisplayName);
-};
-const ignGameUrl = (metadata) => {
-    if (metadata?.source !== "IGN" || typeof metadata.source_url !== "string")
-        return null;
-    const url = metadata.source_url.trim();
-    return /^https:\/\/www\.ign\.com\/games\/[a-z0-9][a-z0-9-]{0,119}\/?$/i.test(url)
-        ? url.replace(/\/$/, "") : null;
-};
-/** Share native AppID validation without weakening the detail route/hero guard. */
-const resolveTrailerAppSource = (context) => {
-    const pageAppId = context.appId;
-    if (!context.hydrated || !Number.isInteger(pageAppId) || pageAppId <= 0 ||
-        pageAppId > 0xffffffff || nativeOverviewAppId(context.overview) !== pageAppId)
-        return null;
-    if (pageAppId < SHORTCUT_APP_ID_BOUNDARY) {
-        return isNativeShortcut(context.overview)
-            ? null
-            : { pageAppId, sourceAppId: pageAppId, kind: "steam" };
-    }
-    if (!isNativeShortcut(context.overview))
-        return null;
-    const sourceAppId = validSteamAppId(context.metadata?.steam_appid);
-    if (!sourceAppId && !nativeTrailerGameTitle(context.overview) &&
-        !(typeof context.metadata?.title === "string" && context.metadata.title.trim()) &&
-        !ignGameUrl(context.metadata))
-        return null;
-    return { pageAppId, sourceAppId, kind: "shortcut" };
-};
-/** Resolve detail playback only after the route and visible hero agree. */
-const resolveTrailerSource = (context) => {
-    const pageAppId = parseTrailerRootRoute(context.route);
-    if (!pageAppId || context.heroAppId !== pageAppId)
-        return null;
-    return resolveTrailerAppSource({
-        appId: pageAppId, overview: context.overview, metadata: context.metadata, hydrated: context.hydrated,
-    });
-};
-
 // @ts-nocheck
 // This self-contained function is serialized into Steam's default world.
 // Adapted from Decky-TrailerHero by LoZazaMastro; see NOTICE for inherited terms.
@@ -70295,11 +70997,14 @@ function deckyMetadataTrailerRuntimeFactory(nextSettings, ownerId, settingsRevis
             return null;
         }
         const host = parsed.hostname.toLowerCase().replace(/\.$/, "");
-        if (parsed.protocol !== "https:" || parsed.username || parsed.password || !host ||
+        // The plugin backend's own trailer media server, loopback-only with a token path.
+        const loopback = parsed.protocol === "http:" && host === "127.0.0.1" && parsed.port &&
+            !parsed.username && !parsed.password;
+        if (!loopback && (parsed.protocol !== "https:" || parsed.username || parsed.password || !host ||
             host === "steamloopback.host" || host.endsWith(".steamloopback.host") ||
             host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
             host.endsWith(".internal") || host.endsWith(".lan") || host.endsWith(".home") ||
-            host.endsWith(".onion") || /^\[.*\]$/.test(host) || /^\d+(?:\.\d+){0,3}$/.test(host))
+            host.endsWith(".onion") || /^\[.*\]$/.test(host) || /^\d+(?:\.\d+){0,3}$/.test(host)))
             return null;
         return parsed.href;
     };
@@ -70421,9 +71126,11 @@ function deckyMetadataTrailerRuntimeFactory(nextSettings, ownerId, settingsRevis
             return undefined;
         if (!value || typeof value.name !== "string" || !value.name.trim() || !Array.isArray(value.candidates))
             return null;
-        const candidates = value.candidates.slice(0, 8).filter((item) => item?.format === "mp4" && typeof item.url === "string" && safeMediaUrl(item.url) &&
+        const candidates = value.candidates.slice(0, 8).filter((item) => (item?.format === "mp4" || item?.format === "webm") && typeof item.url === "string" && safeMediaUrl(item.url) &&
             Number.isInteger(item.height) && item.height >= 360 && item.height <= 4320);
-        return candidates.length ? { name: value.name.trim().slice(0, 200), candidates } : null;
+        return candidates.length
+            ? { name: value.name.trim().slice(0, 200), candidates, preempt: value.preempt === true }
+            : null;
     };
     let activeIdentity = normalizeIdentity(identity);
     let activeIgnFallback = normalizeIgnFallback(nextIgnFallback);
@@ -72010,7 +72717,12 @@ function deckyMetadataTrailerRuntimeFactory(nextSettings, ownerId, settingsRevis
             this.status = rt("searchTrailerForApp", { appId });
             const sourceAppId = this.identity.sourceAppId;
             let trailer, sourceKind = "steam";
-            if (sourceAppId === null || this.steamUnavailable) {
+            // A manual or local source preempts Steam's own trailer candidates.
+            if (this.ignFallback?.preempt === true && this.ignFallback.candidates.length) {
+                sourceKind = "ign";
+                trailer = { ok: true, name: this.ignFallback.name, candidates: this.ignFallback.candidates };
+            }
+            else if (sourceAppId === null || this.steamUnavailable) {
                 sourceKind = "ign";
             }
             else {
@@ -72865,6 +73577,9 @@ const DEFAULT_TRAILER_SETTINGS = {
     quality: "auto",
     detailFadeInDelaySeconds: 3,
     homeFadeInDelaySeconds: 3,
+    youtubeEnabled: false,
+    youtubeSearchEnabled: true,
+    localTrailerFolder: "",
 };
 const POLL_INTERVAL_MS = 2000;
 // The 15 s target cap quantizes to the 2 s tick, so 8 ticks.
@@ -72913,6 +73628,9 @@ const normalizeSettings = (value) => {
     const hideLogoDuringTrailer = "hideLogoDuringTrailer" in value ? value.hideLogoDuringTrailer : undefined;
     const detailDelay = "detailFadeInDelaySeconds" in value ? value.detailFadeInDelaySeconds : undefined;
     const homeDelay = "homeFadeInDelaySeconds" in value ? value.homeFadeInDelaySeconds : undefined;
+    const youtubeEnabled = "youtubeEnabled" in value ? value.youtubeEnabled : undefined;
+    const youtubeSearchEnabled = "youtubeSearchEnabled" in value ? value.youtubeSearchEnabled : undefined;
+    const localFolder = "localTrailerFolder" in value ? value.localTrailerFolder : undefined;
     const quality = "quality" in value ? value.quality : undefined;
     return {
         enabled: typeof enabled === "boolean" ? enabled : false,
@@ -72926,6 +73644,10 @@ const normalizeSettings = (value) => {
             Number.isInteger(homeDelay) && homeDelay >= 0 && homeDelay <= 10 ? homeDelay : 3,
         quality: quality === "auto" || quality === 720 || quality === 1080 || quality === 1440 || quality === 2160
             ? quality : "auto",
+        youtubeEnabled: typeof youtubeEnabled === "boolean" ? youtubeEnabled : false,
+        youtubeSearchEnabled: typeof youtubeSearchEnabled === "boolean" ? youtubeSearchEnabled : true,
+        localTrailerFolder: typeof localFolder === "string" && localFolder.length <= 4096
+            ? localFolder.trim() : "",
     };
 };
 const sameIdentity = (left, right) => left?.view === right?.view && left?.pageAppId === right?.pageAppId &&
@@ -73047,6 +73769,12 @@ class TrailerController {
             configurable: true,
             writable: true,
             value: void 0
+        });
+        Object.defineProperty(this, "mediaTools", {
+            enumerable: true,
+            configurable: true,
+            writable: true,
+            value: null
         });
         Object.defineProperty(this, "ignRequestEpoch", {
             enumerable: true,
@@ -73310,8 +74038,20 @@ class TrailerController {
                 this.emit();
         });
         this.unsubscribeLanguage = onLanguageChange(() => void this.installOrUpdate());
+        void this.loadMediaTools();
         void this.loadSettings();
         this.emit();
+    }
+    /** yt-dlp / ffmpeg discovery for the YouTube trailer settings panel. */
+    async loadMediaTools() {
+        try {
+            const tools = await getTrailerMediaTools();
+            if (!this.mounted || this.mediaTools === tools)
+                return;
+            this.mediaTools = tools;
+            this.emit();
+        }
+        catch { /* Tools stay unknown; resolving media then simply finds nothing. */ }
     }
     /** Stop local playback ownership before any best-effort remote cleanup. */
     stop() {
@@ -73378,6 +74118,18 @@ class TrailerController {
     }
     setHideLogoDuringTrailer(hideLogoDuringTrailer) {
         return this.updateSettings({ hideLogoDuringTrailer });
+    }
+    /** Master switch for YouTube (yt-dlp) and local trailer sources. */
+    setYoutubeEnabled(enabled) {
+        return this.updateSettings({ youtubeEnabled: enabled });
+    }
+    /** Whether yt-dlp may search automatically when Steam and IGN have nothing. */
+    setYoutubeSearchEnabled(enabled) {
+        return this.updateSettings({ youtubeSearchEnabled: enabled });
+    }
+    /** Folder with the user's own trailer files; empty disables local trailers. */
+    setLocalTrailerFolder(folder) {
+        return this.updateSettings({ localTrailerFolder: folder.trim() });
     }
     setQuality(quality) {
         return this.updateSettings({ quality });
@@ -73497,6 +74249,7 @@ class TrailerController {
             matchRevision: this.matchRevision,
             conflict: this.conflict,
             effectiveEnabled: this.isEffectivelyEnabled(),
+            mediaTools: this.mediaTools,
         };
     }
     emit() {
@@ -73547,7 +74300,10 @@ class TrailerController {
             next.homeEnabled === previous.homeEnabled && next.audioEnabled === previous.audioEnabled &&
             next.hideLogoDuringTrailer === previous.hideLogoDuringTrailer && next.quality === previous.quality &&
             next.detailFadeInDelaySeconds === previous.detailFadeInDelaySeconds &&
-            next.homeFadeInDelaySeconds === previous.homeFadeInDelaySeconds) {
+            next.homeFadeInDelaySeconds === previous.homeFadeInDelaySeconds &&
+            next.youtubeEnabled === previous.youtubeEnabled &&
+            next.youtubeSearchEnabled === previous.youtubeSearchEnabled &&
+            next.localTrailerFolder === previous.localTrailerFolder) {
             return true;
         }
         this.settings = next;
@@ -73784,7 +74540,46 @@ class TrailerController {
         this.publishOwner();
         const direct = this.updateReachableRuntimes();
         this.emit();
+        if (this.settings.youtubeEnabled)
+            void this.loadPreemptMedia();
         if (!direct && this.isEffectivelyEnabled() && this.identity)
+            void this.installOrUpdate();
+    }
+    /** The game's user-chosen YouTube trailer reference, when metadata holds one. */
+    manualTrailerRef(appId) {
+        const value = metadataCache[String(appId)]?.youtube_trailer;
+        return typeof value === "string" && value.trim() ? value : null;
+    }
+    /**
+     * Resolves the sources that preempt Steam's own trailer: the game's manual
+     * YouTube reference and the local trailer folder. The runtime plays them
+     * through the same fallback channel, flagged `preempt`.
+     */
+    async loadPreemptMedia() {
+        if (!this.isEffectivelyEnabled() || !this.settings.youtubeEnabled || !this.identity)
+            return;
+        const epoch = this.ignRequestEpoch;
+        const ownerId = this.ownerId;
+        const identity = this.identity;
+        const lookup = this.ignLookup;
+        const appId = identity.pageAppId;
+        let result = null;
+        try {
+            if (lookup)
+                result = await findGameTrailer(appId, lookup.title, this.manualTrailerRef(appId), "preempt");
+        }
+        catch { /* Steam's own trailer stays in play. */ }
+        if (!this.ownsMount(ownerId) || epoch !== this.ignRequestEpoch ||
+            !sameIdentity(identity, this.identity) || !sameIgnLookup(lookup, this.ignLookup))
+            return;
+        if (!result)
+            return;
+        this.ignFallback = result;
+        this.settingsRevision += 1;
+        this.publishOwner();
+        const direct = this.updateReachableRuntimes();
+        this.emit();
+        if (!direct)
             void this.installOrUpdate();
     }
     updateReachableRuntimes() {
@@ -73934,8 +74729,18 @@ class TrailerController {
                 result = await findIgnTrailer(lookup.title, lookup.gameUrl);
         }
         catch { /* A failed IGN lookup leaves the original artwork in place. */ }
+        if (!result && this.settings.youtubeEnabled && this.settings.youtubeSearchEnabled && lookup) {
+            // The last resort: let yt-dlp search YouTube for this game's trailer.
+            try {
+                result = await findGameTrailer(identity.pageAppId, lookup.title, this.manualTrailerRef(identity.pageAppId), "search");
+            }
+            catch { /* No automatic YouTube trailer either. */ }
+        }
         if (!this.ownsMount(ownerId) || epoch !== this.ignRequestEpoch ||
             !sameIdentity(identity, this.identity) || !sameIgnLookup(lookup, this.ignLookup))
+            return;
+        // A manual or local source that arrived meanwhile outranks this result.
+        if (this.ignFallback?.preempt)
             return;
         this.ignFallback = result;
         this.settingsRevision += 1;
@@ -74075,7 +74880,7 @@ function TrailersTab({ visible }) {
         trailerController.setPanelVisible(visible);
         return () => trailerController.setPanelVisible(false);
     }, [visible]);
-    return (SP_JSX.jsx(GameTrailersBody, { state: trailers, onEnabledChange: (enabled) => void trailerController.setEnabled(enabled), onDetailEnabledChange: (enabled) => void trailerController.setDetailEnabled(enabled), onHomeEnabledChange: (enabled) => void trailerController.setHomeEnabled(enabled), onAudioChange: (enabled) => void trailerController.setAudioEnabled(enabled), onHideLogoChange: (hide) => void trailerController.setHideLogoDuringTrailer(hide), onDetailFadeInDelayChange: (seconds) => void trailerController.setDetailFadeInDelaySeconds(seconds), onHomeFadeInDelayChange: (seconds) => void trailerController.setHomeFadeInDelaySeconds(seconds), onQualityChange: (quality) => trailerController.setQuality(quality) }));
+    return (SP_JSX.jsx(GameTrailersBody, { state: trailers, onEnabledChange: (enabled) => void trailerController.setEnabled(enabled), onDetailEnabledChange: (enabled) => void trailerController.setDetailEnabled(enabled), onHomeEnabledChange: (enabled) => void trailerController.setHomeEnabled(enabled), onAudioChange: (enabled) => void trailerController.setAudioEnabled(enabled), onHideLogoChange: (hide) => void trailerController.setHideLogoDuringTrailer(hide), onDetailFadeInDelayChange: (seconds) => void trailerController.setDetailFadeInDelaySeconds(seconds), onHomeFadeInDelayChange: (seconds) => void trailerController.setHomeFadeInDelaySeconds(seconds), onQualityChange: (quality) => trailerController.setQuality(quality), onYoutubeEnabledChange: (enabled) => void trailerController.setYoutubeEnabled(enabled), onYoutubeSearchEnabledChange: (enabled) => void trailerController.setYoutubeSearchEnabled(enabled), onLocalFolderChange: (folder) => void trailerController.setLocalTrailerFolder(folder) }));
 }
 function MiniAchievementsTab() {
     const miniAchievements = useStoreSnapshot(miniAchievementsController);
